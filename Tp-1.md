@@ -1,123 +1,219 @@
-= Docker : Gestion des Containers =
+# Guide Docker
 
-== Auteurs ==
-* Théo Mertens
-* Barish
+## Auteurs
 
+- **Nicolas Hoedenaeken**  
+- **Hausman Pierre-Alexandre**  
+- **Charles ROBERT**  
+- **Date de réalisation :** 03/02/2025  
 
-== Date de réalisation ==
-03/02/2025
+---
 
-== 1. Premier Container ==
+## 1. Premier container
 
-=== 1.1. Hello World ===
+### 1.1. Hello World
 
-=== 1.2. Observer un container ===
+Démarrer un premier container avec l'image officielle `hello-world` :
 
-* **Identifiant** : 5c1dbd498a20
-* **Nom** : gifted_chaum
-* **État** : Exited
-* **Image** : hello-world
-* **Commande exécutée** : /hello
+```sh
+docker run hello-world
+```
 
-=== 1.3. Les images ===
+### 1.2. Observer un container
 
-* **Informations observées** :
-  * REPOSITORY
-  * TAG
-  * IMAGE ID
-  * CREATED
-  * SIZE
+Lister les containers :
 
-* **Lien avec ce que nous avons observé auparavant** :
-  * Le REPOSITORY a le même nom que l'IMAGE.
+```sh
+docker ps -a
+```
 
-* **Comparaison avec l'interface graphique** :
-  * Commande pour supprimer une image : `docker rmi 'nomImage'`
+Informations sur le container :
+- **ID :** `5c1dbd498a20`
+- **Nom :** `gifted_chaum`
+- **État :** `Exited`
+- **Image :** `hello-world`
+- **Commande exécutée :** `/hello`
 
-== 2. Utiliser un Container ==
+### 1.3. Gestion des images
 
-=== 2.1. Interagir avec un Container ===
+Lister les images disponibles :
 
-* **Options de la commande** :
-  * `-i` : mode interactif
-  * `-t` : tty -> ouvre une console tty
+```sh
+docker images
+```
 
-* **Commande unique exécutée dans le container** : `/hello`
-* **Processus présents et PIDs** :
-  * Processus `bash` avec PID 1
-* **Utilisateur connecté** :
-  * root
-* **Accès Internet** :
-  * Oui
-  * Résolveur : 1.1.1.1
+Informations observées :
+- `REPOSITORY` : Nom de l'image
+- `TAG` : Version de l'image
+- `IMAGE ID` : Identifiant unique
+- `CREATED` : Date de création
+- `SIZE` : Taille de l'image
 
-=== 2.2. Inspecter un Container ===
+Supprimer une image Docker :
 
-* **Adresse IP du container** :
-  * Commande : `docker inspect 03f29bcb300a | grep -i "IPAddress"`
-  * Résultat : `172.17.0.2`
+```sh
+docker rmi <nomImage>
+```
 
-* **Ports ouverts** :
-  * Commande : `docker inspect 03f29bcb300a | grep -i "ports"`
-  * Résultat : Aucun port ouvert
+---
 
-=== 2.3. Faire tourner un service dans un container ===
+## 2. Utiliser un container
 
-* **Observation des ports** :
-  * Commande : `docker inspect 8246e3682af4 | grep -i "port"`
-  * Résultat :
-    * Port 80 du container associé au port 80 de l'hôte
-    * Section ExposedPorts confirme que le port 80 est ouvert en TCP
-  * Capture d'écran montrant l'association des ports
+### 2.1. Interagir avec un container
 
-== 3. Construire des Images ==
+Lancer un container en mode interactif :
 
-=== 3.1. Figer un container ===
+```sh
+docker run -it <nomImage> /bin/bash
+```
 
-* Commande : `docker container commit <nom-du-container> <nom-image>`
+Explication des options :
+- `-i` : Mode interactif
+- `-t` : TTY (terminal interactif)
 
-=== 3.2. Créer une image à partir d'un Dockerfile ===
+Vérification des processus actifs dans le container :
 
-* Documentation : [[Dockerfile Reference](https://docs.docker.com/reference/dockerfile/)](https://docs.docker.com/reference/dockerfile/)
-* Commande : `docker build -t <nom-image> .`
+```sh
+ps aux
+```
 
-== 4. Exercices récapitulatifs ==
+Utilisateur connecté :
 
-=== 4.1. Démarrer un serveur Web Apache ===
+```sh
+whoami
+```
 
-* **Dockerfile** :
-  * Contient l'image Apache configurée
-* **Configuration des VirtualHosts** :
-  * Ajout de `Listen 8080` dans `httpd.conf`
-* **Résultat** :
-  * Accès au serveur via `localhost:80` et `localhost:8080`
+Test de connectivité Internet :
 
-=== 4.2. Lancer un résolveur Bind dans un container Docker ===
+```sh
+ping -c 4 google.com
+```
 
-* **Configuration des ports** :
-  * Port 53 déjà utilisé, redirection vers `1053`
-  * Commande : `docker run -d --name my-bind9 -p 1053:53/udp -p 1053:53/tcp ubuntu/bind9`
-* **Analyse Wireshark** :
-  * Le container `172.17.0.2` relaie les requêtes vers `8.8.8.8`
-  * Capture d'écran montrant la transmission correcte
+### 2.2. Inspecter un container
 
-=== 4.3. Container avec script Python ===
+Obtenir l'adresse IP du container :
 
-* **Dockerfile** :
-  ```dockerfile
-  FROM python:latest
-  ADD script.py .
-  CMD python3 script.py
-  ```
-* **Script Python** :
-  ```python
-  from datetime import datetime
-  now = datetime.now()
-  print(f"Nous sommes le {now.date()} à {now.time()}")
-  ```
-* **Exécution et résultat** :
-  ```sh
-  alex@ThinkpadT14:~/Documents/Ephec/AdminII/TP1/4.3$ docker run --name horloge horloge
-  Nous sommes le 2025-02-03 à 18:54:14.018834
-  ```
+```sh
+docker inspect <containerID> | grep -i "IPAddress"
+```
+
+Vérifier les ports ouverts :
+
+```sh
+docker inspect <containerID> | grep -i "ports"
+```
+
+### 2.3. Faire tourner un service dans un container
+
+Vérifier les ports mappés :
+
+```sh
+docker inspect <containerID> | grep -i "port"
+```
+
+Exemple avec Nginx :
+
+```sh
+docker run -d -p 80:80 nginx
+```
+
+Cela expose le port 80 du container sur le port 80 de l'hôte.
+
+---
+
+## 3. Construire des images
+
+### 3.1. Figer un container
+
+Créer une image à partir d'un container en cours d'exécution :
+
+```sh
+docker container commit <containerID> <nom-image>
+```
+
+### 3.2. Créer une image avec un Dockerfile
+
+Exemple de `Dockerfile` :
+
+```dockerfile
+FROM nginx:latest
+COPY index.html /usr/share/nginx/html/
+```
+
+Construire l'image :
+
+```sh
+docker build -t mon-nginx .
+```
+
+---
+
+## 4. Exercices récapitulatifs
+
+### 4.1. Démarrer un serveur Web Apache
+
+#### Dockerfile :
+
+```dockerfile
+FROM httpd:latest
+COPY ./myconfig.conf /usr/local/apache2/conf/httpd.conf
+```
+
+Configurer les virtual hosts dans `httpd.conf` :
+
+```
+Listen 8080
+<VirtualHost *:8080>
+    DocumentRoot /usr/local/apache2/htdocs/
+</VirtualHost>
+```
+
+Démarrer le container :
+
+```sh
+docker run -d -p 80:80 -p 8080:8080 mon-apache
+```
+
+### 4.2. Lancer un résolveur Bind
+
+Exécuter Bind9 en container :
+
+```sh
+docker run -d --name my-bind9 -p 1053:53/udp -p 1053:53/tcp ubuntu/bind9
+```
+
+Tracer le trafic avec Wireshark pour vérifier la résolution DNS.
+
+### 4.3. Container avec script Python
+
+#### Dockerfile :
+
+```dockerfile
+FROM python:latest
+ADD script.py .
+CMD python3 script.py
+```
+
+#### script.py :
+
+```python
+from datetime import datetime
+now = datetime.now()
+print(f"Nous sommes le {now.date()} à {now.time()}")
+```
+
+Démarrer le container :
+
+```sh
+docker run --name horloge horloge
+```
+
+**Exemple de sortie :**
+
+```
+Nous sommes le 2025-02-03 à 18:54:14.018834
+```
+
+---
+
+Ce document est formaté pour être bien affiché sur un GitHub Wiki. 🚀
