@@ -1,8 +1,8 @@
 ## Auteurs
 
-- Théo
-- Barish
-- **Date de réalisation :** 03/02/2025  
+Théo
+Barish
+Date de réalisation : 03/02/2025  
 
 ---
 
