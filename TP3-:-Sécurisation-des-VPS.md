@@ -1,38 +1,80 @@
-TP3 : Sécurisation des VPS
-Noms des auteurs :
+## Noms des auteurs :
 
-Hoedenaeken Nicolas
-Hausman Pierre-Alexandre
-Robert Charles
+- Théo  
+- Barish
 
-Date de réalisation : 17/02/2025
+**Date de réalisation :** 17/02/2025  
 
-1. Mise en oeuvre de la procédure de sécurisation proposée par OVH
-Dans la TODO list ci-dessous, merci d'indiquer ce qui est réalisé et de documenter les commandes que vous avez utilisées (NOTE : Attention à ne pas mettre d'informations sensibles tel que des mots de passe si votre Wiki est accessible publiquement!.
+---
+
+## 1. Mise en oeuvre de la procédure de sécurisation proposée par OVH
+
+Dans la TODO list ci-dessous, merci d'indiquer ce qui est réalisé et de documenter les commandes utilisées.
+
+> **NOTE :** Attention à ne pas mettre d'informations sensibles telles que des mots de passe si votre Wiki est accessible publiquement !
 
 Indiquez également soigneusement, pour chaque point, comment vous avez validé son implémentation.
 
- Mettre à jour le système d'exploitation -> sudo apt update && sudo apt -y upgrade
- Modifier le port d'écoute SSH par défaut. -> fichier /etc/ssh/sshd_conf modifier le Port (par défaut 22)
- Créer un utilisateur avec des droits restreints -> sudo adduser <newuser>
- Désactiver l'accès SSH de l'utilisateur root -> /etc/ssh/sshd_config PermitRootLogin no
- Configurer le pare-feu : Indiquez les règles choisies (et mettez les à jour au fur et à mesure du semestre) -> sudo apt install ufw, sudo ufw allow <ssh_port>, sudo ufw enable, sudo ufw status pour confirmer
- Installer Fail2ban et le configurer pour éviter les attaques brute-force sur SSH. Indiquez les règles choisies (et mettez les à jour au fur et à mesure du semestre) -> éditer les règles du jail sshd avec elle préconniser dans le tuto OVH:
-[sshd]
-enabled = true
-port = <ssh_port>
-filter = sshd
-maxretry = 3
-findtime = 5m
-bantime  = 30
-puis sudo touch /var/log/auth.log
+### Tâches effectuées
 
-2. Mise en place de l'authentification SSH par clé
-génération d'une clé ssh ssh-keygen
-Copie de la clé sur le VPS ssh-copy-id <host>@<ip> ou si ça ne marche pas copier le contenue de id_ed25519.pub/id_rsa.pub dans ~/.ssh/authorized_keys
-Desactiver l'authentification par mot de passe -> sudo nano /etc/ssh/sshd_config.d/50-cloud-init.conf
-3. Ajout d'un utilisateur externe
-a mettre dans un fichier .sh, puis sh file.sh <newuser>
+- **Mettre à jour le système d'exploitation**
+  ```sh
+  sudo apt update && sudo apt -y upgrade
+  ```
+- **Modifier le port d'écoute SSH par défaut**
+  - Modifier le fichier `/etc/ssh/sshd_config` et changer la valeur du port (par défaut 22).
+- **Créer un utilisateur avec des droits restreints**
+  ```sh
+  sudo adduser <newuser>
+  ```
+- **Désactiver l'accès SSH de l'utilisateur root**
+  - Modifier le fichier `/etc/ssh/sshd_config` et mettre `PermitRootLogin no`.
+- **Configurer le pare-feu**
+  ```sh
+  sudo apt install ufw
+  sudo ufw allow <ssh_port>
+  sudo ufw enable
+  sudo ufw status  # Pour confirmer l'état du pare-feu
+  ```
+- **Installer Fail2ban et le configurer pour éviter les attaques brute-force sur SSH**
+  - Modifier `/etc/fail2ban/jail.local` avec la configuration suivante :
+    ```ini
+    [sshd]
+    enabled = true
+    port = <ssh_port>
+    filter = sshd
+    maxretry = 3
+    findtime = 5m
+    bantime  = 30
+    ```
+  - Activer le journal des tentatives de connexion :
+    ```sh
+    sudo touch /var/log/auth.log
+    ```
+
+---
+
+## 2. Mise en place de l'authentification SSH par clé
+
+- **Génération d'une clé SSH**
+  ```sh
+  ssh-keygen
+  ```
+- **Copie de la clé sur le VPS**
+  ```sh
+  ssh-copy-id <user>@<ip>
+  ```
+  *Si cela ne fonctionne pas, copier le contenu de `id_ed25519.pub` ou `id_rsa.pub` dans `~/.ssh/authorized_keys` sur le serveur.*
+- **Désactiver l'authentification par mot de passe**
+  - Modifier le fichier `/etc/ssh/sshd_config.d/50-cloud-init.conf` et mettre `PasswordAuthentication no`.
+
+---
+
+## 3. Ajout d'un utilisateur externe
+
+Voici un script pour créer un utilisateur et le configurer :
+
+```sh
 #!/bin/bash
 
 # Check if an argument is provided
@@ -58,7 +100,13 @@ sudo -u $name touch /home/$name/.ssh/authorized_keys
 sudo passwd -e $name
 
 echo "User $name has been created and configured."
+```
 
-Attention de ne pas oublier de mettre la clé publique dans le fichier authorized_keys
-4. Prise en main du VPS
-Indiquez sur quel VPS un site web a été déployé.
+> **Attention :** Ne pas oublier d'ajouter la clé publique de l'utilisateur dans `authorized_keys` !
+
+---
+
+## 4. Prise en main du VPS
+
+Indiquez ici sur quel VPS un site web a été déployé.
+
