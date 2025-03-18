@@ -1,10 +1,7 @@
-# Guide Docker
-
 ## Auteurs
 
-- **Nicolas Hoedenaeken**  
-- **Hausman Pierre-Alexandre**  
-- **Charles ROBERT**  
+- Théo
+- Barish
 - **Date de réalisation :** 03/02/2025  
 
 ---
@@ -205,15 +202,5 @@ print(f"Nous sommes le {now.date()} à {now.time()}")
 Démarrer le container :
 
 ```sh
-docker run --name horloge horloge
+docker run --name test test
 ```
-
-**Exemple de sortie :**
-
-```
-Nous sommes le 2025-02-03 à 18:54:14.018834
-```
-
----
-
-Ce document est formaté pour être bien affiché sur un GitHub Wiki. 🚀
