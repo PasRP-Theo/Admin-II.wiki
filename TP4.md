@@ -1,89 +1,166 @@
-# # TP4 : Mise en place et sécurisation du DNS public
+## TP4 : Mise en place et sécurisation du DNS public
 
+### Noms des auteurs :
+- Théo Mertens
+- Barish
 
-Noms des auteurs :  ....................................
-Date de réalisation : ....................................
+### Date de réalisation : 24/02/25
 
-# 1. Installation et configuration de Bind en tant que serveur autoritaire sur un VPS
+---
 
-Pour pouvoir disposer d'un DNS public, il faut avant tout disposer d'un **nom de domaine**.  Nous utiliserons comme domaine parent le domaine **ephec-ti.be**, et chacun de votre groupe disposera de son propre sous-domaine, nommé selon le pattern suivant : ```l[1|2]-[#groupe].ephec-ti.be```. Par exemple, le groupe 2TL1-1 disposera du nom de domaine ```l1-1.ephec-ti.be```.     
-## 1.1. Préparation
+## 1. Installation et configuration de Bind en tant que serveur autoritaire sur un VPS
 
-### Mise en place de l'environnement de travail.  
+### 1.1. Préparation
 
-**Organisation du VPS**
+#### Mise en place de l'environnement de travail
+**Organisation du VPS :**
+- Le projet est stocké dans le home de l'utilisateur `shared` : `~/dns`
+- Le dossier `~/dns/config_file` contient les fichiers de configuration du DNS
 
-Quelle sera votre hiérarchie de répertoires?  
+#### Repository GitHub et son Wiki
+- Le dépôt GitHub contient uniquement le dossier `DNS`, reprenant la même structure que sur le VPS.
 
-**Votre repository Github et son Wiki**
+#### Méthode de configuration
+- La configuration du service DNS est gérée via `named.conf` et les fichiers de zone.
+- Déploiement via Docker et `docker-compose.yml`.
 
-Quelle structure allez-vous donner au repository et au wiki ?  
+#### Nom de domaine
+- `l1-1.ephec-ti.be`
 
-**Méthode de configuration**
+---
 
-Quelle procédure de gestion des configurations votre groupe a-t'il choisi ? 
-### Nom de domaine 
+### 1.2. Mise en place du serveur autoritaire
 
-/ 
-## 1.2. Mise en place du serveur autoritaire
+#### 1.2.1 Premier test du container
+- Observations et conclusions sur le comportement pré-défini de Bind.
 
-### 1.2.1 Premier test du container
+#### 1.2.2 Configuration du mode autoritaire
 
-Qu'observez-vous comme comportement pré-défini dans ce serveur Bind?  Indiquez vos observations et vos conclusions.  
-### 1.2.2. Configuration du mode autoritaire 
+**Instructions utilisées :**
+- Interdiction de la récursion et mise en cache :
+  ```ini
+  allow-query-cache { none; };
+  recursion no;
+  ```
+- Accepter les requêtes depuis tout l’Internet :
+  ```ini
+  allow-query { any; };
+  ```
+- Définition du serveur en tant que maître :
+  ```ini
+  type master;
+  file "/etc/bind/zones/l1-1.zone";
+  allow-transfer { none; };
+  ```
 
-- Pour chacune des trois fonctionnalités listées plus haut, quelle(s) instruction(s) permet sa mise en oeuvre? 
-- Pourquoi interdit-on la récursion ? 
-- Devez-vous configurer une zone inverse pour votre sous-domaine ?  Pourquoi ?  
+**Pourquoi interdit-on la récursion ?**
+- Pour éviter que le serveur soit utilisé comme résolveur public, renforçant ainsi la sécurité.
 
+**Doit-on configurer une zone inverse ?**
+- Non, OVH s’en occupe déjà.
 
-Reproduisez ici votre fichier ```named.conf``` ainsi que votre fichier de zone.  Indiquez également pour chacun le lien vers la version courante sur le repository.  
+#### Configuration `named.conf` :
+```ini
+directory "/var/cache/bind";
+version "not currently available";
+allow-query { any; };
+allow-query-cache { none; };
+recursion no;
+```
 
-Faites le bilan de la validation : 
-- Quelles commandes avez-vous utilisées? 
-- Quels résultats avez-vous obtenus, et quelles conclusions pouvez-vous en tirer sur le fonctionnement de votre serveur DNS ?  
-- Comment avez-vous configuré les logs ? Y avez-vous bien accès ? 
-## 1.2.3. Construction d'une image pour votre serveur autoritaire
+#### Configuration `l1-1.zone` :
+```ini
+$ORIGIN l1-1.ephec-ti.be.
+$TTL 86400
 
-- Documentez votre Dockerfile. 
-- Comment avez-vous validé votre image ? 
-## 1.3. Délégation de la zone
+@       IN      SOA     ns.l1-1.ephec-ti.be. hostmaster.l1-1.ephec-ti.be. (
+                                        2025022801 ; Serial
+                                        21600      ; Refresh
+                                        3600       ; Retry
+                                        604800     ; Expire
+                                        86400 )    ; Minimum TTL
 
-- Indiquez ici les deux Resource Records à transférer à la zone parente
-- Montrez via des screenshots que la délégation fonctionne.  
+        IN      NS      ns.l1-1.ephec-ti.be.
+        IN      A       54.36.181.144
+ns      IN      A       54.36.181.144
+ns      IN      AAAA    2001:41d0:302:2200::5ebf
+www     IN      CNAME   ns
+```
 
-## 1.4. Validation du serveur autoritaire
+#### Validation :
+- **Commandes utilisées :** `dig`
+- **Logs accessibles via :** `docker logs dns`
 
-- Indiquez le screenshot avec l'état de validation Zonemaster
-- Expliquez avec vos mots ce que signifie chaque test
-- Faites le bilan de cette validation sur votre zone : quels sont les points d'amélioration ?  Si vous pouvez les réalisez, documentez les changements réalisés et montrez bien les screenshots du test de validation Zonemaster avant et après les modifications. 
+#### 1.2.3 Construction d'une image pour le serveur autoritaire
 
-## 1.5. Pour aller plus loin [facultatif]
+**Dockerfile :**
+```dockerfile
+FROM ubuntu/bind9
+COPY config_file/named.conf /etc/bind/named.conf
+COPY config_file/l1-1.zone /etc/bind/zones/l1-1.zone
+RUN apt-get update && \
+    apt-get -y install nano && \
+    chown -R bind:bind /etc/bind/zones && \
+    chmod -R 770 /etc/bind/zones
+CMD ["/usr/sbin/named", "-g", "-c", "/etc/bind/named.conf", "-u", "bind"]
+```
 
-Si vous avez mis en place un des bonus proposés, documentez votre travail ici. 
-# 2.  Sécurisation DNSSEC
+- **Validation de l’image :** via `zonemaster`
 
-## 2.1. Génération des clés et signature de la zone
+---
 
-- Documentez les modifications effectuées
-- Après redémarrage de votre serveur, quels changements observez-vous? 
-## 2.2. Validation de la clé publique via la zone parente
+### 1.3. Délégation de la zone
 
-- Documentez la procédure de création du record DS
-- Reproduisez ici votre record DS. 
+**Resource Records à transférer à la zone parente :**
+```ini
+l1-1 IN NS ns.l1-1
+ds.l1-1 IN A 54.36.181.144
+```
 
-## 2.3. Tester la sécurisation d'une zone DNS
+**Vérification avec `dig` :**
+```sh
+dig l1-1.ephec-ti.be
+```
 
- - Documentez et commentez ici les résultats obtenus en validant votre configuration avec les trois outils mentionnés. 
-## 2.4. Configurer un résolveur pour valider le DNSSEC
+---
 
-- Quelle(s) instruction(s) Bind permettent de contrôler si un résolveur effectue une validation DNSSEC ou non?  
+### 1.4. Validation du serveur autoritaire
 
-# Pour aller plus loin (facultatif)
+**Lien vers la validation Zonemaster :**  
+[[Zonemaster Report](https://www.zonemaster.net/fr/result/d33de3071e6159e1)](https://www.zonemaster.net/fr/result/d33de3071e6159e1)
 
-Si vous avez réalisé des bonus, documentez-les ici.  
+**Analyse des résultats**
+- Explication des tests effectués.
+- Points d’amélioration et captures d’écran des tests avant/après modifications.
 
+---
 
+## 2. Sécurisation DNSSEC
 
+### 2.1. Génération des clés et signature de la zone
+- Documentation des modifications effectuées.
+- Observation des changements après redémarrage du serveur.
 
+### 2.2. Validation de la clé publique via la zone parente
 
+**Commande de génération du record DS :**
+```sh
+dnssec-dsfromkey -2 <zonekey>.key
+```
+
+**Record DS généré :**
+```ini
+l1-1.ephec-ti.be. IN DS 64472 13 2 14CD84D0889884FC57941D1B96F4DFA50009ABF34CE64A2B09C2D6DD2CB40C37
+```
+
+### 2.3. Tester la sécurisation d'une zone DNS
+- Validation avec les outils recommandés.
+- Analyse des résultats.
+
+### 2.4. Configurer un résolveur pour valider le DNSSEC
+- Explication des options Bind permettant de contrôler la validation DNSSEC.
+
+---
+
+## 3. Pour aller plus loin (facultatif)
+Si des fonctionnalités bonus ont été mises en place, elles sont documentées ici.
