@@ -49,7 +49,7 @@
 - Définition du serveur en tant que maître :
   ```ini
   type master;
-  file "/etc/bind/zones/l1-1.zone";
+  file "/etc/bind/zones/l2-3.zone";
   allow-transfer { none; };
   ```
 
@@ -68,19 +68,19 @@ allow-query-cache { none; };
 recursion no;
 ```
 
-#### Configuration `l1-1.zone` :
+#### Configuration `l2-3.zone` :
 ```ini
-$ORIGIN l1-1.ephec-ti.be.
+$ORIGIN l2-3.ephec-ti.be.
 $TTL 86400
 
-@       IN      SOA     ns.l1-1.ephec-ti.be. hostmaster.l1-1.ephec-ti.be. (
+@       IN      SOA     ns.l2-3.ephec-ti.be. hostmaster.l2-3.ephec-ti.be. (
                                         2025022801 ; Serial
                                         21600      ; Refresh
                                         3600       ; Retry
                                         604800     ; Expire
                                         86400 )    ; Minimum TTL
 
-        IN      NS      ns.l1-1.ephec-ti.be.
+        IN      NS      ns.l2-3.ephec-ti.be.
         IN      A       54.36.181.144
 ns      IN      A       54.36.181.144
 ns      IN      AAAA    2001:41d0:302:2200::5ebf
@@ -97,7 +97,7 @@ www     IN      CNAME   ns
 ```dockerfile
 FROM ubuntu/bind9
 COPY config_file/named.conf /etc/bind/named.conf
-COPY config_file/l1-1.zone /etc/bind/zones/l1-1.zone
+COPY config_file/l2-3.zone /etc/bind/zones/l2-3.zone
 RUN apt-get update && \
     apt-get -y install nano && \
     chown -R bind:bind /etc/bind/zones && \
@@ -113,13 +113,13 @@ CMD ["/usr/sbin/named", "-g", "-c", "/etc/bind/named.conf", "-u", "bind"]
 
 **Resource Records à transférer à la zone parente :**
 ```ini
-l1-1 IN NS ns.l1-1
-ds.l1-1 IN A 54.36.181.144
+l2-3 IN NS ns.l2-3
+ds.l2-3 IN A 54.36.181.144
 ```
 
 **Vérification avec `dig` :**
 ```sh
-dig l1-1.ephec-ti.be
+dig l2-3.ephec-ti.be
 ```
 
 ---
@@ -150,7 +150,7 @@ dnssec-dsfromkey -2 <zonekey>.key
 
 **Record DS généré :**
 ```ini
-l1-1.ephec-ti.be. IN DS 64472 13 2 14CD84D0889884FC57941D1B96F4DFA50009ABF34CE64A2B09C2D6DD2CB40C37
+l2-3.ephec-ti.be. IN DS 64472 13 2 14CD84D0889884FC57941D1B96F4DFA50009ABF34CE64A2B09C2D6DD2CB40C37
 ```
 
 ### 2.3. Tester la sécurisation d'une zone DNS
