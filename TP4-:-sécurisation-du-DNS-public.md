@@ -96,12 +96,16 @@ www     IN      CNAME   ns
 **Dockerfile :**
 ```dockerfile
 FROM ubuntu/bind9
-COPY config_file/named.conf /etc/bind/named.conf
-COPY config_file/l2-3.zone /etc/bind/zones/l2-3.zone
+
+COPY configFile/named.conf /etc/bind/named.conf
+COPY configFile/l2-3.zone /etc/bind/zones/l2-3.zone
+
 RUN apt-get update && \
     apt-get -y install nano && \
+    mkdir -p /etc/bind/zones && \
     chown -R bind:bind /etc/bind/zones && \
     chmod -R 770 /etc/bind/zones
+
 CMD ["/usr/sbin/named", "-g", "-c", "/etc/bind/named.conf", "-u", "bind"]
 ```
 
