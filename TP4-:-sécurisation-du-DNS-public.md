@@ -25,7 +25,7 @@
 - Déploiement via Docker et `docker-compose.yml`.
 
 #### Nom de domaine
-- `l1-1.ephec-ti.be`
+- `l2-3.ephec-ti.be`
 
 ---
 
