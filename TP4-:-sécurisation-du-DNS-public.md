@@ -77,6 +77,8 @@ zone "l2-3.ephec-ti.be." {
   allow-transfer {
     none;
   };
+  inline-signing yes;
+  dnssec-policy default;
 };
 ```
 
