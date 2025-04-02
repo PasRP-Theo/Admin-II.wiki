@@ -61,11 +61,23 @@
 
 #### Configuration `named.conf` :
 ```ini
-directory "/var/cache/bind";
-version "not currently available";
-allow-query { any; };
-allow-query-cache { none; };
-recursion no;
+options {
+  directory "/var/cache/bind";
+  // version statement for security to avoid hacking known weaknesses
+  // if the real version number is revealed
+  version "not currently available";
+  allow-query { any; };
+  allow-query-cache { none; };
+  recursion no;
+};
+
+zone "l2-3.ephec-ti.be." {
+  type master;
+  file "/etc/bind/zone/l2-3.zone";
+  allow-transfer {
+    none;
+  };
+};
 ```
 
 #### Configuration `l2-3.zone` :
