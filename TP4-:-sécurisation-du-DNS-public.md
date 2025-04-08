@@ -82,22 +82,19 @@ zone "l2-3.ephec-ti.be." {
 };
 ```
 
-#### Configuration `l2-3.zone` :
+#### Configuration `l2-2.zone` :
 ```ini
-$ORIGIN l2-3.ephec-ti.be.
-$TTL 86400
-
-@       IN      SOA     ns.l2-3.ephec-ti.be. hostmaster.l2-3.ephec-ti.be. (
-                                        2025022801 ; Serial
-                                        21600      ; Refresh
-                                        3600       ; Retry
-                                        604800     ; Expire
-                                        86400 )    ; Minimum TTL
-
-        IN      NS      ns.l2-3.ephec-ti.be.
-        IN      A       54.36.181.144
+$ORIGIN l2-2.ephec-ti.be.
+$TTL 3600
+@       IN      SOA     ns.l2-2.ephec-ti.be. hostmaster.l2-2.ephec-ti.be. (
+                2025040801 ; Serial
+                21600      ; Refresh
+                3600       ; Retry
+                604800     ; Expire
+                86400    ; Minimum TTL
+)
+@       IN      NS      ns.l2-2.ephec-ti.be.
 ns      IN      A       54.36.181.144
-ns      IN      AAAA    2001:41d0:302:2200::5ebf
 www     IN      CNAME   ns
 ```
 
