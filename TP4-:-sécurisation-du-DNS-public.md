@@ -63,22 +63,20 @@
 ```ini
 options {
   directory "/var/cache/bind";
-  // version statement for security to avoid hacking known weaknesses
-  // if the real version number is revealed
   version "not currently available";
-  allow-query { any; };
-  allow-query-cache { none; };
-  recursion no;
+
+  recursion no; // interdit la récuirsion
+  allow-query-cache { none; }; // interdit la mise en cache
+  allow-query { any; }; // Permet les requêtes depuis n'importe où
+
 };
 
-zone "l2-3.ephec-ti.be." {
+zone "l2-2.ephec-ti.be." { // Définition du serveur en tant que maître de la zone
   type master;
-  file "/etc/bind/zone/l2-3.zone";
+  file "/etc/bind/l2-2.zone";
   allow-transfer {
     none;
   };
-  inline-signing yes;
-  dnssec-policy default;
 };
 ```
 
