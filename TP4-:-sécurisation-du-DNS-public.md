@@ -109,7 +109,7 @@ docker run \
 ```
 
 #### Validation :
-- **Commandes utilisées :** `dig`
+- **Commandes utilisées :** `dig @localhost www.l2-2.ephec-ti.be`
 - **Logs accessibles via :** `docker logs dns`
 
 #### 1.2.3 Construction d'une image pour le serveur autoritaire
