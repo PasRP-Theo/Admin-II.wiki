@@ -144,7 +144,7 @@ ns1.l2-2 IN    A     54.36.181.95
 
 **Vérification avec `dig` :**
 ```sh
-![Capture d'écran 2025-04-13 235801](https://github.com/user-attachments/assets/d98aa8b4-e476-40f7-a66c-b6c5db90267f)
+![Capture d'écran 2025-04-13 235801](https://github.com/user-attachments/assets/1d316271-5de3-4050-ad5f-b0675ebf6a60)
 ```
 
 ---
