@@ -138,13 +138,13 @@ CMD ["/usr/sbin/named", "-g", "-c", "/etc/bind/named.conf", "-u", "bind"]
 
 **Resource Records à transférer à la zone parente :**
 ```ini
-l2-3 IN NS ns.l2-3
-ds.l2-3 IN A 54.36.181.144
+l2-2    IN    NS    ns1.l2-2.ephec-ti.be.
+ns1.l2-2 IN    A     54.36.181.95
 ```
 
 **Vérification avec `dig` :**
 ```sh
-dig l2-3.ephec-ti.be
+![Capture d'écran 2025-04-13 235801](https://github.com/user-attachments/assets/d98aa8b4-e476-40f7-a66c-b6c5db90267f)
 ```
 
 ---
