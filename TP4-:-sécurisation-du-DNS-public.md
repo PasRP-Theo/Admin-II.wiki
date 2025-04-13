@@ -103,8 +103,8 @@ docker run \
     --name=dns \
     -p 53:53/udp \
     -p 53:53/tcp \
-    --mount type=bind,source=$(pwd)/configFile/named.conf,target=/etc/bind/named.conf \
-    --mount type=bind,source=$(pwd)/configFile/l2-2.ephec-ti.be.zone,target=/etc/bind/l2-2.ephec-ti.be.zone \
+    --mount type=bind,source=/home/groupe_admin/dns/configFile/named.conf,target=/etc/bind/named.conf \
+    --mount type=bind,source=/home/groupe_admin/dns/configFile/l2-2.zone,target=/etc/bind/l2-2.zone \
     internetsystemsconsortium/bind9:9.18
 ```
 
