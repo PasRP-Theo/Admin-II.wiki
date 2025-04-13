@@ -116,13 +116,11 @@ docker run \
 
 **Dockerfile :**
 ```dockerfile
-FROM ubuntu/bind9
+FROM internetsystemsconsortium/bind9:9.18
 
-COPY configFile/named.conf /etc/bind/named.conf
-COPY configFile/l2-2.zone /etc/bind/zone/l2-2.zone
-
-RUN apt-get update && apt-get -y install nano
-RUN chown -R bind:bind /etc/bind/zone && chmod -R 770 /etc/bind/zone
+ADD named.conf /etc/bind/named.conf
+ADD l2-2.zone /etc/bind/l2-2.zone
+RUN chown -R bind:bind /etc/bind/
 
 CMD ["/usr/sbin/named", "-g", "-c", "/etc/bind/named.conf", "-u", "bind"]
 ```
