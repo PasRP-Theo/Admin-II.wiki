@@ -126,6 +126,10 @@ RUN chown -R bind:bind /etc/bind/
 CMD ["/usr/sbin/named", "-g", "-c", "/etc/bind/named.conf", "-u", "bind"]
 ```
 
+### Créez votre Dockerfile Testez-le pour en valider le bon fonctionnement.
+![Capture d'écran 2025-04-13 203824](https://github.com/user-attachments/assets/060cf255-2b21-4c90-adee-42e1421cfb55)
+
+
 - **Validation de l’image :** via `zonemaster`
 
 ---
