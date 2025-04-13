@@ -2,7 +2,7 @@
 
 ### Noms des auteurs :
 - Théo Mertens
-- Barish
+- Baris Ozcelik
 
 ### Date de réalisation : 24/02/25
 
@@ -158,6 +158,7 @@ ns1.l2-2 IN    A     54.36.181.95
 - Explication des tests effectués.
 - Points d’amélioration et captures d’écran des tests avant/après modifications.
 
+![Capture d'écran 2025-04-14 002220](https://github.com/user-attachments/assets/25a06d36-151d-49d9-b0fe-2b151bd19b50)
 ---
 
 ## 2. Sécurisation DNSSEC
