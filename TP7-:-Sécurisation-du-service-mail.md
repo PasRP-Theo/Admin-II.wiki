@@ -28,10 +28,13 @@ wget "${DMS_GITHUB_URL}/compose.yaml"
 wget "${DMS_GITHUB_URL}/mailserver.env"
 
 
-nano compose.yaml
-hostname: mail.l2-2.ephec-ti.be
+Editez le fichier Compose en ajustant le champ hostname : indiquez le FQDN correspondant à votre MX
+
+![Capture d'écran 2025-04-18 013825](https://github.com/user-attachments/assets/08724afb-0454-4942-9c49-62fe9b274f05)
+
 
 Mettez la variable SSL_TYPE à la valeur letsencrypt : Nous utiliserons les certificats générés par certbot
+
 ![Capture d’écran 2025-04-18 013614](https://github.com/user-attachments/assets/d90ae48d-d925-4bc3-b653-53a58da1b6ff)
 
 nano mailserver.env
