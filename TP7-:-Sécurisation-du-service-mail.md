@@ -31,6 +31,9 @@ wget "${DMS_GITHUB_URL}/mailserver.env"
 nano compose.yaml
 hostname: mail.l2-2.ephec-ti.be
 
+Mettez la variable SSL_TYPE à la valeur letsencrypt : Nous utiliserons les certificats générés par certbot
+![Capture d’écran 2025-04-18 013614](https://github.com/user-attachments/assets/d90ae48d-d925-4bc3-b653-53a58da1b6ff)
+
 nano mailserver.env
 SSL_TYPE=letsencrypt
 
