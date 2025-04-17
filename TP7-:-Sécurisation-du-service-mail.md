@@ -21,6 +21,22 @@ Documentez brièvement la répartition de vos services sur les différents VPS, 
 2. Quel est le format de mailbox utilisé?  
 
 
+# 1.2 Récupération des fichiers du serveur mail
+
+DMS_GITHUB_URL="https://raw.githubusercontent.com/docker-mailserver/docker-mailserver/master"
+wget "${DMS_GITHUB_URL}/compose.yaml"
+wget "${DMS_GITHUB_URL}/mailserver.env"
+
+
+nano compose.yaml
+hostname: mail.l2-2.ephec-ti.be
+
+nano mailserver.env
+SSL_TYPE=letsencrypt
+
+
+
+
 # 2. Sécurisation du service mail
 
 
