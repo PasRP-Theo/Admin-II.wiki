@@ -26,7 +26,7 @@ Elle est divisée en 6 points :
 - Coté logique :  on a la bdd (MariaDB) et les mailBox users
 - Coté services : on a le DNS, Mail et Web
 
-## 2. Vulnérabilités et menaces :
+## 2. Vulnérabilités et menaces pesant sur ces biens :
 
 ### 2.1 VPS
 - Risques : panne matérielle, accès physique, catastrophe naturelle, incident réseau ou incendie  
@@ -61,7 +61,7 @@ Elle est divisée en 6 points :
 
 
 
-## 3. Évaluation des risques : 
+## 3. Évaluer des risques : 
 
 | #   | Menace                         | Proba     | Impact             | Risque       | Contre-mesure                                  |
 |-----|--------------------------------|-----------|--------------------|--------------|------------------------------------------------|
@@ -78,7 +78,7 @@ Elle est divisée en 6 points :
 
 
 
-## 4. Contre-mesures mises en place :
+## 4. Choisir et mettre en oeuvre des contre-mesures pour contrer les risques :
 
 ### VPS : 
 - Accès root désactivé, port SSH changé  
@@ -108,10 +108,12 @@ Elle est divisée en 6 points :
 
 
 
-## 5. Risques résiduels :
+## 5. Prévoir les risques résiduels et organiser la réaction en cas d’incident :
 
 - Panne OVH : pas de haute dispo automatique  
 - Mauvaise configuration Docker ou mise à jour critique = faille potentielle  
 - Service mail encore vulnérable au phishing  
 - DNSSEC pas encore déployé  
 - Reverse proxy : attention à la fuite de headers
+
+## 5. Evaluer et maintenir les contre-mesures :
