@@ -1,5 +1,9 @@
 # Analyse de Sécurité Informatique TP3 à TP7
 
+- Theo Mertens
+- Barish
+- Akbar
+
 Utilisation de l'IA pour la mise en forme git et quelques corrections de fautes de grammaires et orthographiques
 
 ## Introduction : 
