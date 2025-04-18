@@ -107,10 +107,8 @@ Elle est divisée en 6 points :
 
 ## 5. Prévoir les risques résiduels et organiser la réaction en cas d’incident :
 
-- Panne OVH : pas de haute dispo automatique  
-- Mauvaise configuration Docker ou mise à jour critique = faille potentielle  
-- Service mail encore vulnérable au phishing  
-- DNSSEC pas encore déployé  
-- Reverse proxy : attention à la fuite de headers
+il faut donc prévoir des procédures de détection, réaction et récupération. Les indicateurs RPO et RTO sont la pour ca. Une détection rapide avec des outils adéquats. La réaction permet de limiter la grandeur des dégâts, et la récupération permet un retour à la normale.
 
-## 5. Evaluer et maintenir les contre-mesures :
+## 6. Evaluer et maintenir les contre-mesures :
+
+- Mises à jour régulières des images Docker et patchs
