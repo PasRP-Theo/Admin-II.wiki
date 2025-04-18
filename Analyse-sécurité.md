@@ -15,6 +15,7 @@ Elle comporte six points :
 - Évaluer et maintenir les contre-mesures
 
 ## Schéma reseau:
+![image](https://github.com/user-attachments/assets/f1fccea8-245c-49bd-b8d4-c4e27e83ae09)
 
 ---
 
@@ -68,7 +69,7 @@ Elle comporte six points :
 | #   | Menace                         | Proba     | Impact             | Risque       | Contre-mesure                                  |
 |-----|--------------------------------|-----------|--------------------|--------------|------------------------------------------------|
 | 1   | DDoS                           | Faible    | Service KO         | Faible       | Reverse proxy, protection OVH                  |
-| 2   | Logiciels obsolètes            | Élevée    | Intrusion          | Élevé        | Mises à jour régulières                        |
+| 2   | Logiciels obsolètes            | Élevée    | Utilisation des failles        | Élevé        | Mises à jour régulières                        |
 | 3   | Panne matérielle               | Moyenne   | Perte données      | Élevé        | Sauvegardes, redondance                        |
 | 4   | Port MariaDB exposé           | Moyenne   | Accès non autorisé | Élevé        | Firewall, ports restreints                     |
 | 5   | Comptes mail peu sécurisés    | Élevée    | Vol d’accès        | Élevé        | MDP forts + MFA                                |
