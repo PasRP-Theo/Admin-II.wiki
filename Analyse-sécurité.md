@@ -16,7 +16,7 @@ Elle est divisée en 6 points :
 - Évaluer et maintenir les contre-mesures
 
 ## Schéma reseau:
-![image](https://github.com/user-attachments/assets/d5da2950-85ab-4d6e-b4a4-63cc0a1a85e1)
+![image](https://github.com/user-attachments/assets/7ed2dec3-d290-4a6d-9304-d58ebbb82e78)
 
 ---
 
