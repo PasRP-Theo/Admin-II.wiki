@@ -72,10 +72,6 @@ Elle est divisée en 6 points :
 | 4   | Port MariaDB exposé           | moyen  | fort    | fort   | Firewall                    |
 | 5   | Comptes mail peu sécurisés    | fort   | fort    | fort   | MDP plus forts                               |
 | 6   | Attaque DoS sur site web | Moyen | Moyen  | Moyen | Limitation de connexions         |
-| 7   | Faible isolation Docker       | fort   | fort    | fort   | Réseaux isolés                 |
-| 8   | Volumes non sécurisés         | moyen  | fort    | fort   | Permissions                     |
-| 9   | Pas de TLS pour les mails     | moyen  | fort    | fort   | configuration stricte                |
-| 10  | DNS non sécurisé              | moyen  | fort    | fort   | configuration à jour                   |
 
 
 
