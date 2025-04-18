@@ -32,7 +32,7 @@ Elle comporte six points :
 
 ### 2.1 VPS
 - Risques : panne matérielle, accès physique, catastrophe naturelle, incident réseau ou incendie  
-- Tous les services sont vulnérables au **DDoS** et au **manque de mises à jour**
+- Tous les services sont vulnérables au DDoS et au manque de mises à jour
 
 ### 2.2 Base de données
 - Ports exposés  
