@@ -28,31 +28,31 @@ Elle est divisée en 6 points :
 
 ## 2. Vulnérabilités et menaces pesant sur ces biens :
 
-### 2.1 VPS
+### VPS : 
 - les risques : panne matérielle, accès physique pas disponible ou catastrophe naturelle 
 - Pas a l'abris de DDoS et au manque de mises à jour
 
-### 2.2 Base de données
+### Base de données :
 - les ports sont exposés  
 - mauvais isolement Docker  
 - volumes pas sécurisés  
 
-### 2.3 Mailbox
+### Mailbox :
 - Volumes pas sécurisés  
 - Open relay  
 - Mots de passe faibles
 
-### 2.4 Service mail
+### Service mail :
 - Pas de chiffrement 
 - Mauvaise configuration SPF, DKIM et DMARC  
 - Pas d’anti-spam
 
-### 2.5 DNS
+### DNS :
 - DNS tunneling
 - Pas de DNSSEC  
 - Le transfert de zone n'est pas sécurisé
 
-### 2.6 Web
+### Web :
 - Mauvais contrôle d’accès   
 - Configuration négligée  
 - Logs et alertes absents
@@ -61,8 +61,8 @@ Elle est divisée en 6 points :
 
 ## 3. Évaluer des risques : 
 
-- proba : faible, moyen, fort
-- impact : faible, moyen, fort
+- Proba : faible, moyen, fort
+- Impact : faible, moyen, fort
 
 | #   | Menace                         | Proba  | Impact  | Risque | Contre-mesure                                  |
 |-----|--------------------------------|--------|---------|--------|------------------------------------------------|
@@ -81,28 +81,23 @@ Elle est divisée en 6 points :
 - Accès root désactivé, port SSH changé  
 - Authentification par clé uniquement  
 - UFW configuré + Fail2ban actif  
-- Réseaux Docker isolés
 
 ### Web :
-- HTTPS via Nginx reverse proxy  
-- Aucune donnée sensible côté client  
-- Vérification des autorisations côté backend
+- HTTPS via Nginx reverse proxy
 
 ### Mail :
-- SPF, DKIM, DMARC correctement configurés  
-- SMTP non ouvert, pas d’open relay  
-- Mots de passe forts, MFA possible
+- SPF, DKIM, DMARC doit etre correctement configurés  
+- pas d’open relay  
+- mots de passe forts
 
 ### DNS :
-- Accès BIND restreint en lecture  
-- Transfert de zone limité aux IP autorisées  
-- DNSSEC prévu
+- Accès BIND restreint en lecture 
+- Transfert de zone limité aux IP autorisées 
 
 ### Base de données :
-- Port MariaDB non exposé  
-- Utilisateur non-root utilisé  
-- Volumes sécurisés
-
+- Port MariaDB pas exposé  
+- Utilisateur qui n'est pas du root a utilisé
+- les volumes à sécurisés
 
 
 ## 5. Prévoir les risques résiduels et organiser la réaction en cas d’incident :
