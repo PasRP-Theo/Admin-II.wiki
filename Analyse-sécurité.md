@@ -4,12 +4,9 @@
 - Barish
 - Akbar
 
-Utilisation de l'IA pour la mise en forme git et quelques corrections de fautes de grammaires et orthographiques
+Utilisation de l'IA pour la mise en forme git
 
 ## Introduction : 
-
-Cette analyse de sécurité vise à identifier, évaluer et traiter les risques liés aux services mis en place durant les TP3 à TP7 : DNS, Web, Mail, et Docker.    
-Le but est de proposer une sécurité "by design".
 
 Elle est divisée en 6 points :  
 - Identifier les biens à protéger  
