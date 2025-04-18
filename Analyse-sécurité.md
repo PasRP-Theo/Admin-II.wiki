@@ -1,5 +1,7 @@
 # Analyse de Sécurité Informatique TP3 à TP7
 
+Utilisation de l'IA pour la mise en forme git et quelques corrections de fautes de grammaires et orthographiques
+
 ## Introduction : 
 
 Cette analyse de sécurité vise à identifier, évaluer et traiter les risques liés aux services mis en place durant les TP3 à TP7 : DNS, Web, Mail, et Docker (hébergé sur VPS).  
