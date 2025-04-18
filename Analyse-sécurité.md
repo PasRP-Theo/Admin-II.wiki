@@ -38,28 +38,26 @@ Elle comporte six points :
 - Ports exposés  
 - Mauvais isolement Docker  
 - Identifiants en clair  
-- Volumes non protégés  
-- Usage du compte root
+- Volumes pas sécurisés  
 
 ### 2.3 Mailbox
-- Volumes accessibles  
+- Volumes pas sécurisés  
 - Open relay  
 - Mots de passe faibles
 
 ### 2.4 Service mail
-- Pas de chiffrement TLS  
-- Mauvaise configuration SPF/DKIM/DMARC  
+- Pas de chiffrement 
+- Mauvaise configuration SPF, DKIM et DMARC  
 - Pas d’anti-spam
 
 ### 2.5 DNS
-- Falsification de réponses  
-- DNS tunneling  
-- Absence de DNSSEC  
-- Transfert de zone non sécurisé
+- Falsification des réponses  
+- DNS tunneling
+- Pas de DNSSEC  
+- Le transfert de zone n'est pas sécurisé
 
 ### 2.6 Web
-- Mauvais contrôle d’accès  
-- Failles cryptographiques  
+- Mauvais contrôle d’accès   
 - Configuration négligée  
 - Logs et alertes absents
 
@@ -84,28 +82,28 @@ Elle comporte six points :
 
 ## 4. Contre-mesures mises en place :
 
-### VPS
+### VPS : 
 - Accès root désactivé, port SSH changé  
 - Authentification par clé uniquement  
 - UFW configuré + Fail2ban actif  
 - Réseaux Docker isolés
 
-### Web
+### Web :
 - HTTPS via Nginx reverse proxy  
 - Aucune donnée sensible côté client  
 - Vérification des autorisations côté backend
 
-### Mail
+### Mail :
 - SPF, DKIM, DMARC correctement configurés  
 - SMTP non ouvert, pas d’open relay  
 - Mots de passe forts, MFA possible
 
-### DNS
+### DNS :
 - Accès BIND restreint en lecture  
 - Transfert de zone limité aux IP autorisées  
 - DNSSEC prévu
 
-### Base de données
+### Base de données :
 - Port MariaDB non exposé  
 - Utilisateur non-root utilisé  
 - Volumes sécurisés
@@ -119,16 +117,3 @@ Elle comporte six points :
 - Service mail encore vulnérable au phishing  
 - DNSSEC pas encore déployé  
 - Reverse proxy : attention à la fuite de headers
-
-
-
-## 6. Amélioration continue :
-
-- Audits réguliers (logs, fail2ban, mises à jour)  
-- `unattended-upgrades` pour les patchs critiques  
-- Backups automatiques + tests de restauration  
-- Alertes à mettre en place (fail2ban, `auth.log`, Nginx)  
-- Intégration de scanners de vulnérabilités (Lynis, Trivy)  
-- Documentation versionnée sur un wiki GitHub  
-- Mention explicite de l’usage de ChatGPT pour l’analyse
-
