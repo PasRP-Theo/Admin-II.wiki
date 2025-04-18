@@ -83,7 +83,7 @@ Elle est divisée en 6 points :
 - UFW configuré + Fail2ban actif  
 
 ### Web :
-- HTTPS via Nginx reverse proxy
+- HTTPS avec Nginx reverse proxy
 
 ### Mail :
 - SPF, DKIM, DMARC doit etre correctement configurés  
