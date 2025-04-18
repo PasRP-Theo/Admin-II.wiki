@@ -4,11 +4,10 @@ Utilisation de l'IA pour la mise en forme git et quelques corrections de fautes 
 
 ## Introduction : 
 
-Cette analyse de sécurité vise à identifier, évaluer et traiter les risques liés aux services mis en place durant les TP3 à TP7 : DNS, Web, Mail, et Docker (hébergé sur VPS).  
-Elle repose sur une démarche structurée inspirée du syllabus théorique et des méthodes **ISO 27005** et **NIST CSF**.  
-L’objectif est de proposer une sécurité "by design".
+Cette analyse de sécurité vise à identifier, évaluer et traiter les risques liés aux services mis en place durant les TP3 à TP7 : DNS, Web, Mail, et Docker.    
+Le but est de proposer une sécurité "by design".
 
-Elle comporte six points :  
+Elle est divisée en 6 points :  
 - Identifier les biens à protéger  
 - Lister les vulnérabilités et menaces pesant sur ces biens  
 - Évaluer les risques  
@@ -17,19 +16,15 @@ Elle comporte six points :
 - Évaluer et maintenir les contre-mesures
 
 ## Schéma reseau:
-![image](https://github.com/user-attachments/assets/f1fccea8-245c-49bd-b8d4-c4e27e83ae09)
+![image](https://github.com/user-attachments/assets/d5da2950-85ab-4d6e-b4a4-63cc0a1a85e1)
 
 ---
 
 ## 1. Biens à protéger : 
 
-- **Physiques** : VPS
-- **Logiques** :  
-  - Base de données MariaDB  
-  - Mailbox des utilisateurs  
-- **Services** : DNS, Mail et Web
-
-
+- Coté Physique : on a le VPS
+- Coté logique :  on a la bdd (MariaDB) et les mailBox users
+- Coté services : on a le DNS, Mail et Web
 
 ## 2. Vulnérabilités et menaces :
 
