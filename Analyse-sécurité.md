@@ -29,14 +29,13 @@ Elle est divisée en 6 points :
 ## 2. Vulnérabilités et menaces pesant sur ces biens :
 
 ### 2.1 VPS
-- Risques : panne matérielle, accès physique, catastrophe naturelle, incident réseau ou incendie  
-- Tous les services sont vulnérables au DDoS et au manque de mises à jour
+- les risques : panne matérielle, accès physique pas disponible ou catastrophe naturelle 
+- Pas a l'abris de DDoS et au manque de mises à jour
 
 ### 2.2 Base de données
-- Ports exposés  
-- Mauvais isolement Docker  
-- Identifiants en clair  
-- Volumes pas sécurisés  
+- les ports sont exposés  
+- mauvais isolement Docker  
+- volumes pas sécurisés  
 
 ### 2.3 Mailbox
 - Volumes pas sécurisés  
@@ -49,7 +48,6 @@ Elle est divisée en 6 points :
 - Pas d’anti-spam
 
 ### 2.5 DNS
-- Falsification des réponses  
 - DNS tunneling
 - Pas de DNSSEC  
 - Le transfert de zone n'est pas sécurisé
@@ -63,18 +61,21 @@ Elle est divisée en 6 points :
 
 ## 3. Évaluer des risques : 
 
-| #   | Menace                         | Proba     | Impact             | Risque       | Contre-mesure                                  |
-|-----|--------------------------------|-----------|--------------------|--------------|------------------------------------------------|
-| 1   | DDoS                           | Faible    | Service KO         | Faible       | Reverse proxy, protection OVH                  |
-| 2   | Logiciels obsolètes            | Élevée    | Utilisation des failles        | Élevé        | Mises à jour régulières                        |
-| 3   | Panne matérielle               | Moyenne   | Perte données      | Élevé        | Sauvegardes, redondance                        |
-| 4   | Port MariaDB exposé           | Moyenne   | Accès non autorisé | Élevé        | Firewall, ports restreints                     |
-| 5   | Comptes mail peu sécurisés    | Élevée    | Vol d’accès        | Élevé        | MDP forts + MFA                                |
-| 6   | SPF/DKIM/DMARC mal configurés | Élevée    | Spoofing           | Élevé        | Tests de config, outils de validation          |
-| 7   | Faible isolation Docker       | Élevée    | Accès croisé       | Élevé        | Réseaux isolés, segmentation                   |
-| 8   | Volumes non sécurisés         | Moyenne   | Vol de données     | Élevé        | Permissions, chiffrement                       |
-| 9   | Pas de TLS pour les mails     | Moyenne   | Interception       | Élevé        | STARTTLS, configuration stricte                |
-| 10  | DNS non sécurisé              | Moyenne   | Fausse redirection | Élevé        | DNSSEC, config à jour                          |
+- proba : faible, moyen, fort
+- impact : faible, moyen, fort
+
+| #   | Menace                         | Proba  | Impact  | Risque | Contre-mesure                                  |
+|-----|--------------------------------|--------|---------|--------|------------------------------------------------|
+| 1   | DDoS                           | faible | fort    | moyen  | Reverse proxy, protection OVH                  |
+| 2   | Logiciels obsolètes            | fort   | fort    | fort   | Mises à jour régulières                        |
+| 3   | Panne matérielle               | moyen  | fort    | fort   | Sauvegardes                     |
+| 4   | Port MariaDB exposé           | moyen  | fort    | fort   | Firewall                    |
+| 5   | Comptes mail peu sécurisés    | fort   | fort    | fort   | MDP plus forts                               |
+| 6   | Attaque DoS sur site web | Moyen | Moyen  | Moyen | Limitation de connexions         |
+| 7   | Faible isolation Docker       | fort   | fort    | fort   | Réseaux isolés                 |
+| 8   | Volumes non sécurisés         | moyen  | fort    | fort   | Permissions                     |
+| 9   | Pas de TLS pour les mails     | moyen  | fort    | fort   | configuration stricte                |
+| 10  | DNS non sécurisé              | moyen  | fort    | fort   | configuration à jour                   |
 
 
 
