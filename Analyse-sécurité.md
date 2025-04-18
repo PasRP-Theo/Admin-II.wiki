@@ -24,7 +24,7 @@ Elle comporte six points :
 - **Logiques** :  
   - Base de données MariaDB  
   - Mailbox des utilisateurs  
-- **Services** : DNS, Mail, Web
+- **Services** : DNS, Mail et Web
 
 
 
