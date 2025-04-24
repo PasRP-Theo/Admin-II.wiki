@@ -32,6 +32,7 @@ Elle est divisée en 6 points :
 ### VPS : 
 - les risques : panne matérielle, accès physique pas disponible ou catastrophe naturelle 
 - Pas a l'abris de DDoS et au manque de mises à jour
+- vulnérable aux attaques par brute force si fail2ban mal configuré
 
 ### Base de données :
 - les ports sont exposés  
