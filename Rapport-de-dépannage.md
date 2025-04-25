@@ -1,62 +1,111 @@
+Utilisation de l'ia pour la mise en forme github
 
-# 1. Bug report
+## 1. Bug Report
+**Impossible de se connecter en SSH — Clé invalide après reconfiguration du VPS**
 
-Cette section doit être publiée à deux endroits : 
-- dans la section Issues de votre repository de groupe
-- dans la page Wiki contenant l'ensemble de votre rapport de troubleshooting
+### Description du bug
 
-Elle contiendra les éléments suivants : 
+Lors de la configuration du VPS, la connexion SSH ne va pas avec le cmd. La clé SSH utilisée ne fonctionne pas, probablement car elle a été mal générée, perdue ou mal copiée correctement dans la config. La seule solution a été de recréer une nouvelle clé SSH et de l’installer correctement sur le VPS.
 
-- Un titre, décrivant brièvement mais précisément le bug et son contexte
-- Un descriptif du bug, avec des screenshots illustrant les symptômes, avec :  
-	- le résultat normalement attendu
-	- le résultat obtenu (bug)
-- Un descriptif du système dans lequel le bug se produit
-	- infrastructure impliquée (idéalement avec un schéma)
-	- logiciels utilisés (avec leur version)
-	- configurations utilisées (pointeurs vers les fichiers)
-- Les étapes précises pour reproduire le bug
-- Eventuellement (pour l'issue Github) : un début d'analyse, listant quelques symptômes déjà collectés avec : 
-	- la commande ou l'outil utilisé, et dans quel contexte (machine source et machine cible notamment)
-	- le résultat obtenu  (screenshot)
-	- la conclusion que vous tirez de cette étape d'analyse
+#### Résultat attendu  
+Connexion au VPS via clé SSH :
+```bash
+ssh groupe_admin@54.36.180.92 -p 50072
+```
+Connexion réussie
+![Erreur SSH](https://github.com/user-attachments/assets/278d2e7d-8156-4ef1-bd38-bdeb3112a355)  
 
-# 2. Analyse du problème
+#### Résultat obtenu
 
-Dans cette section, vous listez systématiquement tous les symptômes collectés.  Pour chaque étape, vous donnez, brièvement mais précisément : 
-- la commande ou l'outil utilisé, et dans quel contexte (machine source et machine cible notamment)
-- le résultat obtenu  (screenshot)
-- la conclusion que vous tirez de cette étape d'analyse
+![Échec de connexion](https://github.com/user-attachments/assets/e4f3b9a0-c370-46da-a414-e22e2f89c70c)
 
-## Exemple de premier symptôme
-- Commande : depuis un poste client sur Internet, effectuer un ```ping www.lx-y.ephec-ti.be```. 
-- Résultat obtenu : 100% de perte, request timeout
-- Conclusions : 
-	- Le ping a pu partir vers une adresse IP => La résolution DNS a renvoyé une adresse
-	- Le ping n'est pas revenu => l'hôte est down ou les messages ICMP sont filtrés.  
-## Second symptome
-- Commande : ....
-- Résultat obtenu : ... 
-- Conclusions : .... 
+---
 
-# 3. Explication du problème 
-Détaillez ici ce qui posait problème  : 
-- Le bug en lui-même : ligne de config erronnée, opération non effectuée, ... 
-	- Ex : le serveur DNS n'a pas été redémarré après modification du fichier de zone
-- L'explication : pourquoi cette erreur a mené aux symptômes observés.  
-	- Ex : Tant que les configurations ne sont pas rechargées par ex. par un redémarrage, le serveur continue sur la version du fichier de zone qu'il a en mémoire, sans tenir compte des changements effectués sur le disque.  
+### Étapes pour reproduire le bug
 
-# 4. Correction du bug
-Donner les étapes pour corriger le bug. 
+1. Tenter une connexion SSH avec une clé non fonctionnelle :
+   ```bash
+   ssh groupe_admin@54.36.180.92 -p 50072
+   ```
+2. Obtenir une erreur de type :
+   ```
+   Permission denied (publickey).
+   ```
 
-# 5. Validation
+---
 
-## Procédure
-Documentez les étapes d' procédure de validation pour s'assurer que le bug est bien solutionné.  
-1.  Commande 1 - résultat attendu
-2. Commande 2 - résultat attendu
-3. ... 
+## 2. Analyse du problème
 
-## Vérification
-- Appliquez votre procédure et prouvez, en copiant ou en montrant un screenshot du résultat de chaque commande, que votre problème est résolu.  
+- **Commande** :  
+  ```bash
+  ssh groupe_admin@54.36.180.92 -p 50072
+  ```
+- **Résultat obtenu** :  
+  ```
+  Permission denied (publickey).
+  ```
+- **Conclusion** :  
+  La clé SSH utilisée ne correspond pas à celle enregistrée sur le serveur, ou est absente. Aucune méthode alternative (mot de passe) n'est possible.
 
+---
+
+## 3. Explication du problème
+
+- **Cause du bug** :  
+  La clé SSH configurée sur le client était soit corrompue, oubliée ou mal copiée sur le VPS.  
+  L’authentification par mot de passe étant désactivée, aucune autre connexion n’était possible.
+
+- **Conséquence** :  
+  Le VPS est devenu inaccessible avec ce type de connexion, ce qui rendait l'accessibilité au VPS impossible.
+
+---
+
+## 4. Correction du bug
+
+### Étapes de résolution
+
+1. Génération d’une nouvelle clé SSH sur le pc:
+   ```bash
+   ssh-keygen -t ed25519 -f ~/.ssh/nouvelle_cle
+   ```
+
+2. Connexion au VPS avec l'utilisateur 
+
+3. Ajout de la nouvelle clé publique dans :
+   ```bash
+   /home/groupe_admin/.ssh/authorized_keys
+   ```
+
+4. Redémarrage du service SSH :
+   ```bash
+   sudo systemctl restart ssh
+   ```
+
+---
+
+## 5. Validation
+
+### Procédure de validation
+
+1. Connexion avec la nouvelle clé :
+   ```bash
+   ssh groupe_admin@54.36.180.92 -p 50072
+   ```
+
+2. Résultat attendu :
+   ```bash
+   Linux vps-26789867 6.1.0-32-cloud-amd64 #1 SMP PREEMPT_DYNAMIC Debian 6.1.129-1 (2025-03-06) x86_64
+
+   Debian GNU/Linux comes with ABSOLUTELY NO WARRANTY.
+   Last login: Fri Apr 11 21:41:22 2025 from 80.200.62.237
+   groupe_admin@vps-26789867:~$
+   ```
+
+---
+
+### Vérification
+
+Connexion SSH établie avec succès :  
+![Connexion réussie](https://github.com/user-attachments/assets/591fa8cc-3ced-49ab-8e24-0a21c0e7cec9)
+
+Cela fonctionnait
