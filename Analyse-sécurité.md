@@ -40,25 +40,24 @@ Elle est divisée en 6 points :
 - Volumes non sécurisés : Données stockées sans protection adéquate, ce qui peut donner un accès non autorisé.
 
 ### Mailbox :
-- Volumes pas sécurisés  
-- Open relay  
-- Mots de passe faibles
+- Volumes non sécurisés : Données mail stockées sans chiffrement.
+- Open relay : Serveur mail qui peut-être utilisé pour relayer du spam.
+- Mots de passe faible : Mots de passe pas assez robustes ce qui ca facilite les fuites de comptes.
 
 ### Service mail :
-- Pas de chiffrement 
-- Mauvaise configuration SPF, DKIM et DMARC  
-- Pas d’anti-spam
+- Pas de chiffrement : Communications exposant les données à l'interception.
+- Mauvaise Configuration : SPF, DKIM et DMARC mal configurés => usurpation d'identité.
+- Pas d’anti-spam : Vulnérabilité aux mails malveillants.
 
 ### DNS :
-- DNS tunneling
-- Pas de DNSSEC  
-- Le transfert de zone n'est pas sécurisé
+- DNS tunneling : Technique permettant de contourner les contrôles réseau via des requêtes DNS.
+- Pas de DNSSEC : Vulnérabilité aux attaques d'empoisonnement de cache DNS.
+- Transfert de zone n'est pas sécurisé : Possibilité d'obtenir des informations complètes sur la structure DNS.
 
 ### Web :
-- Mauvais contrôle d’accès   
-- Configuration négligée  
-- Logs et alertes absents
-
+- Mauvais contrôle d’accès : Permissions mal définies pouvant permettre des accès non autorisés.
+- Configuration négligée : Paramètres par défaut ou mal optimisés créant des failles de sécurité.
+- Logs et alertes absents : Logs insuffisants empêchant la détection et l'analyse des incidents.
 
 
 ## 3. Évaluer des risques : 
