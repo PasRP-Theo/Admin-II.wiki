@@ -67,18 +67,18 @@ Elle est divisée en 6 points :
 
 ## 3. Évaluer des risques : 
 
-- Proba : faible, moyen, fort
-- Impact : faible, moyen, fort
-
-| #   | Menace                         | Proba  | Impact  | Risque | Contre-mesure                                  |
-|-----|--------------------------------|--------|---------|--------|------------------------------------------------|
-| 1   | DDoS                           | faible | fort    | moyen  | Reverse proxy, protection OVH                  |
-| 2   | Logiciels obsolètes            | fort   | fort    | fort   | Mises à jour régulières                        |
-| 3   | Panne matérielle               | moyen  | fort    | fort   | Sauvegardes                     |
-| 4   | Port MariaDB exposé           | moyen  | fort    | fort   | Firewall                    |
-| 5   | Comptes mail peu sécurisés    | fort   | fort    | fort   | MDP plus forts                               |
-| 6   | Attaque DoS sur site web | moyen | moyen  | moyen | Limitation de connexions         |
-
+| #   | Menace                              | Probabilité | Impact | Risque | Contre-mesure                                                                 |
+|-----|-------------------------------------|-------------|--------|--------|--------------------------------------------------------------------------------|
+| 1   | Attaque DDoS                        | Faible      | Fort   | Moyen  | Reverse proxy, protection OVH        |
+| 2   | Logiciels obsolètes                 | Fort        | Fort   | Fort   | Mises à jour régulières     |
+| 3   | Panne matérielle                    | Moyen       | Fort   | Fort   | Sauvegardes                 |
+| 4   | Port MariaDB exposé                 | Moyen       | Fort   | Fort   | Configuration du pare-feu, restriction d’accès par IP, isolation réseau       |
+| 5   | Comptes mail peu sécurisés          | Fort        | Fort   | Fort   | Politique de mots de passe renforcée, authentification à deux facteurs        |
+| 6   | Attaque DoS sur site web            | Moyen       | Moyen  | Moyen  | Limitation du nombre de connexions, cache distribué                           |
+| 7   | DNS tunneling                       | Faible      | Moyen  | Faible | Surveillance du trafic DNS, filtrage des requêtes anormales                   |
+| 8   | Open relay mail                     | Moyen       | Fort   | Fort   | Configuration restrictive du relais SMTP, authentification obligatoire        |
+| 9   | Absence de chiffrement mail         | Fort        | Moyen  | Fort   | Implémentation de TLS pour les communications SMTP                            |
+| 10  | Transfert de zone DNS non sécurisé  | Moyen       | Moyen  | Moyen  | Restriction des transferts aux serveurs autorisés uniquement                  |
 
 
 ## 4. Choisir et mettre en oeuvre des contre-mesures pour contrer les risques :
