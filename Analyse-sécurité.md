@@ -35,9 +35,9 @@ Elle est divisée en 6 points :
 - vulnérable aux attaques par brute force si fail2ban mal configuré
 
 ### Base de données :
-- les ports sont exposés  
-- mauvais isolement Docker  
-- volumes pas sécurisés  
+- Les ports sont exposés : Ports de base de données accessibles depuis l'extérieur ce qui facilite les tentatives d'intrusion.
+- Mauvaise Isolation Docker : Conteneurs mal configurés permettant une élévation de privilèges.
+- Volumes non sécurisés : Données stockées sans protection adéquate, ce qui peut donner un accès non autorisé.
 
 ### Mailbox :
 - Volumes pas sécurisés  
