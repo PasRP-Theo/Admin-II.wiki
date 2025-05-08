@@ -22,10 +22,15 @@ Elle est divisée en 6 points :
 ---
 
 ## 1. Biens à protéger : 
-
-- Coté Physique : on a le VPS
-- Coté logique :  on a la bdd (MariaDB) et les mailBox users
-- Coté services : on a le DNS, Mail et Web
+### Physique :
+- VPS (serveur virtuel privé) hébergé chez OVH
+### Logique :
+- La bdd (MariaDB)
+- Les mailBox users
+### Services :
+- Service DNS gérant la résolution de noms de domaine.
+- Service Mail.
+- Service Web hébergeant l'application principale.
 
 ## 2. Vulnérabilités et menaces pesant sur ces biens :
 
