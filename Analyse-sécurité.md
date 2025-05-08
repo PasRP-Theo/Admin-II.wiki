@@ -113,3 +113,6 @@ il faut donc prévoir des procédures de détection, réaction et récupération
 ## 6. Evaluer et maintenir les contre-mesures :
 
 - Mises à jour régulières des images Docker et patchs
+- Surveillance continue des logs et des comportements réseau
+- Tests périodiques des mécanismes de récupération
+- Audit des configurations (Mail, Web, DNS) tous les trimestres
