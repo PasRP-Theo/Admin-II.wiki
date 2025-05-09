@@ -100,15 +100,9 @@ Elle est divisée en 6 points :
 - Validation : Vérification hebdomadaire des logs de mise à jour et maintenance d'un registre des versions actuelles de tous les logiciels critiques.
 
 #### Attaques par force brute :
-- Contre-mesure : Sécurisation de l'accès SSH et déploiement de Fail2ban
+- Contre-mesure : UFW configuré + Fail2ban actif
 - Description : Désactivation de l'accès root direct, changement du port SSH standard, mise en place d'une authentification par clé uniquement et configuration de Fail2ban pour bloquer les adresses IP après plusieurs échecs d'authentification.
 - Validation : Tests périodiques de tentatives de connexion avec des outils comme Hydra pour vérifier le bon fonctionnement des blocages.
-
-(
-- Accès root désactivé, port SSH changé  
-- Authentification par clé uniquement  
-- UFW configuré + Fail2ban actif
-)
 
 ### Web :
 #### Mauvais contrôle d'accès
@@ -121,48 +115,32 @@ Elle est divisée en 6 points :
 - Description : Configuration optimisée de Nginx avec désactivation des fonctionnalités non essentielles, ajout d'en-têtes de sécurité (HSTS, CSP, X-Content-Type-Options) et restriction des méthodes HTTP autorisées.
 - Validation : Audits de configuration avec des outils comme Mozilla Observatory et correction des faiblesses identifiées.
 
-
-
 #### Logs et alertes absents
 - Contre-mesure : Mise en place d'un système de journalisation et de surveillance
 - Description : Configuration de logs détaillés pour le serveur web avec centralisation via ELK Stack (Elasticsearch, Logstash, Kibana) et définition d'alertes sur les événements suspects.
 - Validation : Vérification régulière de la collecte des logs et tests de déclenchement des alertes pour confirmer le bon fonctionnement du système de surveillance.
-
-(
-- HTTPS : Configuration Nginx en reverse proxy avec certificats Let's Encrypt.
-- Limitation de débit : Configuration pour prévenir les attaques par saturation.
-)
 
 ### Mail :
 #### Volumes non sécurisés
 - Contre-mesure : Chiffrement des données mail stockées
 - Description : Implémentation du chiffrement des volumes contenant les boîtes mail et définition de politiques de rétention des données.
 - Validation : Vérification de l'état du chiffrement par des tests de récupération de données depuis les volumes bruts.
+
 #### Configuration open relay :
 - Contre-mesure : Configuration restrictive du relais SMTP
 - Description : Configuration du serveur mail pour refuser le relais de messages provenant de sources non authentifiées et mise en place de listes d'expéditeurs autorisés.
 - Validation : Tests réguliers avec des outils de vérification d'open relay comme mxtoolbox.com pour confirmer le bon fonctionnement des restrictions.
 
-
-
 #### Mots de passe faibles :
-- Contre-mesure : Politique de mots de passe renforcée
+- Contre-mesure : Mots de passe renforcée
 - Description : Mise en place d'une politique exigeant des mots de passe d'au moins 12 caractères avec complexité (majuscules, minuscules, chiffres, symboles) et expiration tous les 90 jours.
 - Validation : Audits périodiques des mots de passe avec des outils comme John the Ripper pour identifier les mots de passe faibles et forcer leur renouvellement.
-
-(
-- SPF, DKIM, DMARC doit etre correctement configurés  
-- pas d’open relay  
-- mots de passe forts
-)
 
 ### DNS :
 #### DNS tunneling :
 - Contre-mesure : Surveillance du trafic DNS et filtrage des requêtes anormales
 - Description : Mise en place d'un système de détection d'anomalies dans les requêtes DNS (taille, fréquence, entropie des noms de domaine) et blocage des modèles suspects.
 - Validation : Tests périodiques de tentatives de tunneling DNS pour vérifier la détection et le blocage effectif.
-
-
 
 #### Absence de DNSSEC :
 - Contre-mesure : Implémentation progressive de DNSSEC
@@ -174,32 +152,21 @@ Elle est divisée en 6 points :
 - Description : Configuration pour limiter les transferts de zone aux serveurs secondaires légitimes avec authentification TSIG (Transaction SIGnature).
 - Validation : Tentatives de transfert de zone non autorisées pour vérifier les refus et confirmation des transferts légitimes avec les clés TSIG configurées.
 
-(
-- Accès BIND restreint en lecture 
-- Transfert de zone limité aux IP autorisées 
-)
-
 ### Base de données :
 #### Ports exposés à l'extérieur :
-- Contre-mesure : Isolation réseau et restriction d'accès
+- Contre-mesure : Configuration pour que le port MariaDB ne soit accessible qu'en interne. 
 - Description : Configuration du pare-feu UFW pour bloquer tout accès externe au port MariaDB (3306) et limitation des connexions uniquement aux conteneurs Docker autorisés via des réseaux Docker isolés.
 - Validation : Scans de ports réguliers depuis l'extérieur pour confirmer l'invisibilité du service et tests d'accès depuis différents conteneurs pour vérifier les restrictions.
 
 #### Mauvaise isolation Docker :
-- Contre-mesure : Durcissement de la configuration des conteneurs
+- Contre-mesure : Utilisation de comptes utilisateurs dédiés avec permissions minimales.
 - Description : Application du principe de moindre privilège avec drop des capabilities non nécessaires, limitation des ressources (CPU, RAM), et utilisation du mode read-only pour les systèmes de fichiers quand c'est possible.
 - Validation : Audits de sécurité Docker avec des outils comme Docker Bench Security et tests de tentatives d'évasion de conteneur.
 
 #### Volumes non sécurisés :
-- Contre-mesure : Chiffrement des données et gestion sécurisée des volumes
+- Contre-mesure : Chiffrement des données au repos, sauvegarde régulière et sécurisée.
 - Description : Mise en place du chiffrement des volumes Docker contenant les données MariaDB et configuration de permissions restrictives sur les fichiers de données.
 - Validation : Vérification périodique des permissions sur les volumes et test de récupération des données en cas de compromission du conteneur.
-
-(
-- Port MariaDB pas exposé : Configuration pour que le port MariaDB ne soit accessible qu'en interne. 
-- Utilisateur qui n'est pas du root a utilisé : Utilisation de comptes utilisateurs dédiés avec permissions minimales.
-- les volumes à sécurisés : Chiffrement des données au repos, sauvegarde régulière et sécurisée.
-)
 
 ## 5. Prévoir les risques résiduels et organiser la réaction en cas d’incident :
 
