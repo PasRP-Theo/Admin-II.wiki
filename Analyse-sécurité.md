@@ -89,7 +89,8 @@ Elle est divisée en 6 points :
 - UFW configuré + Fail2ban actif  
 
 ### Web :
-- HTTPS avec Nginx reverse proxy
+- HTTPS : Configuration Nginx en reverse proxy avec certificats Let's Encrypt.
+- Limitation de débit : Configuration pour prévenir les attaques par saturation.
 
 ### Mail :
 - SPF, DKIM, DMARC doit etre correctement configurés  
@@ -101,10 +102,9 @@ Elle est divisée en 6 points :
 - Transfert de zone limité aux IP autorisées 
 
 ### Base de données :
-- Port MariaDB pas exposé  
-- Utilisateur qui n'est pas du root a utilisé
-- les volumes à sécurisés
-
+- Port MariaDB pas exposé : Configuration pour que le port MariaDB ne soit accessible qu'en interne. 
+- Utilisateur qui n'est pas du root a utilisé : Utilisation de comptes utilisateurs dédiés avec permissions minimales.
+- les volumes à sécurisés : Chiffrement des données au repos, sauvegarde régulière et sécurisée.
 
 ## 5. Prévoir les risques résiduels et organiser la réaction en cas d’incident :
 
