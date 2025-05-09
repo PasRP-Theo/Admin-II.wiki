@@ -174,7 +174,4 @@ il faut donc prévoir des procédures de détection, réaction et récupération
 
 ## 6. Evaluer et maintenir les contre-mesures :
 
-- Mises à jour régulières des images Docker et patchs
-- Surveillance continue des logs et des comportements réseau
-- Tests périodiques des mécanismes de récupération
-- Audit des configurations (Mail, Web, DNS) tous les trimestres
+Le maintien d’un niveau de sécurité élevé passe par différentes actions comme la mise à jour des images Docker et des correctifs, la surveillance continue des logs et du réseau, les tests périodiques des mécanismes de sauvegarde et restauration, et les audits trimestriels des services critiques tels que Mail, Web et DNS.
