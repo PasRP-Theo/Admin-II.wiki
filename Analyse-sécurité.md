@@ -81,6 +81,7 @@ Elle est divisée en 6 points :
 | 10  | Transfert de zone DNS non sécurisé  | Moyen       | Moyen  | Moyen  | Restriction des transferts aux serveurs autorisés uniquement                  
 | 11  | brute force                         | Moyen       | Fort   | Moyen  | Double authentification, utilisation de mots de passe forts
 | 12  | Courriers indésirable               | Fort        | Fort   | Moyen  | Filtre anti-spam
+| 13  | absence de dnssec                   | moyen       | Fort   | fort   | Configuration de dnssec
 
 ## 4. Choisir et mettre en oeuvre des contre-mesures pour contrer les risques :
 
