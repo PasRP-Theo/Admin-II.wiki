@@ -79,8 +79,8 @@ Elle est divisée en 6 points :
 | 8   | Open relay mail                     | Moyen       | Fort   | Fort   | Configuration restrictive du relais SMTP, authentification obligatoire        |
 | 9   | Absence de chiffrement mail         | Fort        | Moyen  | Fort   | Implémentation de TLS pour les communications SMTP                            |
 | 10  | Transfert de zone DNS non sécurisé  | Moyen       | Moyen  | Moyen  | Restriction des transferts aux serveurs autorisés uniquement                  
-| 11  | brute force                         | Moyen       | Fort  | Moyen  | Double authentification, utilisation de mots de passe forts
-
+| 11  | brute force                         | Moyen       | Fort   | Moyen  | Double authentification, utilisation de mots de passe forts
+| 12  | Courriers indésirable               | Fort        | Fort   | Moyen  | Filtre anti-spam
 
 ## 4. Choisir et mettre en oeuvre des contre-mesures pour contrer les risques :
 
