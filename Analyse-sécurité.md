@@ -121,13 +121,45 @@ Pour finir, on a les volumes non sécurisés, on va chiffrer des données au rep
 
 ## 5. Prévoir les risques résiduels et organiser la réaction en cas d’incident :
 
-Tous les risques ne peuvent pas être complètement anticipés ou éliminés. C’est pourquoi il est essentiel de prendre en compte les risques résiduels, qu’ils soient connus mais non traités, ou totalement inconnus, comme les failles zero-day. Face à ces menaces, la prévention ne suffit plus : il devient crucial de disposer d’une stratégie de réaction rapide et efficace pour limiter les dégâts et assurer la continuité de l’activité.
+Tous les risques ne seront pas identifiés ou contrés, donc il est important de se prémunir contre ce qu'on appelle les risques résiduels. Ces derniers sont soit des risques identifiés mais non mitigés par des contre-mesures, soit des risques non connus (failles zero-day par ex.). Dans le premier cas, il importe de les documenter sérieusement, mais dans les deux cas, la seule solution est de travailler non pas à la prévention, mais plutôt à la réaction face à une attaque. L'objectif est alors de minimiser l'impact global de cette attaque, en mitigeant les dégâts et en rétablissant au plus vite le fonctionnement de l'organisation (business continuity). Idéalement, l'organisation devrait disposer d'un plan de reprise d'activité (Disaster Recovery Plan) pour définir les démarches à réaliser dans ce cas de figure.
+Deux métriques sont souvent utilisées pour la planification de la gestion en cas d'attaque : le RPO et le RTO.
 
-La mise en place d’un plan de reprise d’activité (Disaster Recovery Plan) permet de structurer les actions à entreprendre en cas d’incident majeur. Deux indicateurs clés guident cette démarche : le **RPO** (Recovery Point Objective), qui définit la quantité maximale de données que l’on accepte de perdre, et le **RTO** (Recovery Time Objective), qui correspond au temps maximal toléré d’indisponibilité d’un système.
+RPO : Recovery Point Objective : Durée maximum de données que l'organisation accepte de perdre lors d'une panne. La définition de cette métrique permettra notamment de définir une politique de backup adéquate.
+RTO : Recovery Time Objective. Il s'agira de la durée maximum admissible d'indisponibilité d'un système informatique. Cette durée inclura la détection, l'analyse, la réaction et la mise en œuvre des plans de secours, jusqu'au rétablissement du fonctionnement de la ressource considérée.
 
-Pour réagir efficacement, la première étape est la **détection**. Cela implique de surveiller en continu les systèmes et les réseaux à l’aide d’outils adaptés (logs, systèmes de détection/prévention d’intrusion, etc.). Une fois l’attaque identifiée, il faut **réagir rapidement** : mobiliser les bonnes personnes, comprendre la nature de l’incident, et le contenir pour en limiter les conséquences.
+Pour notre infrastructure, nous définissons :
 
-Enfin, la phase de **récupération** vise à restaurer l’état normal des services. Cela peut passer par un basculement vers des systèmes de secours, ou la restauration de sauvegardes, afin de reprendre l’activité dans les meilleurs délais tout en garantissant l’intégrité et la sécurité des données.
+Un RPO de 4 heures pour les services critiques (mail, DNS, web)
+Un RTO de 8 heures pour l'ensemble des services
+Détection
+Pour pouvoir réagir à une attaque, la première étape est de pouvoir la détecter. Nous avons mis en place les outils de détection suivants :
+
+Centralisation des logs via ELK Stack (Elasticsearch, Logstash, Kibana)
+Système de détection d'intrusion (IDS) Suricata pour surveiller le trafic réseau
+Surveillance de l'intégrité des fichiers avec OSSEC
+Alertes automatiques en cas d'événements suspects (connexions multiples échouées, requêtes anormales)
+Monitoring des performances système pour détecter les anomalies (charge CPU, utilisation mémoire)
+
+Réaction
+Une fois l'attaque détectée, il faut y réagir, c'est-à-dire l'analyser et arriver à l'arrêter, en y apportant une réponse. Notre procédure de réaction comprend :
+
+Chaîne d'escalade précise avec contacts d'urgence disponibles 24/7
+Procédure d'isolation des systèmes compromis du reste du réseau
+Protocole d'analyse forensique pour identifier l'origine et l'étendue de la compromission
+Documentation des actions entreprises pour faciliter l'analyse post-incident
+Communication aux parties prenantes selon la gravité de l'incident
+
+Récupération
+Enfin, en parallèle ou après l'étape de réaction, vient l'étape de récupération, visant à rétablir le bon fonctionnement de l'organisation. Notre plan de récupération inclut :
+
+Restauration des données à partir des sauvegardes chiffrées stockées hors-site
+Procédure de validation de l'intégrité des systèmes restaurés
+Mise en place temporaire de systèmes alternatifs pour les services critiques
+Plan de tests post-restauration pour vérifier le bon fonctionnement
+Analyse post-mortem pour améliorer nos défenses et procédures futures
+
+La documentation complète de notre plan de gestion des incidents est régulièrement mise à jour et des exercices de simulation sont organisés trimestriellement pour familiariser l'équipe avec les procédures.
+
 
 ## 6. Evaluer et maintenir les contre-mesures :
 
