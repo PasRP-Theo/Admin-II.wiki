@@ -52,7 +52,7 @@ Elle est divisée en 6 points :
 ### Service mail :
 - Pas de chiffrement : Communications exposant les données à l'interception.
 - Mauvaise Configuration : SPF, DKIM et DMARC mal configurés => usurpation d'identité.
-- Pas d’anti-spam : Vulnérabilité aux mails malveillants.
+- courriers indésirables : liens/pièces jointes malveillants, saturation boîte mail.
 
 ### DNS :
 - DNS tunneling : Technique permettant de contourner les contrôles réseau via des requêtes DNS.
