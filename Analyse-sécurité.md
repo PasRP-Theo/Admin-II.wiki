@@ -112,20 +112,11 @@ Ensuite, l'absence de DNSSEC qui se contre grâce a une implémentation progress
 Pour finir, le transfert de zone non sécurisé qui se contre a l'aide de restriction et authentification des transferts de zone, cela constiste en la configuration pour limiter les transferts de zone aux serveurs secondaires légitimes avec authentification TSIG, et on peut le valider grace a des tentatives de transfert de zone non autorisées pour vérifier les refus et confirmation des transferts légitimes avec les clés TSIG configurées.
 
 ### Base de données :
-#### Ports exposés à l'extérieur :
-- Contre-mesure : Configuration pour que le port MariaDB ne soit accessible qu'en interne. 
-- Description : Configuration du pare-feu UFW pour bloquer tout accès externe au port MariaDB (3306) et limitation des connexions uniquement aux conteneurs Docker autorisés via des réseaux Docker isolés.
-- Validation : Scans de ports réguliers depuis l'extérieur pour confirmer l'invisibilité du service et tests d'accès depuis différents conteneurs pour vérifier les restrictions.
+Pour commencer, on va parler des ports exposés à l'extérieur, on doit contrer ca en rendant les ports de mariaDB non accessible. Pour ce faire nous allons faire la configuration du pare-feu UFW pour bloquer tout accès externe au port MariaDB (3306) et limitation des connexions uniquement aux conteneurs Docker autorisés via des réseaux Docker isolés. On peut verifier cela a l'aide de scans de ports réguliers depuis l'extérieur pour confirmer l'invisibilité du service et tests d'accès depuis différents conteneurs pour vérifier les restrictions.
 
-#### Mauvaise isolation Docker :
-- Contre-mesure : Utilisation de comptes utilisateurs dédiés avec permissions minimales.
-- Description : Application du principe de moindre privilège avec drop des capabilities non nécessaires, limitation des ressources (CPU, RAM), et utilisation du mode read-only pour les systèmes de fichiers quand c'est possible.
-- Validation : Audits de sécurité Docker avec des outils comme Docker Bench Security et tests de tentatives d'évasion de conteneur.
+Ensuite, la mauvaise isolation Docker, pour contrer cela nous allons utiliser des comptes utilisateurs avec des permissions minimales. Nous allons utiliser le mode read-only pour les systèmes de fichiers quand c'est possible. on peut tester la fiabliter avec des tests de tentatives d'évasion de conteneur.
 
-#### Volumes non sécurisés :
-- Contre-mesure : Chiffrement des données au repos, sauvegarde régulière et sécurisée.
-- Description : Mise en place du chiffrement des volumes Docker contenant les données MariaDB et configuration de permissions restrictives sur les fichiers de données.
-- Validation : Vérification périodique des permissions sur les volumes et test de récupération des données en cas de compromission du conteneur.
+Pour finir, on a les volumes non sécurisés, on va chiffrer des données au repos, faire des sauvegardes régulières et sécurisées. Pour ce faire nous allons mettre en place du chiffrement des volumes Docker contenant les données MariaDB et configuration de permissions restrictives sur les fichiers de données. Pour le valider il suffit de faire des tests de récupération des données en cas de compromission du conteneur.
 
 ## 5. Prévoir les risques résiduels et organiser la réaction en cas d’incident :
 
