@@ -2,7 +2,7 @@
 
 - Theo Mertens (PasRP-Théo)
 - Barish (baris-ux)
-- Akbar
+- Akbar (akbarNz)
 
 Utilisation de l'IA pour la mise en forme git
 
