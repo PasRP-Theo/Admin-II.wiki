@@ -1,7 +1,7 @@
 # Analyse de Sécurité Informatique TP3 à TP7
 
 - Theo Mertens (PasRP-Théo)
-- Barish (PasRP-Théo)
+- Barish (baris-ux)
 - Akbar
 
 Utilisation de l'IA pour la mise en forme git
