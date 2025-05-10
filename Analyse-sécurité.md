@@ -82,6 +82,7 @@ Elle est divisée en 6 points :
 | 11  | Mots de passe faible                | Fort        | Fort   | Fort   | Ajout d'une double authentification, utilisation de mots de passe forts
 | 12  | Courriers indésirable               | Fort        | Fort   | Moyen  | Filtre anti-spam
 | 13  | absence de dnssec                   | moyen       | Fort   | fort   | Configuration de DNSSEC
+| 14  | fail2ban mal configuré              | Fort        | Fort   | fort   | Configuration correct des jails
 
 ## 4. Choisir et mettre en oeuvre des contre-mesures pour contrer les risques :
 
