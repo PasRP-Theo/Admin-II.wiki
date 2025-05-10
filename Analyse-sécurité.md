@@ -120,7 +120,13 @@ Pour finir, on a les volumes non sécurisés, on va chiffrer des données au rep
 
 ## 5. Prévoir les risques résiduels et organiser la réaction en cas d’incident :
 
-il faut donc prévoir des procédures de détection, réaction et récupération. Les indicateurs RPO et RTO sont la pour ca. Une détection rapide avec des outils adéquats. La réaction permet de limiter la grandeur des dégâts, et la récupération permet un retour à la normale.
+Tous les risques ne peuvent pas être complètement anticipés ou éliminés. C’est pourquoi il est essentiel de prendre en compte les risques résiduels, qu’ils soient connus mais non traités, ou totalement inconnus, comme les failles zero-day. Face à ces menaces, la prévention ne suffit plus : il devient crucial de disposer d’une stratégie de réaction rapide et efficace pour limiter les dégâts et assurer la continuité de l’activité.
+
+La mise en place d’un plan de reprise d’activité (Disaster Recovery Plan) permet de structurer les actions à entreprendre en cas d’incident majeur. Deux indicateurs clés guident cette démarche : le **RPO** (Recovery Point Objective), qui définit la quantité maximale de données que l’on accepte de perdre, et le **RTO** (Recovery Time Objective), qui correspond au temps maximal toléré d’indisponibilité d’un système.
+
+Pour réagir efficacement, la première étape est la **détection**. Cela implique de surveiller en continu les systèmes et les réseaux à l’aide d’outils adaptés (logs, systèmes de détection/prévention d’intrusion, etc.). Une fois l’attaque identifiée, il faut **réagir rapidement** : mobiliser les bonnes personnes, comprendre la nature de l’incident, et le contenir pour en limiter les conséquences.
+
+Enfin, la phase de **récupération** vise à restaurer l’état normal des services. Cela peut passer par un basculement vers des systèmes de secours, ou la restauration de sauvegardes, afin de reprendre l’activité dans les meilleurs délais tout en garantissant l’intégrité et la sécurité des données.
 
 ## 6. Evaluer et maintenir les contre-mesures :
 
