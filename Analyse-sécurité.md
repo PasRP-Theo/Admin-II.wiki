@@ -84,27 +84,14 @@ Elle est divisée en 6 points :
 ## 4. Choisir et mettre en oeuvre des contre-mesures pour contrer les risques :
 
 ### VPS : 
-#### Panne matérielle, accès physique non disponible, catastrophe naturelle :
-- Contre-mesure : Mise en place d'un système de sauvegarde externalisé et automatisé
-- Description : Configuration de sauvegardes quotidiennes chiffrées du système et des données vers un service cloud distinct du fournisseur VPS principal.
-- Validation : Tests de restauration mensuels à partir des sauvegardes pour vérifier l'intégrité et la complétude des données. Documenter le temps nécessaire à la restauration pour assurer le respect du RTO.
+Tout d'abord, nous avons les pannes matérielles, accès physique non disponible, catastrophe naturelle qui peut etre contrer avec la mise en place d'un système de sauvegarde externe, qui sauvegarderait de manière quotidienne les données sur un service cloud, On peut valider ceci en faisant un test de restauration sur base des données sauvegarder sur le cloud.
 
-#### Exposition aux attaques DDoS :
-- Contre-mesure : Activation de la protection anti-DDoS d'OVH et configuration d'un reverse proxy
-- Description : Utilisation des services de mitigation DDoS fournis par OVH, couplés à un reverse proxy Nginx configuré avec des règles de limitation de débit et de connections.
-- Validation : Simulations de charge périodiques pour vérifier la résistance de l'infrastructure et ajuster les seuils de déclenchement des protections.
+Ensuite, on a l'exposition aux attaques DDoS qui peut être contrer en activant la protection anti-DDoS d'ovh et en configurant un reverse proxy Nginx en limitant le débit de connections. On peut valider ceci en simulant plusieurs connections pour voir si la protection est efficace.
 
-#### Manque de mises à jour : 
-- Contre-mesure : Automatisation des mises à jour de sécurité
-- Description : Configuration de mises à jour automatiques pour les correctifs de sécurité, et création d'une procédure de vérification régulière des mises à jour majeures.
-- Validation : Vérification hebdomadaire des logs de mise à jour et maintenance d'un registre des versions actuelles de tous les logiciels critiques.
-
-#### Attaques par force brute :
-- Contre-mesure : UFW configuré + Fail2ban actif
-- Description : Désactivation de l'accès root direct, changement du port SSH standard, mise en place d'une authentification par clé uniquement et configuration de Fail2ban pour bloquer les adresses IP après plusieurs échecs d'authentification.
-- Validation : Tests périodiques de tentatives de connexion avec des outils comme Hydra pour vérifier le bon fonctionnement des blocages.
+Pour finir, les attaques par force brute qui peut se contrer en configurant un UFW et un Fail2ban actif, il consiste en la désactivation de l'accès root direct, changement du port SSH standard, mise en place d'une authentification par clé uniquement et configuration de Fail2ban pour bloquer les adresses IP après plusieurs échecs d'authentification et peut-être valider avec des tests de connections pour voir que cela se bloque bien
 
 ### Web :
+Tout d'abord, nous avons les mauvais contrôle d'accès
 #### Mauvais contrôle d'accès
 - Contre-mesure : Implémentation d'un système d'authentification robuste
 - Description : Mise en place d'un système d'authentification à plusieurs facteurs pour les accès administratifs et définition précise des rôles et permissions utilisateurs.
