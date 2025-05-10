@@ -98,36 +98,18 @@ Ensuite, on a la configuration négligée, dans lequel il faudrait durcir la con
 Pour finir, on a les logs et alertes absents qui se contre en ajoutant un système de logs détaillés du serveur web et un système d'alerte des évenements suspects. On peut valider ceci en vérifiant régulierement le contenu des logs et en testant les alertes installées
 
 ### Mail :
-#### Volumes non sécurisés
-- Contre-mesure : Chiffrement des données mail stockées
-- Description : Implémentation du chiffrement des volumes contenant les boîtes mail et définition de politiques de rétention des données.
-- Validation : Vérification de l'état du chiffrement par des tests de récupération de données depuis les volumes bruts.
+Tout d'abord, on a les volumes non sécurisés qui peuvent etre contrer par le chiffrement de données mail stockées, et on peut vérifier cela grâce a l'état du chiffrement a l'aide de tests de récupération de données depuis un volumes bruts
 
-#### Configuration open relay :
-- Contre-mesure : Configuration restrictive du relais SMTP
-- Description : Configuration du serveur mail pour refuser le relais de messages provenant de sources non authentifiées et mise en place de listes d'expéditeurs autorisés.
-- Validation : Tests réguliers avec des outils de vérification d'open relay comme mxtoolbox.com pour confirmer le bon fonctionnement des restrictions.
+Ensuite, la configuration open relay, qui peut-etre contrer a l'aide de restrictive du relais SMTP, cela consiste a la configuration du serveur mail pour refuser le relais de messages provenant de sources non authentifiées et mise en place de listes d'expéditeurs autorisés, et cela peut-etre valider grace a des outils de vérification d'open relay.
 
-#### Mots de passe faibles :
-- Contre-mesure : Mots de passe renforcée
-- Description : Mise en place d'une politique exigeant des mots de passe d'au moins 12 caractères avec complexité (majuscules, minuscules, chiffres, symboles) et expiration tous les 90 jours.
-- Validation : Audits périodiques des mots de passe avec des outils comme John the Ripper pour identifier les mots de passe faibles et forcer leur renouvellement.
+Pour finir, les mots de passe faibles, il suffit juste de renforcée les mots de passe en utilisant au moins 12 caractères avec complexité (majuscules, minuscules, chiffres, symboles). On peut valider ca grâce a des sites qui test la fiabilité des mots de passe
 
 ### DNS :
-#### DNS tunneling :
-- Contre-mesure : Surveillance du trafic DNS et filtrage des requêtes anormales
-- Description : Mise en place d'un système de détection d'anomalies dans les requêtes DNS (taille, fréquence, entropie des noms de domaine) et blocage des modèles suspects.
-- Validation : Tests périodiques de tentatives de tunneling DNS pour vérifier la détection et le blocage effectif.
+Pour commencer, on va parler du DNS tunneling, qui se contre a l'aide de surveillance du trafic DNS et filtrage des requêtes anormales, ca consiste a la mise en place d'un système de détection d'anomalies dans les requêtes DNS (taille, fréquence, entropie des noms de domaine) et blocage des modèles suspects. Cela se valide grâce a des tests de tentatives de tunneling DNS pour vérifier la détection et le blocage effectif.
 
-#### Absence de DNSSEC :
-- Contre-mesure : Implémentation progressive de DNSSEC
-- Description : Configuration de la signature DNSSEC pour le domaine principal et validation des entrées DNS signées.
-- Validation : Vérification de la chaîne de confiance DNSSEC avec des outils comme DNSViz et tests de résolution pour confirmer le fonctionnement correct.
+Ensuite, l'absence de DNSSEC qui se contre grâce a une implémentation progressive de DNSSEC, en configurant la signature DNSSEC pour le domaine principal et validation des entrées DNS signées et se valide avec différents outils du web et des tests de résolution pour confirmer le fonctionnement correct.
 
-#### Transfert de zone non sécurisé : 
-- Contre-mesure : Restriction et authentification des transferts de zone
-- Description : Configuration pour limiter les transferts de zone aux serveurs secondaires légitimes avec authentification TSIG (Transaction SIGnature).
-- Validation : Tentatives de transfert de zone non autorisées pour vérifier les refus et confirmation des transferts légitimes avec les clés TSIG configurées.
+Pour finir, le transfert de zone non sécurisé qui se contre a l'aide de restriction et authentification des transferts de zone, cela constiste en la configuration pour limiter les transferts de zone aux serveurs secondaires légitimes avec authentification TSIG, et on peut le valider grace a des tentatives de transfert de zone non autorisées pour vérifier les refus et confirmation des transferts légitimes avec les clés TSIG configurées.
 
 ### Base de données :
 #### Ports exposés à l'extérieur :
