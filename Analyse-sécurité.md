@@ -4,7 +4,7 @@
 - Barish (baris-ux)
 - Akbar (akbarNz)
 
-Utilisation de l'IA pour la mise en forme git
+Utilisation de l'IA pour la mise en forme git et quelques corrections de fautes d'orthographes
 
 ## Introduction : 
 
