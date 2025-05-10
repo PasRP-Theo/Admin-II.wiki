@@ -91,21 +91,11 @@ Ensuite, on a l'exposition aux attaques DDoS qui peut être contrer en activant 
 Pour finir, les attaques par force brute qui peut se contrer en configurant un UFW et un Fail2ban actif, il consiste en la désactivation de l'accès root direct, changement du port SSH standard, mise en place d'une authentification par clé uniquement et configuration de Fail2ban pour bloquer les adresses IP après plusieurs échecs d'authentification et peut-être valider avec des tests de connections pour voir que cela se bloque bien
 
 ### Web :
-Tout d'abord, nous avons les mauvais contrôle d'accès
-#### Mauvais contrôle d'accès
-- Contre-mesure : Implémentation d'un système d'authentification robuste
-- Description : Mise en place d'un système d'authentification à plusieurs facteurs pour les accès administratifs et définition précise des rôles et permissions utilisateurs.
-- Validation : Tests d'élévation de privilèges et vérification des contrôles d'accès pour confirmer l'efficacité des restrictions.
+Tout d'abord, nous avons les mauvais contrôle d'accès qui se contre a l'aide d'un système d'authentification robuste, en ajoutant des roles et permissions aux utilisateurs et il peut-être valider en testant les différents roles mis
 
-#### Configuration négligée
-- Contre-mesure : Durcissement de la configuration du serveur web
-- Description : Configuration optimisée de Nginx avec désactivation des fonctionnalités non essentielles, ajout d'en-têtes de sécurité (HSTS, CSP, X-Content-Type-Options) et restriction des méthodes HTTP autorisées.
-- Validation : Audits de configuration avec des outils comme Mozilla Observatory et correction des faiblesses identifiées.
+Ensuite, on a la configuration négligée, dans lequel il faudrait durcir la configuration du serveur web en configurant de manière optimisée  un Nginx avec la désactivation de fonctionnalités non essentielles et la restriction de methodes HTTP autorisées
 
-#### Logs et alertes absents
-- Contre-mesure : Mise en place d'un système de journalisation et de surveillance
-- Description : Configuration de logs détaillés pour le serveur web avec centralisation via ELK Stack (Elasticsearch, Logstash, Kibana) et définition d'alertes sur les événements suspects.
-- Validation : Vérification régulière de la collecte des logs et tests de déclenchement des alertes pour confirmer le bon fonctionnement du système de surveillance.
+Pour finir, on a les logs et alertes absents qui se contre en ajoutant un système de logs détaillés du serveur web et un système d'alerte des évenements suspects. On peut valider ceci en vérifiant régulierement le contenu des logs et en testant les alertes installées
 
 ### Mail :
 #### Volumes non sécurisés
