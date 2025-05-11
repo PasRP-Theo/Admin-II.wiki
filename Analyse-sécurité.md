@@ -84,7 +84,7 @@ Elle est divisée en 6 points :
 | 13  | absence de dnssec                   | moyen       | Fort   | fort   | Configuration de DNSSEC
 | 14  | fail2ban mal configuré              | Fort        | Fort   | fort   | Configuration correct des jails
 | 15  | SPF, DKIM et DMARC mal configurés   | moyen       | Fort   | fort   | Configuration correct de SPF, DKIM et DMARC
-
+| 16  | Volumes non sécurisés               | moyen       | Fort   | fort   | Chiffrement correct des volumes
 
 ## 4. Choisir et mettre en oeuvre des contre-mesures pour contrer les risques :
 
