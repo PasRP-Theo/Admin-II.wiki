@@ -83,6 +83,8 @@ Elle est divisée en 6 points :
 | 12  | Courriers indésirable               | Fort        | Fort   | Moyen  | Filtre anti-spam
 | 13  | absence de dnssec                   | moyen       | Fort   | fort   | Configuration de DNSSEC
 | 14  | fail2ban mal configuré              | Fort        | Fort   | fort   | Configuration correct des jails
+| 15  | SPF, DKIM et DMARC mal configurés   | moyen       | Fort   | fort   | Configuration correct de SPF, DKIM et DMARC
+
 
 ## 4. Choisir et mettre en oeuvre des contre-mesures pour contrer les risques :
 
