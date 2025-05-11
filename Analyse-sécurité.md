@@ -131,10 +131,8 @@ Deux métriques sont souvent utilisées pour la planification de la gestion en c
 RPO : Recovery Point Objective : Durée maximum de données que l'organisation accepte de perdre lors d'une panne. La définition de cette métrique permettra notamment de définir une politique de backup adéquate.
 RTO : Recovery Time Objective. Il s'agira de la durée maximum admissible d'indisponibilité d'un système informatique. Cette durée inclura la détection, l'analyse, la réaction et la mise en œuvre des plans de secours, jusqu'au rétablissement du fonctionnement de la ressource considérée.
 
-Pour notre infrastructure, nous définissons :
+Pour notre infrastructure, nous avons du définir:
 
-Un RPO de 4 heures pour les services critiques (mail, DNS, web)
-Un RTO de 8 heures pour l'ensemble des services
 Détection
 Pour pouvoir réagir à une attaque, la première étape est de pouvoir la détecter. Nous avons mis en place les outils de détection suivants :
 
