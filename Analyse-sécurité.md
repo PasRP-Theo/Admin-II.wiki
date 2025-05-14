@@ -127,8 +127,9 @@ Pour finir, on a les volumes non sécurisés, on va chiffrer des données au rep
 
 ## 5. Prévoir les risques résiduels et organiser la réaction en cas d’incident :
 
-Tous les risques ne seront pas identifiés ou contrés, donc il est important de se prémunir contre ce qu'on appelle les risques résiduels. Ces derniers sont soit des risques identifiés mais non mitigés par des contre-mesures, soit des risques non connus (failles zero-day par ex.). Dans le premier cas, il importe de les documenter sérieusement, mais dans les deux cas, la seule solution est de travailler non pas à la prévention, mais plutôt à la réaction face à une attaque. L'objectif est alors de minimiser l'impact global de cette attaque, en mitigeant les dégâts et en rétablissant au plus vite le fonctionnement de l'organisation (business continuity). Idéalement, l'organisation devrait disposer d'un plan de reprise d'activité (Disaster Recovery Plan) pour définir les démarches à réaliser dans ce cas de figure.
-Deux métriques sont souvent utilisées pour la planification de la gestion en cas d'attaque : le RPO et le RTO.
+Tous les risques ne seront pas identifiés ou contrés, donc il est important d'anticiper les risques résiduels. Ces derniers sont soit des risques identifiés mais non mitigés par des contre-mesures, soit des risques non connus (failles zero-day par ex.). Dans le premier cas, il est important de travailler sur base de reaction et non prévention. Le but est donc de rendre l'impact de cette attaque la moins importante possible.
+
+Deux techniques sont souvent utilisées pour la gestion en cas d'attaque : le RPO et le RTO.
 
 RPO : Recovery Point Objective : Durée maximum de données que l'organisation accepte de perdre lors d'une panne. La définition de cette métrique permettra notamment de définir une politique de backup adéquate.
 RTO : Recovery Time Objective. Il s'agira de la durée maximum admissible d'indisponibilité d'un système informatique. Cette durée inclura la détection, l'analyse, la réaction et la mise en œuvre des plans de secours, jusqu'au rétablissement du fonctionnement de la ressource considérée.
@@ -161,8 +162,6 @@ Procédure de validation de l'intégrité des systèmes restaurés
 Mise en place temporaire de systèmes alternatifs pour les services critiques
 Plan de tests post-restauration pour vérifier le bon fonctionnement
 Analyse post-mortem pour améliorer nos défenses et procédures futures
-
-La documentation complète de notre plan de gestion des incidents est régulièrement mise à jour et des exercices de simulation sont organisés trimestriellement pour familiariser l'équipe avec les procédures.
 
 
 ## 6. Evaluer et maintenir les contre-mesures :
