@@ -81,10 +81,12 @@ Elle est divisée en 6 points :
 | 10  | Transfert de zone DNS non sécurisé  | Moyen       | Moyen  | Moyen  | Restriction des transferts aux serveurs autorisés uniquement                  
 | 11  | Mots de passe faible                | Fort        | Fort   | Fort   | Ajout d'une double authentification, utilisation de mots de passe forts
 | 12  | Courriers indésirable               | Fort        | Fort   | Moyen  | Filtre anti-spam
-| 13  | absence de dnssec                   | moyen       | Fort   | fort   | Configuration de DNSSEC
-| 14  | fail2ban mal configuré              | Fort        | Fort   | fort   | Configuration correct des jails
-| 15  | SPF, DKIM et DMARC mal configurés   | moyen       | Fort   | fort   | Configuration correct de SPF, DKIM et DMARC
-| 16  | Volumes non sécurisés               | moyen       | Fort   | fort   | Chiffrement correct des volumes
+| 13  | absence de dnssec                   | moyen       | Fort   | Fort   | Configuration de DNSSEC
+| 14  | fail2ban mal configuré              | Fort        | Fort   | Fort   | Configuration correct des jails
+| 15  | SPF, DKIM et DMARC mal configurés   | moyen       | Fort   | Fort   | Configuration correct de SPF, DKIM et DMARC
+| 16  | Volumes non sécurisés               | moyen       | Fort   | Fort   | Chiffrement correct des volumes
+| 17  | Mauvais contrôle d’accès            | moyen       | Fort   | Fort   | 
+| 18  |                                     |             |        |        |
 
 ## 4. Choisir et mettre en oeuvre des contre-mesures pour contrer les risques :
 
