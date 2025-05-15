@@ -5,6 +5,7 @@
 - Akbar (akbarNz)
 
 Utilisation de l'IA pour la mise en forme git et quelques corrections de fautes d'orthographes
+Utilisation de Wikipedia pour RPO et RTO
 
 ## Introduction : 
 
