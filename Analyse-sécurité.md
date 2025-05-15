@@ -134,35 +134,20 @@ Deux techniques sont souvent utilisées pour la gestion en cas d'attaque : le RP
 RPO : Recovery Point Objective : Durée maximum de données que l'organisation accepte de perdre lors d'une panne. La définition de cette métrique permettra notamment de définir une politique de backup adéquate.
 RTO : Recovery Time Objective. Il s'agira de la durée maximum admissible d'indisponibilité d'un système informatique. Cette durée inclura la détection, l'analyse, la réaction et la mise en œuvre des plans de secours, jusqu'au rétablissement du fonctionnement de la ressource considérée.
 
-Pour notre infrastructure, nous avons du définir:
+Pour notre infrastructure, nous avons du définir 3 niveaux:
+
+- Detection
+- Reaction
+- Recuperation
 
 Détection
-Pour pouvoir réagir à une attaque, la première étape est de pouvoir la détecter. Nous avons mis en place les outils de détection suivants :
-
-Centralisation des logs via ELK Stack (Elasticsearch, Logstash, Kibana)
-Système de détection d'intrusion (IDS) Suricata pour surveiller le trafic réseau
-Surveillance de l'intégrité des fichiers avec OSSEC
-Alertes automatiques en cas d'événements suspects (connexions multiples échouées, requêtes anormales)
-Monitoring des performances système pour détecter les anomalies (charge CPU, utilisation mémoire)
+Pour pouvoir réagir à une attaque, la première étape est de savoir la détecter. Nous avons mis en place les outils de détection suivants : la centralisation des logs, le système de détection d'intrusion pour surveiller le trafic réseau, Monitoring des performances système pour détecter les anomalies et les alertes automatiques en cas d'événements suspects.
 
 Réaction
-Une fois l'attaque détectée, il faut y réagir, c'est-à-dire l'analyser et arriver à l'arrêter, en y apportant une réponse. Notre procédure de réaction comprend :
-
-Chaîne d'escalade précise avec contacts d'urgence disponibles 24/7
-Procédure d'isolation des systèmes compromis du reste du réseau
-Protocole d'analyse forensique pour identifier l'origine et l'étendue de la compromission
-Documentation des actions entreprises pour faciliter l'analyse post-incident
-Communication aux parties prenantes selon la gravité de l'incident
+Une fois l'attaque détectée, il faut y réagir, c'est-à-dire l'analyser et tenter et donc arriver à l'arrêter, en y apportant une réponse. Notre procédure de réaction comprend : la procédure d'isolation des systèmes compromis du reste du réseau, l'identification de l'origine et l'étendue de la menace et la communication entre les parties impactées
 
 Récupération
-Enfin, en parallèle ou après l'étape de réaction, vient l'étape de récupération, visant à rétablir le bon fonctionnement de l'organisation. Notre plan de récupération inclut :
-
-Restauration des données à partir des sauvegardes chiffrées stockées hors-site
-Procédure de validation de l'intégrité des systèmes restaurés
-Mise en place temporaire de systèmes alternatifs pour les services critiques
-Plan de tests post-restauration pour vérifier le bon fonctionnement
-Analyse post-mortem pour améliorer nos défenses et procédures futures
-
+Et pour finir la récupération inclut : la restauration des données à partir des sauvegardes chiffrées stockées hors-site, la procédure de validation de l'intégrité des systèmes restaurés et une mise en place temporaire de systèmes alternatifs pour les services importants.
 
 ## 6. Evaluer et maintenir les contre-mesures :
 
