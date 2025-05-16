@@ -90,9 +90,7 @@ Deux niveaux de pare-feu sont mis en place :
 ##### Pare-feu interne dans la zone Docker
 
 - Isole la zone Docker du reste du réseau
-- Autorise uniquement les flux nécessaires :
-  1. HTTP/HTTPS vers nginx
-  2. Communication interne entre services via des sous-réseaux Docker
+- Autorise uniquement les flux nécessaires : HTTP/HTTPS vers nginx et la communication interne entre services du sous-réseaux Docker.
 
 #### Administration
 
