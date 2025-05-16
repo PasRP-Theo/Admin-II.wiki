@@ -7,16 +7,7 @@
 ---
 
 - Utilisation de l'IA pour la mise en forme git et quelques corrections de fautes d'orthographes
-- Utilisation de Wikipedia pour RPO et RTO
-- OVH
-- Ubuntu. UFW - Uncomplicated Firewall. Disponible sur : [https://help.ubuntu.com/community/UFW](https://help.ubuntu.com/community/UFW)
-- Fail2Ban [https://www.fail2ban.org/wiki/](https://www.fail2ban.org/wiki/)
-- Mozilla [https://observatory.mozilla.org](https://observatory.mozilla.org)
-- OWASP [https://owasp.org/www-project-top-ten/](https://owasp.org/www-project-top-ten/)
-- MXToolbox [https://mxtoolbox.com](https://mxtoolbox.com)
-- DNSViz [https://dnsviz.net](https://dnsviz.net)
-- Docker [https://docs.docker.com/security/](https://docs.docker.com/security/)
-- MariaDB [https://mariadb.com/kb/en/security/](https://mariadb.com/kb/en/security/)
+- Utilisation de google / Wikipedia pour se documenter sur la plupart des informations mise.
 
 
 ## Introduction : 
@@ -34,9 +25,7 @@ Elle est divisée en 6 points :
 
 ### Explication schéma
 
-#### Accès depuis Internet
-
-Les clients externes accèdent au VPS avec l'IP publique `54.36.183.49 à travers un pare-feu principal. Ce dernier filtre les connexions et ne permet que l’accès à certains ports:
+Les externes accèdent au VPS avec l'IP publique `54.36.183.49 à travers un pare-feu principal. il filtre les connexions et ne permet que l’accès à certains ports:
 
 - SSH (port 55777)
 - HTTP (port 80) / HTTPS (port 443) : accès au site web
@@ -206,10 +195,11 @@ Pour finir, on a les volumes non sécurisés, on va chiffrer des données au rep
 
 Tous les risques ne seront pas identifiés ou contrés, donc il est important d'anticiper les risques résiduels. Ces derniers sont soit des risques identifiés mais non mitigés par des contre-mesures, soit des risques non connus (failles zero-day par ex.). Dans le premier cas, il est important de travailler sur base de reaction et non prévention. Le but est donc de rendre l'impact de cette attaque la moins importante possible.
 
-Deux techniques sont souvent utilisées pour la gestion en cas d'attaque : le RPO et le RTO.
+Deux techniques sont utilisées pour la gestion en cas d'attaque : le RPO et le RTO.
 
-RPO : Recovery Point Objective : Durée maximum de données que l'organisation accepte de perdre lors d'une panne. La définition de cette métrique permettra notamment de définir une politique de backup adéquate.
-RTO : Recovery Time Objective. Il s'agira de la durée maximum admissible d'indisponibilité d'un système informatique. Cette durée inclura la détection, l'analyse, la réaction et la mise en œuvre des plans de secours, jusqu'au rétablissement du fonctionnement de la ressource considérée.
+RPO (Recovery Point Objective) : durée maximum de données que l'organisation accepte de perdre lors d'une panne. La définition de cette métrique permettra notamment de définir une politique de backup adéquate.
+
+RTO (Recovery Time Objective) : il s'agira de la durée maximum admissible d'indisponibilité d'un système informatique. Cette durée inclura la détection, l'analyse, la réaction et la mise en œuvre des plans de secours, jusqu'au rétablissement du fonctionnement de la ressource considérée.
 
 Pour notre infrastructure, nous avons du définir 3 niveaux:
 
@@ -217,14 +207,17 @@ Pour notre infrastructure, nous avons du définir 3 niveaux:
 - Reaction
 - Recuperation
 
-Détection
-Pour pouvoir réagir à une attaque, la première étape est de savoir la détecter. Nous avons mis en place les outils de détection suivants : la centralisation des logs, le système de détection d'intrusion pour surveiller le trafic réseau, Monitoring des performances système pour détecter les anomalies et les alertes automatiques en cas d'événements suspects.
+Détection : 
 
-Réaction
+Pour pouvoir réagir à une attaque, il faut savoir la détecter. Nous avons mis en place les outils de détection suivants : la centralisation des logs, le système de détection d'intrusion pour surveiller le trafic réseau, monitoring des performances système pour détecter les anomalies et les alertes automatiques en cas d'événements suspects.
+
+Réaction : 
+
 Une fois l'attaque détectée, il faut y réagir, c'est-à-dire l'analyser et tenter et donc arriver à l'arrêter, en y apportant une réponse. Notre procédure de réaction comprend : la procédure d'isolation des systèmes compromis du reste du réseau, l'identification de l'origine et l'étendue de la menace et la communication entre les parties impactées
 
-Récupération
-Et pour finir la récupération inclut : la restauration des données à partir des sauvegardes chiffrées stockées hors-site, la procédure de validation de l'intégrité des systèmes restaurés et une mise en place temporaire de systèmes alternatifs pour les services importants.
+Récupération : 
+
+Et pour finir la récupération inclut, la restauration des données à partir des sauvegardes chiffrées stockées, la procédure de validation de l'intégrité des systèmes restaurés et une mise en place temporaire de systèmes alternatifs pour les services importants.
 
 ## 6. Evaluer et maintenir les contre-mesures :
 
