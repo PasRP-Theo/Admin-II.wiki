@@ -30,6 +30,82 @@ Elle est divisée en 6 points :
 ## Schéma reseau:
 ![image](https://github.com/user-attachments/assets/39de4488-026a-45cd-ba6d-847b4ed8469f)
 
+## Explication schema
+
+### Accès depuis Internet
+
+Les clients externes accèdent au VPS (IP publique `54.36.183.49`) à travers un pare-feu principal. Ce dernier filtre les connexions et ne permet que l’accès à certains ports nécessaires :
+
+- **SSH (port 55777)** : pour l'administration distante
+- **HTTP (port 80) / HTTPS (port 443)** : accès au site web
+- **DNS (port 53)** : résolution de noms
+- **Mail (ports 25, 143, 993, 587)** : envoi et réception de courriels
+
+Le pare-feu principal bloque toute tentative de connexion non autorisée (trafic indésirable ou potentiellement malveillant).
+
+### 2. Infrastructure du VPS
+
+L’infrastructure repose sur des conteneurs Docker, chacun ayant un rôle bien défini et isolé dans des sous-réseaux dédiés.
+
+#### Réseaux Docker utilisés
+
+- `192.168.160.0/24` : réseau pour le serveur mail
+- `192.168.96.0/24` : réseau pour le serveur DNS
+- `172.21.0.0/16` : réseau pour les services web
+
+### 3. Services internes
+
+#### Serveurs mail et DNS
+
+- `192.168.160.2` : conteneur mail (SMTP/IMAP)
+- `192.168.96.2` : conteneur DNS pour la zone `l2-2.ephec-ti.be`
+
+#### Zone Web (DMZ)
+
+Les services web sont organisés selon une architecture classique :
+
+- `172.21.0.2` : conteneur **nginx**
+  - Sert d'interface HTTP/HTTPS externe
+  - Fait office de reverse proxy vers PHP
+- `172.21.0.3` : conteneur **php**
+  - Traite les requêtes dynamiques
+- `172.21.0.4` : conteneur **mariadb**
+  - Contient la base de données
+  - Accessible uniquement depuis le conteneur PHP
+
+Deux réseaux Docker spécifiques sont utilisés ici :
+- `dmz` : relie `nginx` à `php`
+- `db_net` : relie `php` à `mariadb`
+
+### 4. Pare-feux
+
+Deux niveaux de pare-feu sont mis en place :
+
+#### Pare-feu principal (niveau VPS)
+
+- Gère l’ensemble du trafic entrant et sortant depuis/vers Internet
+- Redirige les ports vers les bons conteneurs selon leur fonction
+
+#### Pare-feu interne (zone Docker)
+
+- Isole la zone Docker du reste du réseau interne
+- Autorise uniquement les flux nécessaires :
+  - HTTP/HTTPS vers `nginx`
+  - Communication interne entre services via des sous-réseaux Docker
+
+### 5. Administration
+
+- L’accès SSH est disponible uniquement sur le port 55777
+- Les services ne sont exposés à l’extérieur que s’ils sont nécessaires
+- L'administration du système est cloisonnée et sécurisée via des règles strictes
+
+### 6. Objectifs atteints
+
+- Séparation claire des rôles entre services (mail, DNS, web)
+- Filtrage précis et efficace du trafic
+- Isolation des services sensibles grâce aux réseaux Docker privés
+- Exposition minimale des ports pour réduire la surface d’attaque
+
 ---
 
 ## 1. Biens à protéger : 
