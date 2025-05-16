@@ -81,10 +81,6 @@ Deux niveaux de pare-feu sont mis en place :
 - Isole la zone Docker du reste du réseau
 - Autorise uniquement les flux nécessaires : HTTP/HTTPS vers nginx et la communication interne entre services du sous-réseaux Docker.
 
-#### Administration
-
-- L’accès SSH est disponible sur le port 50172
-
 ---
 
 ## 1. Biens à protéger : 
