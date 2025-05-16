@@ -1,6 +1,6 @@
 # Analyse de Sécurité Informatique TP3 à TP7
 
-- Theo Mertens (PasRP-Théo)
+- Theo Mertens (PasRP-Théo) (dès que je modifie quelques choses je save direct, c'est pour ca que j'ai pas mal de commit)
 - Barish (baris-ux)
 - Akbar (akbarNz)
 
