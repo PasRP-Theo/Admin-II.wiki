@@ -7,7 +7,7 @@
 ---
 
 - Utilisation de l'IA pour la mise en forme git et quelques corrections de fautes d'orthographes
-- Utilisation de google / Wikipedia pour se documenter sur la plupart des informations mise.
+- Utilisation de google / Wikipedia pour se documenter sur la plupart des informations mises.
 
 
 ## Introduction : 
