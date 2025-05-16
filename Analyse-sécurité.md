@@ -162,6 +162,6 @@ Et pour finir la récupération inclut : la restauration des données à partir 
 
 ## 6. Evaluer et maintenir les contre-mesures :
 
-Le maintien d’un niveau de sécurité élevé passe par différentes actions comme la mise à jour des images Docker et des correctifs, la surveillance continue des logs et du réseau, les tests périodiques des mécanismes de sauvegarde et restauration, et les audits trimestriels des services critiques tels que Mail, Web et DNS.
+Le maintien d’un niveau de sécurité élevé passe par différentes actions comme la mise à jour des images Docker afin de corriger les vulnerabilités connus, la surveillance continue des logs et du réseau qui permet la detection d'activités malveillantes ou anormales, les tests périodiques des mécanismes de sauvegarde et restauration cela assure une restauration rapide des données critiques en cas de problemes, et les audits trimestriels des services critiques tels que Mail, Web et DNS, qui permet d'evaluer l'efficacité des controles en place, de detecter de nouvelles vulnérabilités.
 
 Cette demarche permet de rendre la robustesse du service de plus en plus sur de jour en jour.
