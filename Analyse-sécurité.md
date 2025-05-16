@@ -92,35 +92,35 @@ Elle est divisée en 6 points :
 ## 4. Choisir et mettre en oeuvre des contre-mesures pour contrer les risques :
 
 ### VPS : 
-Tout d'abord, nous avons les pannes matérielles, accès physique non disponible, catastrophe naturelle qui peut etre contrer avec la mise en place d'un système de sauvegarde externe, qui sauvegarderait de manière quotidienne les données sur un service cloud, On peut valider ceci en faisant un test de restauration sur base des données sauvegarder sur le cloud.
+Tout d'abord, nous avons les pannes matérielles, accès physique non disponible, catastrophe naturelle. Pour y remedier, la mise en place d'un système de sauvegarde externe, qui sauvegarderait de manière quotidienne les données sur un service de stockage cloud, On peut valider ceci en faisant un test de restauration sur base des données sauvegarder sur le cloud.
 
 Ensuite, on a l'exposition aux attaques DDoS qui peut être contrer en activant la protection anti-DDoS d'ovh et en configurant un reverse proxy Nginx en limitant le débit de connections. On peut valider ceci en simulant plusieurs connections pour voir si la protection est efficace.
 
-Pour finir, les attaques par force brute qui peut se contrer en configurant un UFW et un Fail2ban actif, il consiste en la désactivation de l'accès root direct, changement du port SSH standard, mise en place d'une authentification par clé uniquement et configuration de Fail2ban pour bloquer les adresses IP après plusieurs échecs d'authentification et peut-être valider avec des tests de connections pour voir que cela se bloque bien
+Pour finir, les attaques par force brute qui peut se contrer en configurant un UFW et un Fail2ban actif, il consiste en la désactivation de l'accès root direct, changement du port SSH standard, mise en place d'une authentification par clé uniquement et configuration de Fail2ban pour bloquer les adresses IP après plusieurs échecs d'authentification et peut-être valider avec des tests de connections pour voir que cela se bloque bien.
 
 ### Web :
-Tout d'abord, nous avons les mauvais contrôle d'accès qui se contre a l'aide d'un système d'authentification robuste, en ajoutant des roles et permissions aux utilisateurs et il peut-être valider en testant les différents roles mis
+Tout d'abord, nous avons les mauvais contrôle d'accès qui se contre a l'aide d'un système d'authentification robuste, en ajoutant des roles et permissions aux utilisateurs et il peut-être valider en testant les différents roles définis.
 
-Ensuite, on a la configuration négligée, dans lequel il faudrait durcir la configuration du serveur web en configurant de manière optimisée  un Nginx avec la désactivation de fonctionnalités non essentielles et la restriction de methodes HTTP autorisées
+Ensuite, on a la configuration négligée, dans lequel il faudrait durcir la configuration du serveur web en configurant de manière optimisée un Nginx avec la désactivation de fonctionnalités non essentielles et la restriction de méthodes HTTP autorisées.
 
-Pour finir, on a les logs et alertes absents qui se contre en ajoutant un système de logs détaillés du serveur web et un système d'alerte des évenements suspects. On peut valider ceci en vérifiant régulierement le contenu des logs et en testant les alertes installées
+Pour finir, l'absence de logs et alertes peut etre un risque important, cela peut se contrer en ajoutant un système de logs détaillés du serveur web et un système d'alerte des évenements suspects. On peut valider ceci en vérifiant régulierement le contenu des logs et en testant les alertes installées.
 
 ### Mail :
-Tout d'abord, on a les volumes non sécurisés qui peuvent etre contrer par le chiffrement de données mail stockées, et on peut vérifier cela grâce a l'état du chiffrement a l'aide de tests de récupération de données depuis un volumes bruts
+Tout d'abord, les volumes non sécurisés peuvent etre protegés par le chiffrement de données mail stockées, et on peut vérifier cela grâce a l'état du chiffrement a l'aide de tests de récupération de données depuis un volumes bruts.
 
-Ensuite, la configuration open relay, qui peut-etre contrer a l'aide de restrictive du relais SMTP, cela consiste a la configuration du serveur mail pour refuser le relais de messages provenant de sources non authentifiées et mise en place de listes d'expéditeurs autorisés, et cela peut-etre valider grace a des outils de vérification d'open relay.
+Ensuite, la configuration open relay, qui peut-etre contrer a l'aide de restriction du relais SMTP, cela consiste a la configuration du serveur mail pour refuser le relais de messages provenant de sources non authentifiées et aussi grace a la mise en place de listes d'expéditeurs autorisés, et cela peut-être valider grace a des outils de vérification d'open relay.
 
-Pour finir, les mots de passe faibles, il suffit juste de renforcée les mots de passe en utilisant au moins 12 caractères avec complexité (majuscules, minuscules, chiffres, symboles). On peut valider ca grâce a des sites qui test la fiabilité des mots de passe
+Pour finir, les mots de passe faibles, il suffit juste de renforcée les mots de passe en utilisant au moins 12 caractères avec complexité (majuscules, minuscules, chiffres, etc). On peut valider ca grâce a des sites qui test la fiabilité des mots de passe.
 
 ### DNS :
-Pour commencer, on va parler du DNS tunneling, qui se contre a l'aide de surveillance du trafic DNS et filtrage des requêtes anormales, ca consiste a la mise en place d'un système de détection d'anomalies dans les requêtes DNS (taille, fréquence, entropie des noms de domaine) et blocage des modèles suspects. Cela se valide grâce a des tests de tentatives de tunneling DNS pour vérifier la détection et le blocage effectif.
+Pour commencer, on va parler du DNS tunneling, qui se contre a l'aide de surveillance du trafic DNS et filtrage des requêtes anormales, cela consiste a la mise en place d'un système de détection d'anomalies dans les requêtes DNS (taille, fréquence, etc) ainsi qu'un blocage des modèles suspects. Cela se valide grâce a des tests de tentatives de tunneling DNS pour vérifier la détection et le blocage.
 
-Ensuite, l'absence de DNSSEC qui se contre grâce a une implémentation progressive de DNSSEC, en configurant la signature DNSSEC pour le domaine principal et validation des entrées DNS signées et se valide avec différents outils du web et des tests de résolution pour confirmer le fonctionnement correct.
+Ensuite, l'absence de DNSSEC qui peut etre attenuée grâce a une implémentation progressive de DNSSEC, en configurant la signature DNSSEC pour le domaine principal et validation des entrées DNS signées et se valide avec différents outils du web et des tests de résolution pour confirmer le fonctionnement correct.
 
 Pour finir, le transfert de zone non sécurisé qui se contre a l'aide de restriction et authentification des transferts de zone, cela constiste en la configuration pour limiter les transferts de zone aux serveurs secondaires légitimes avec authentification TSIG, et on peut le valider grace a des tentatives de transfert de zone non autorisées pour vérifier les refus et confirmation des transferts légitimes avec les clés TSIG configurées.
 
 ### Base de données :
-Pour commencer, on va parler des ports exposés à l'extérieur, on doit contrer ca en rendant les ports de mariaDB non accessible. Pour ce faire nous allons faire la configuration du pare-feu UFW pour bloquer tout accès externe au port MariaDB (3306) et limitation des connexions uniquement aux conteneurs Docker autorisés via des réseaux Docker isolés. On peut verifier cela a l'aide de scans de ports réguliers depuis l'extérieur pour confirmer l'invisibilité du service et tests d'accès depuis différents conteneurs pour vérifier les restrictions.
+Pour commencer, on va parler des ports exposés à l'extérieur, on doit contrer ca en rendant les ports de mariaDB non accessible depuis l'exterieur. Pour ce faire nous allons faire la configuration du pare-feu UFW pour bloquer tout accès externe au port MariaDB (3306) et limitation des connexions uniquement aux conteneurs Docker autorisés via des réseaux Docker isolés. On peut verifier cela  à l’aide de scans de ports effectués depuis l’extérieur et de tests de connexion entre conteneurs pour confirmer les restrictions.
 
 Ensuite, la mauvaise isolation Docker, pour contrer cela nous allons utiliser des comptes utilisateurs avec des permissions minimales. Nous allons utiliser le mode read-only pour les systèmes de fichiers quand c'est possible. on peut tester la fiabliter avec des tests de tentatives d'évasion de conteneur.
 
