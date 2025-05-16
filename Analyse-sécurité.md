@@ -4,8 +4,18 @@
 - Barish (baris-ux)
 - Akbar (akbarNz)
 
-Utilisation de l'IA pour la mise en forme git et quelques corrections de fautes d'orthographes
-Utilisation de Wikipedia pour RPO et RTO
+- Utilisation de l'IA pour la mise en forme git et quelques corrections de fautes d'orthographes
+- Utilisation de Wikipedia pour RPO et RTO
+- OVH. Documentation VPS. Disponible sur : [https://docs.ovh.com/fr/vps/](https://docs.ovh.com/fr/vps/)
+- Ubuntu. UFW - Uncomplicated Firewall. Disponible sur : [https://help.ubuntu.com/community/UFW](https://help.ubuntu.com/community/UFW)
+- Fail2Ban. Documentation Officielle. Disponible sur : [https://www.fail2ban.org/wiki/](https://www.fail2ban.org/wiki/)
+- Mozilla. Observatory - Analyse de sécurité web. Disponible sur : [https://observatory.mozilla.org](https://observatory.mozilla.org)
+- OWASP. Top 10 Sécurité Web. Disponible sur : [https://owasp.org/www-project-top-ten/](https://owasp.org/www-project-top-ten/)
+- MXToolbox. Outils de diagnostic mail. Disponible sur : [https://mxtoolbox.com](https://mxtoolbox.com)
+- DNSViz. Visualisation de la configuration DNSSEC. Disponible sur : [https://dnsviz.net](https://dnsviz.net)
+- Docker. Sécurité Docker. Disponible sur : [https://docs.docker.com/security/](https://docs.docker.com/security/)
+- MariaDB. Guide de sécurité. Disponible sur : [https://mariadb.com/kb/en/security/](https://mariadb.com/kb/en/security/)
+
 
 ## Introduction : 
 
