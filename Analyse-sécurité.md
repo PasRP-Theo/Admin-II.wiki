@@ -57,7 +57,7 @@ Organisation des services web:
 
 - 172.21.0.2 : conteneur nginx
   - Sert d'interface HTTP/HTTPS externe
-  - Fait office de reverse proxy vers PHP
+  - Fait comme un reverse proxy vers PHP
 - 172.21.0.3 : conteneur php
   - Traite les requêtes
 - 172.21.0.4 : conteneur mariadb
