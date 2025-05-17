@@ -147,7 +147,7 @@ Deux niveaux de pare-feu sont mis en place :
 | 14  | fail2ban mal configuré              | Fort        | Fort   | Fort   | Configuration correct des jails
 | 15  | SPF, DKIM et DMARC mal configurés   | moyen       | Fort   | Fort   | Configuration correct de SPF, DKIM et DMARC
 | 16  | Volumes non sécurisés               | moyen       | Fort   | Fort   | Chiffrement correct des volumes
-| 17  | Mauvais contrôle d’accès            | moyen       | Fort   | Fort   | 
+| 17  | Mauvais contrôle d’accès            | moyen       | Fort   | Fort   | ajout des rôle et permissions aux utilisateurs, authentification
 | 18  | Absence de logs et alertes          | Fort        | Fort   | Fort   | ajout de logs détaillés + alerte des évenements suspects.
 
 ## 4. Choisir et mettre en oeuvre des contre-mesures pour contrer les risques :
