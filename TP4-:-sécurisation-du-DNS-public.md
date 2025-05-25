@@ -1,3 +1,6 @@
+dnssec-dsfromkey Kl2-2.ephec-ti.be.+013+00429.key
+l2-2.ephec-ti.be. IN DS 429 13 2 544C062EB10BF1C9B710D02DF5987304D9980681D9F7B7D061699FD35EAAB49A
+
 ## TP4 : Mise en place et sécurisation du DNS public
 
 ### Noms des auteurs :
