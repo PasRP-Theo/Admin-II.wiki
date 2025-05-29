@@ -1,5 +1,9 @@
-dnssec-dsfromkey KSK.key
-l2-2.ephec-ti.be. IN DS 54032 13 2 1B46FE6DFCA3F0483373BBE172E9FDA9E26FE300332D36AA9CDEA6FC5F255E92
+groupe_admin@vps-26789867:~/dns$ dnssec-dsfromkey Kkl2-2.ephec-ti.be.+005+32193.key
+Kl2-2.ephec-ti.be. IN DS 32193 5 2 88B59CF36FDDB1AD2E8E7ED92CCCEAC6F0D801323407502F44B06C23D2F2B7B8
+groupe_admin@vps-26789867:~/dns$ ls -l Kkl2-2.ephec-ti.be.+005+32193.*
+-rw-r--r-- 1 groupe_admin groupe_admin  618 May 29 15:08 Kkl2-2.ephec-ti.be.+005+32193.key
+-rw------- 1 groupe_admin groupe_admin 1774 May 29 15:08 Kkl2-2.ephec-ti.be.+005+32193.private
+groupe_admin@vps-26789867:~/dns$
 
 
 https://zonemaster.net/fr/result/9d717b92fc16ab10
