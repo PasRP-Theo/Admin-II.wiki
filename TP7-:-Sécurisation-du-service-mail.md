@@ -1,8 +1,5 @@
 # TP7 : Sécurisation du service mail
 
-Noms des auteurs :  ....................................
-Date de réalisation : ....................................
-
 # Introduction
 
 # Environnement de travail et organisation
