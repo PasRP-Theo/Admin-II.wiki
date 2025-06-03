@@ -1,12 +1,3 @@
----
-layout: default
-title: "TP8 :  Docker Swarm & High availability"
-parent: Index des TPs
-nav_exclude: false
-has_children: false
-modifié le: 2025-03-27
-nav_order: 8
----
 # TP8 :  Docker Swarm & High availability
 
 
