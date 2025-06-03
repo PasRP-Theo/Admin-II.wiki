@@ -1,3 +1,9 @@
+- Theo Mertens (PasRP-Théo) (dès que je modifie quelques choses je save direct, c'est pour ca que j'ai pas mal de commit)
+- Barish (baris-ux)
+- Akbar (akbarNz)
+
+---
+
 Utilisation de l'ia pour la mise en forme github
 
 ## 1. Bug Report
