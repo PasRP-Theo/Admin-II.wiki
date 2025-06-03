@@ -99,9 +99,9 @@ Dans les les signature Algorithm
 image
 
 Vérifiez également le statut HTTPS du second Virtual Host : blog.lx-y.ephec-ti.be. Que se passe-t-il? Comment pouvez-vous corriger ça ?
-Avec un certificat ne couvrant que www, blog n'est pas compris dedans, nous ne pouvons donc pas vérifier l’authenticité de blog. Avec un certifcat wildcard pour comprendre à la fois [www.l1-1.ephec-ti.ephec.be](http://www.l1-1.ephec-ti.ephec.be/) et blog.l1-1.ephec-ti.ephec.be.
+Avec un certificat ne couvrant que www, blog n'est pas compris dedans, nous ne pouvons donc pas vérifier l’authenticité de blog. Avec un certifcat wildcard pour comprendre à la fois [www.l2-2.ephec-ti.ephec.be](http://www.l2-2.ephec-ti.ephec.be/) et blog.l2-2.ephec-ti.ephec.be.
 
 4.3. Obtention manuelle d'un certificat pour le domaine
 Si vous avez réalisé l'obtention d'un certificat wildcard, documentez la procédure et prouvez qu'elle fonctionne sur votre domaine (par ex. via des screenshots).
 
-On peut voir sur le certifcat " * " devant .l1-1.ephec-ti.be ce qui montre bien l'utilisation de wildcard.
+On peut voir sur le certifcat " * " devant .l2-2.ephec-ti.be ce qui montre bien l'utilisation de wildcard.
