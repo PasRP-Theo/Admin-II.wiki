@@ -1,4 +1,4 @@
-- Theo Mertens (PasRP-Théo) (dès que je modifie quelques choses je save direct, c'est pour ca que j'ai pas mal de commit)
+- Theo Mertens (PasRP-Théo)
 - Barish (baris-ux)
 - Akbar (akbarNz)
 
