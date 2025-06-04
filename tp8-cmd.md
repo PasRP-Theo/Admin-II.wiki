@@ -13,21 +13,11 @@
 **Sur VPS Principal (54.36.181.95)** :
 ```bash
 sudo hostnamectl set-hostname swarm-manager
-sudo nano /etc/hosts
-```
-Ajoutez :
-```
-127.0.0.1 localhost swarm-manager
 ```
 
 **Sur VPS Secondaire (54.36.183.49)** :
 ```bash
 sudo hostnamectl set-hostname swarm-worker
-sudo nano /etc/hosts
-```
-Ajoutez :
-```
-127.0.0.1 localhost swarm-worker
 ```
 
 ## 2. Publication de l'image Docker
