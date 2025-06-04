@@ -99,12 +99,12 @@ Le certificat auto-signé n'étant pas validé par une autorité de certificatio
 <h5>Validation du certificat</h5>
 <p><strong>Vérifications effectuées :</strong></p>
 <ul>
-<li>✅ Le site web possède un certificat signé par Let's Encrypt</li>
-<li>✅ Le certificat est accepté par le navigateur</li>
-<li>✅ Examen avec OpenSSL : identification des champs de signature du CA dans les "Signature Algorithm"</li>
+<li>Le site web possède un certificat signé par Let's Encrypt</li>
+<li>Le certificat est accepté par le navigateur</li>
+<li>Examen avec OpenSSL : identification des champs de signature du CA dans les "Signature Algorithm"</li>
 </ul>
 <h5>Problématique du second Virtual Host</h5>
-<p><strong>Site concerné :</strong> <code>blog.lx-y.ephec-ti.be</code></p>
+<p><strong>Site concerné :</strong> <code>blog.l2-2.ephec-ti.be</code></p>
 <p><strong>Problème identifié :</strong>
 Avec un certificat ne couvrant que <code>www</code>, le sous-domaine <code>blog</code> n'est pas compris dans la couverture certificat.</p>
 <p><strong>Solution proposée :</strong>
