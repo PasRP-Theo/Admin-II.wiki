@@ -1,6 +1,4 @@
 # TP9 : High Throughput on Woodytoys
-**Noms des auteurs :** [Votre nom et celui de votre binôme]  
-**Date de réalisation :** [Date du jour - par example: 4 juin 2025]
 
 # 1. Un nouveau service Web pour WoodyToys avec Docker Stack
 
