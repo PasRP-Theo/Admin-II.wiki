@@ -1,5 +1,3 @@
-https://zonemaster.net/fr/result/9d717b92fc16ab10
-
 ## TP4 : Mise en place et sécurisation du DNS public
 
 ### Noms des auteurs :
