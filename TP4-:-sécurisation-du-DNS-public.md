@@ -186,11 +186,11 @@ l2-2.ephec-ti.be. IN DS 64472 13 2 14CD84D0889884FC57941D1B96F4DFA50009ABF34CE64
 ```
 
 ### 2.3. Tester la sécurisation d'une zone DNS
-- Validation avec les outils recommandés.
-- Analyse des résultats.
 
 ### 2.4. Configurer un résolveur pour valider le DNSSEC
-- Explication des options Bind permettant de contrôler la validation DNSSEC.
+Quelle(s) instruction(s) Bind permettent de contrôler si un résolveur effectue une validation DNSSEC ou non?
+
+```dnssec-validation yes;```
 
 ---
 
