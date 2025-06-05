@@ -155,7 +155,7 @@ ns1.l2-2 IN    A     54.36.181.95
 ### 1.4. Validation du serveur autoritaire
 
 **Lien vers la validation Zonemaster :**  
-[[Zonemaster Report](https://www.zonemaster.net/fr/result/d33de3071e6159e1)](https://www.zonemaster.net/fr/result/d33de3071e6159e1)
+[[Zonemaster Report](https://www.zonemaster.net/fr/result/2489a71831a27cad)]
 
 **Analyse des résultats**
 - Explication des tests effectués.
