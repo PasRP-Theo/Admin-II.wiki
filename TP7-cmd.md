@@ -6,10 +6,10 @@
 Ajoutez ces enregistrements dans votre zone DNS :
 ```bash
 # Record MX
-votre-domaine.com.    IN MX 10 mail.lx-y.ephec-ti.be.
+ephec-ti.be.    IN MX 10 mail.l2-2.ephec-ti.be.
 
 # Record A pour le serveur mail
-mail.lx-y.ephec-ti.be.    IN A    IP_DE_VOTRE_VPS
+mail.l2-2.ephec-ti.be.    IN A    54.36.181.95
 ```
 
 ### 1.2 Récupération des fichiers
