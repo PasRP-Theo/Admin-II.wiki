@@ -35,7 +35,7 @@ TP09-10/
 
 ```yaml
 api_misc:
-  image: chali12/woody_api_misc
+  image: pasrptheoo/woody_api_misc
   restart: always
   networks:
     woody_net:
