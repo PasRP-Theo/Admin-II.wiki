@@ -1,6 +1,3 @@
-l2-2.ephec-ti.be. IN DS 41459 13 2 25E3838885D16B6F8129E43C40CB43AA18317FF8615A9142E701992E45FCDC80
-
-
 https://zonemaster.net/fr/result/9d717b92fc16ab10
 
 ## TP4 : Mise en place et sécurisation du DNS public
