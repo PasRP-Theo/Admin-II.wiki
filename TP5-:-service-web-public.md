@@ -92,7 +92,7 @@ Pour vérifier que votre site web (PHP/Nginx) communique correctement avec la ba
 ---
 
 ### **1. Test de connexion basique depuis le conteneur PHP**
-👉 **But :** Vérifier que le conteneur PHP peut établir une connexion avec MariaDB.
+**But :** Vérifier que le conteneur PHP peut établir une connexion avec MariaDB.
 
 #### **Méthode :**
 Dans le conteneur PHP, exécutez un script de test simple :
@@ -122,7 +122,7 @@ if ($conn->connect_error) {
 ---
 
 ### **2. Vérification de la connexion depuis la ligne de commande dans le conteneur PHP**
-👉 **But :** Tester la connexion manuellement pour éliminer d’éventuels problèmes liés à PHP.
+**But :** Tester la connexion manuellement pour éliminer d’éventuels problèmes liés à PHP.
 
 #### **Méthode :**
 Ouvrir un shell sur le conteneur PHP :
@@ -145,7 +145,7 @@ Puis entrez le mot de passe.
 ---
 
 ### **3. Vérification de l’accès aux données**
-👉 **But :** Tester si le site peut récupérer des données de la base.
+**But :** Tester si le site peut récupérer des données de la base.
 
 #### **Méthode :**
 Ajoutez un script PHP pour interroger la table `products` :
@@ -184,7 +184,7 @@ Accédez à `http://votre-site/test_fetch.php`.
 ---
 
 ### **4. Tests réseau entre conteneurs**
-👉 **But :** Vérifier si PHP peut atteindre MariaDB via Docker.
+**But :** Vérifier si PHP peut atteindre MariaDB via Docker.
 
 #### **Méthode :**
 Depuis le conteneur PHP, faites un `ping` vers le conteneur de MariaDB :
@@ -210,14 +210,4 @@ docker exec -it mon-conteneur-php nc -zv mariadb 3306
 | 5. Requête sur une table existante | Vérifier l'accès aux données | Retourne des lignes |
 | 6. Requête sur une table inexistante | Vérifier la gestion d'erreur | "Table doesn’t exist" |
 | 7. Vérification des logs de Nginx/PHP-FPM | Détecter d'éventuelles erreurs | Aucune erreur suspecte |
-
----
-
-### **Conclusion**
-- Si tous ces tests passent ✅, la connexion entre votre site et MariaDB fonctionne.
-- En cas d’échec ❌, analysez le message d’erreur et vérifiez :
-  - **Fichier de configuration PHP** (`mysqli` activé?)
-  - **Problèmes réseau Docker** (bridge, alias correct?)
-  - **Droits d’accès à la base** (mauvais utilisateur/mot de passe?)
-  - **Pare-feu/SELinux/AppArmor** (bloque la connexion?)
 
