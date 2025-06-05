@@ -41,20 +41,20 @@ L'image contient une page HTML personnalisée qui affiche :
    docker run -d -p 8080:80 --name test-web pasrptheoo/swarm-web-ha:v1.0
    curl http://localhost:8080
    ```
-   ✅ **Résultat** : Page HTML correctement affichée
+   **Résultat** : Page HTML correctement affichée
 
 3. **Publication sur Docker Hub** :
    ```bash
    docker login -u pasrptheoo
    docker push pasrptheoo/swarm-web-ha:v1.0
    ```
-   ✅ **Résultat** : Image publiée avec succès
+   **Résultat** : Image publiée avec succès
 
 4. **Vérification depuis un autre VPS** :
    ```bash
    docker run -d -p 8080:80 pasrptheoo/swarm-web-ha:v1.0
    ```
-   ✅ **Résultat** : Image téléchargée et fonctionnelle depuis Docker Hub
+   **Résultat** : Image téléchargée et fonctionnelle depuis Docker Hub
 
 ## 2. Mise en place de votre Swarm
 
@@ -109,10 +109,10 @@ L'image contient une page HTML personnalisée qui affiche :
 ```
 
 **Observations** :
-- ✅ Cluster créé avec succès
-- ✅ Service web-ha déployé avec 2 réplicas
-- ✅ Load balancer fonctionne sur les 2 VPS
-- ✅ Accès possible via http://54.36.181.95:8080 et http://54.36.183.49:8080
+- Cluster créé avec succès
+- Service web-ha déployé avec 2 réplicas
+- Load balancer fonctionne sur les 2 VPS
+- Accès possible via http://54.36.181.95:8080 et http://54.36.183.49:8080
 
 #### Configuration 2 : Après promotion (2 Managers)
 
@@ -140,9 +140,9 @@ L'image contient une page HTML personnalisée qui affiche :
 ```
 
 **Observations** :
-- ✅ Promotion du worker en manager réussie
-- ✅ Quorum établi avec 2 managers
-- ✅ Résilience améliorée en cas de panne d'un manager
+- Promotion du worker en manager réussie
+- Quorum établi avec 2 managers
+- Résilience améliorée en cas de panne d'un manager
 
 #### Configuration 3 : Après scaling (4 réplicas)
 
@@ -171,9 +171,9 @@ L'image contient une page HTML personnalisée qui affiche :
 ```
 
 **Observations** :
-- ✅ Scaling horizontal réussi
-- ✅ Répartition équilibrée des tâches
-- ✅ Performance améliorée avec 4 réplicas
+- Scaling horizontal réussi
+- Répartition équilibrée des tâches
+- Performance améliorée avec 4 réplicas
 
 ## Réponses aux questions
 
@@ -201,11 +201,11 @@ docker node --help
 **Commandes disponibles** :
 - `docker node demote` - Rétrograder un manager
 - `docker node inspect` - Inspecter un node
-- `docker node ls` - Lister les nodes ⭐ **TRÈS UTILE**
-- `docker node promote` - Promouvoir un worker ⭐ **TRÈS UTILE**
-- `docker node ps` - Lister les tâches d'un node ⭐ **UTILE**
+- `docker node ls` - Lister les nodes **TRÈS UTILE**
+- `docker node promote` - Promouvoir un worker **TRÈS UTILE**
+- `docker node ps` - Lister les tâches d'un node **UTILE**
 - `docker node rm` - Supprimer un node
-- `docker node update` - Modifier un node ⭐ **UTILE**
+- `docker node update` - Modifier un node **UTILE**
 
 **Commandes les plus utiles** :
 - `docker node ls` : État du cluster
@@ -244,8 +244,8 @@ docker ps
 **Commande de vérification** :
 ```bash
 # Test depuis l'extérieur
-curl http://54.36.181.95:8080  # ✅ Fonctionne
-curl http://54.36.183.49:8080  # ✅ Fonctionne
+curl http://54.36.181.95:8080  # Fonctionne
+curl http://54.36.183.49:8080  # Fonctionne
 ```
 
 **Réponse** : Le port 8080 est ouvert sur **TOUS les VPS du cluster** (54.36.181.95 ET 54.36.183.49), même si le container ne s'exécute pas forcément sur ce VPS.
@@ -269,9 +269,9 @@ docker service ps web-ha
 ```
 
 **Résultat** :
-- ✅ Le service reste accessible via http://54.36.181.95:8080
-- ✅ Docker Swarm détecte la panne et redistribue les tâches
-- ✅ Le réplica du node arrêté est recréé sur le node disponible
+- Le service reste accessible via http://54.36.181.95:8080
+- Docker Swarm détecte la panne et redistribue les tâches
+- Le réplica du node arrêté est recréé sur le node disponible
 
 **Schéma après panne** :
 ```
@@ -279,7 +279,7 @@ docker service ps web-ha
 │  ┌─────────────────────┐      ┌─────────────────────┐      │
 │  │   VPS Principal     │      │   VPS Secondaire    │      │
 │  │   54.36.181.95      │      │   54.36.183.49      │      │
-│  │   ✅ ONLINE         │      │   ❌ OFFLINE        │      │
+│  │   ONLINE            │      │   OFFLINE           │      │
 │  │                     │      │                     │      │
 │  │   Containers:       │      │   Containers:       │      │
 │  │   - web-ha.1        │      │   - NONE            │      │
@@ -304,9 +304,9 @@ sudo systemctl stop docker  # Sur le node qui héberge le réplica
 ```
 
 **Résultat** :
-- ❌ Service temporairement indisponible (quelques secondes)
-- ✅ Docker Swarm redémarre automatiquement le réplica sur l'autre node
-- ✅ Service redevient accessible après ~30 secondes
+- Service temporairement indisponible (quelques secondes)
+- Docker Swarm redémarre automatiquement le réplica sur l'autre node
+- Service redevient accessible après ~30 secondes
 
 **Conclusion** : Même avec 1 seul réplica, Docker Swarm assure la continuité de service grâce à la redistribution automatique.
 
@@ -373,15 +373,15 @@ watch -n 2 'curl -s http://web-ha.l2-2:8080'
 ### Validation du fonctionnement
 
 **Résultats observés** :
-- ✅ Les 2 adresses IP sont retournées par le DNS
-- ✅ Le navigateur/curl alterne entre les deux serveurs
-- ✅ En cas de panne d'un serveur, le DNS continue de retourner les 2 IPs, mais seule la disponible répond
-- ✅ TTL de 300 secondes permet une mise à jour rapide en cas de modification
+- Les 2 adresses IP sont retournées par le DNS
+- Le navigateur/curl alterne entre les deux serveurs
+- En cas de panne d'un serveur, le DNS continue de retourner les 2 IPs, mais seule la disponible répond
+- TTL de 300 secondes permet une mise à jour rapide en cas de modification
 
 **Limitations observées** :
-- ❌ Le DNS ne détecte pas automatiquement les pannes
-- ❌ Les clients peuvent être dirigés vers un serveur en panne
-- ❌ Répartition de charge basique (pas de pondération)
+- Le DNS ne détecte pas automatiquement les pannes
+- Les clients peuvent être dirigés vers un serveur en panne
+- Répartition de charge basique (pas de pondération)
 
 ## 4. Pour aller plus loin
 
@@ -410,15 +410,15 @@ docker node inspect swarm-manager --format '{{.Spec.Labels}}'
 #### Conclusions
 
 **Avantages** :
-- ✅ Communications control plane chiffrées par défaut
-- ✅ Option `--opt encrypted` chiffre aussi les données applicatives
-- ✅ Rotation automatique des certificats
-- ✅ Authentification mutuelle entre nodes
+- Communications control plane chiffrées par défaut
+- Option `--opt encrypted` chiffre aussi les données applicatives
+- Rotation automatique des certificats
+- Authentification mutuelle entre nodes
 
 **Limitations** :
-- ❌ Chiffrement des données applicatives optionnel
-- ❌ Impact sur les performances avec `--opt encrypted`
-- ❌ Complexité de gestion des certificats en cas de problème
+- Chiffrement des données applicatives optionnel
+- Impact sur les performances avec `--opt encrypted`
+- Complexité de gestion des certificats en cas de problème
 
 ### 4.2. Configuration (et secrets)
 
@@ -463,15 +463,15 @@ docker service update \
 #### Conclusions
 
 **Avantages** :
-- ✅ Séparation configuration/code
-- ✅ Mise à jour des configs sans rebuild
-- ✅ Secrets chiffrés et sécurisés
-- ✅ Versioning des configurations
+- Séparation configuration/code
+- Mise à jour des configs sans rebuild
+- Secrets chiffrés et sécurisés
+- Versioning des configurations
 
 **Limitations** :
-- ❌ Configs read-only dans les containers
-- ❌ Ne peut pas être modifié à chaud
-- ❌ Complexité ajoutée pour des cas simples
+- Configs read-only dans les containers
+- Ne peut pas être modifié à chaud
+- Complexité ajoutée pour des cas simples
 
 ### 4.3 Woodytoys
 
@@ -497,8 +497,8 @@ docker service create \
 ```
 
 **2. Stockage partagé des fichiers** :
-- ❌ Problème : Uploads non partagés entre réplicas
-- ⚠️ Solution partielle : Volumes partagés (NFS, GlusterFS)
+- Problème : Uploads non partagés entre réplicas
+- Solution partielle : Volumes partagés (NFS, GlusterFS)
 
 **3. Configuration multi-container** :
 ```yaml
@@ -520,44 +520,3 @@ services:
         constraints:
           - node.role == manager
 ```
-
-#### Limitations identifiées
-
-**Défis majeurs** :
-- ❌ **Stockage partagé** : Fichiers uploads non synchronisés
-- ❌ **Sessions utilisateur** : Nécessite un stockage centralisé (Redis)
-- ❌ **Base de données** : Clustering MySQL complexe
-- ❌ **Migrations** : Gestion des mises à jour de schéma
-
-**Solutions proposées** :
-- ✅ **Stockage externe** : S3, NFS, GlusterFS
-- ✅ **Cache centralisé** : Redis pour les sessions
-- ✅ **Proxy de DB** : ProxySQL pour la répartition
-- ✅ **CI/CD** : Automatisation des déploiements
-
-#### Conclusion Woodytoys
-
-Woodytoys est **techniquement déployable** sur Docker Swarm mais nécessite :
-1. **Architecture refactoring** pour être stateless
-2. **Stockage externe** pour les fichiers
-3. **Cache centralisé** pour les sessions
-4. **Clustering de base de données** pour la haute disponibilité
-
-**Recommandation** : Commencer par une version simplifiée avec une seule instance de base de données et un stockage NFS partagé.
-
----
-
-## Conclusion générale
-
-Ce TP a permis de maîtriser :
-- ✅ **Publication d'images Docker** sur Docker Hub
-- ✅ **Orchestration de containers** avec Docker Swarm
-- ✅ **Haute disponibilité** avec load balancing automatique
-- ✅ **DNS Round Robin** pour la redondance
-- ✅ **Sécurité et configuration avancée** du cluster
-
-**Points clés retenus** :
-- Docker Swarm fonctionne parfaitement avec 2 VPS
-- Le load balancer intégré simplifie la gestion
-- La résilience est assurée même avec des pannes
-- Les applications stateful nécessitent des adaptations spécifiques
