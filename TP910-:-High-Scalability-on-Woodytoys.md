@@ -45,7 +45,7 @@ api_misc:
     replicas: 1
 
 api_orders:
-  image: chali12/woody_api_orders
+  image: pasrptheoo/woody_api_orders
   restart: always
   networks:
     woody_net:
@@ -55,7 +55,7 @@ api_orders:
     replicas: 1
 
 api_products:
-  image: chali12/woody_api_products
+  image: pasrptheoo/woody_api_products
   restart: always
   networks:
     woody_net:
