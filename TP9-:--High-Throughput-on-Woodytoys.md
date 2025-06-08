@@ -224,8 +224,3 @@ sys     0m0.000s
 <li><strong>Cohérence éventuelle</strong> : Les données peuvent être temporairement incohérentes entre Master et Slaves</li>
 <li><strong>Gestion des pannes</strong> : Nécessite une stratégie de basculement (failover) en cas de panne du Master</li>
 </ul>
-<h2>Conclusion</h2>
-<p>Le déploiement de WoodyToys sur Docker Swarm a permis d'identifier plusieurs axes d'amélioration des performances. Si l'augmentation simple du nombre de répliques n'a pas montré d'amélioration significative, l'implémentation d'un cache Redis a considérablement amélioré les temps de réponse (réduction de 83%).</p>
-<p>Les prochaines étapes recommandées incluent la mise en place d'un CDN pour les ressources statiques et l'implémentation d'une réplication de base de données pour une scalabilité optimale.</p></body></html><!--EndFragment-->
-</body>
-</html>
