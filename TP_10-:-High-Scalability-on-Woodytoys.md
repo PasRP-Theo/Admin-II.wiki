@@ -42,7 +42,7 @@ api_misc:
       aliases:
         - api_misc
   deploy:
-    replicas: 1
+    replicas: 12
 
 api_orders:
   image: pasrptheoo/woody_api_orders
