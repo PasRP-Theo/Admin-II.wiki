@@ -119,16 +119,6 @@ Utilisation d'un certificat wildcard pour couvrir à la fois :</p>
 On peut observer sur le certificat la présence du caractère <code>*</code> devant <code>.l2-2.ephec-ti.be</code>, ce qui confirme l'utilisation du wildcard.</p>
 <p><strong>Avantage :</strong> Ce certificat couvre tous les sous-domaines du domaine principal.</p>
 <hr>
-<h2>Résumé des sécurisations mises en place</h2>
-
-Aspect | Mesure de sécurité | Statut
--- | -- | --
-Réseau | Isolation DB via réseaux Docker | ✅ Implémenté
-Accès DB | Utilisateur non privilégié | ✅ Validé
-Persistance | Volumes externes pour backup | ✅ Configuré
-Monitoring | Logs accessibles | ✅ Fonctionnel
-Chiffrement | HTTPS avec Let's Encrypt | ✅ Déployé
-Couverture | Certificat wildcard | ✅ Opérationnel
 
 </body></html><!--EndFragment-->
 </body>
