@@ -13,11 +13,7 @@
 ```dockerfile
 FROM nginx:1.25.4
 
-COPY ./index.html /usr/share/nginx/html/
-
-EXPOSE 80
-
-CMD ["nginx", "-g", "daemon off;"]
+COPY ./index.html /usr/share/nginx/html/index.html
 ```
 
 ### Contenu de l'application
