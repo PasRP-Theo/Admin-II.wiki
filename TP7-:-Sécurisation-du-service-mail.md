@@ -139,10 +139,9 @@ docker exec -ti mailserver netstat -tlnp
 
 **Configuration PTR :**
 ```bash
-# Contact M. Van den Schrieck avec :
 # - IP : 54.36.181.95
 # - PTR souhaité : mail.l2-2.ephec-ti.be
-# - Nom actuel : vps-xxx.vps.ovh.net
+# - Nom actuel : vps-6fe8e7f5.vps.ovh.net
 ```
 
 **Vérification :**
