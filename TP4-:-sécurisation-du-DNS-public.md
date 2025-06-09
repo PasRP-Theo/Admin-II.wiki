@@ -146,11 +146,6 @@ l2-2    IN    NS    ns1.l2-2.ephec-ti.be.
 ns1.l2-2 IN    A     54.36.181.95
 ```
 
-**Vérification avec `dig` :**
-```sh
-
-```
-
 ---
 
 ### 1.4. Validation du serveur autoritaire
