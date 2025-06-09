@@ -53,7 +53,7 @@ https://youtu.be/FweggPaBLuo
 - Définition du serveur en tant que maître :
   ```ini
   type master;
-  file "/etc/bind/zones/l2-3.zone";
+  file "/etc/bind/zones/l2-2.zone";
   allow-transfer { none; };
   ```
 
