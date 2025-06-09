@@ -96,7 +96,7 @@ $TTL 3600
                 86400    ; Minimum TTL
 )
 @       IN      NS      ns.l2-2.ephec-ti.be.
-ns      IN      A       54.36.181.144
+ns      IN      A       54.36.180.90
 www     IN      CNAME   ns
 ```
 
