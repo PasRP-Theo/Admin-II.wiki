@@ -200,14 +200,3 @@ docker exec -it mon-conteneur-php nc -zv mariadb 3306
 
 ---
 
-### **5. Scénarios de test à inclure dans la procédure**
-| Scénario | Objectif | Attendu |
-|----------|---------|---------|
-| 1. Connexion avec les bons identifiants | Tester la connexion normale | Succès |
-| 2. Connexion avec un mauvais mot de passe | Vérifier le rejet de connexion | "Access denied" |
-| 3. Connexion avec un utilisateur sans privilèges | Vérifier la restriction d'accès | "Access denied" |
-| 4. Connexion avec une base inexistante | Vérifier la gestion d'erreur | Erreur de base inconnue |
-| 5. Requête sur une table existante | Vérifier l'accès aux données | Retourne des lignes |
-| 6. Requête sur une table inexistante | Vérifier la gestion d'erreur | "Table doesn’t exist" |
-| 7. Vérification des logs de Nginx/PHP-FPM | Détecter d'éventuelles erreurs | Aucune erreur suspecte |
-
