@@ -226,15 +226,6 @@ _dmarc.ephec-ti.be.    IN TXT    "v=DMARC1; p=quarantine; rua=mailto:postmaster@
 - Politique : quarantine
 - Rapports activés vers postmaster
 
-**Score SpamAssassin initial :**
-```
-Score: 2.5/5.0 (SPAM threshold)
-Points perdus:
-- Absence de DMARC strict (-0.5)
-- IP non réputée (-1.0)
-- Contenu suspect possible (-1.0)
-```
-
 **Optimisations suggérées :**
 - Passer DMARC en politique `p=reject`
 - Améliorer la réputation IP par usage régulier
