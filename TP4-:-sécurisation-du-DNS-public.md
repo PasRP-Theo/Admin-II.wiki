@@ -1,5 +1,8 @@
 ## TP4 : Mise en place et sécurisation du DNS public
 
+Video de demo
+https://youtu.be/FweggPaBLuo
+
 ### Noms des auteurs :
 - Théo Mertens
 - Baris Ozcelik
