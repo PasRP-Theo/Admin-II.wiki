@@ -2,6 +2,8 @@
 
 ## Introduction
 
+Utilisation de swaks pour simuler les mails car pas possible d'utiliser thunderbird swaks 
+
 Ce TP vise à mettre en place et sécuriser un service mail complet utilisant Docker Mailserver (DMS) avec authentification de domaine, chiffrement TLS et filtrage anti-spam.
 
 ## Environnement de travail et organisation
