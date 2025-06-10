@@ -361,7 +361,7 @@ Les utilisateurs sont gérés via **un fichier plat** dans Docker Mailserver :
 Le format utilisé est **Maildir** :
 - Un répertoire par utilisateur
 - Emails stockés individuellement
-- Structure : `/var/mail/domaine.com/utilisateur/`
+- Structure : `/home/anzeyima/tp7/docker-data/dms/mail-logs/`
 
 ## 2. Sécurisation du service mail
 
