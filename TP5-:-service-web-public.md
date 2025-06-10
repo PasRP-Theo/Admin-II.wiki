@@ -79,6 +79,9 @@ blog 3600 IN CNAME www.l2-2.ephec-ti.be. ; Alias
 - Site principal: http://www.l2-2.ephec-ti.be/
 - Blog: http://blog.l2-2.ephec-ti.be/
 
+![image](https://github.com/user-attachments/assets/6e987e7c-89a7-4619-ab22-5366d52b2082)
+
+
 ## 3. Logging
 Les logs montrent les accès aux différents virtual hosts:
 ```
