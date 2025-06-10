@@ -1,7 +1,7 @@
 # TP7 : Sécurisation du service mail
 
 # video
-https://studio.youtube.com/video/3OxphpXu99Q/edit
+https://www.youtube.com/watch?v=3OxphpXu99Q&feature=youtu.be
 
 ## Introduction
 
