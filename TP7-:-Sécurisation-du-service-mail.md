@@ -366,26 +366,20 @@ Le format utilisé est **Maildir** :
 ## 2. Sécurisation du service mail
 
 ### 2.1. Analyse du chiffrement TLS
+#### Réponses aux questions
+Indiquez et analyser les ports ouverts pour le chiffrement du mail
+Pour le protocole smtp : 587, 465, 25
+Pour le protocole imap : 993, 143
+Les ports du protocole pop3 ne sont pas mappé via docker.
 
-#### Ports ouverts et analyse
-```bash
-docker exec -ti mailserver netstat -tlnp
-```
+Analysez votre capture WiresharkDémarrez une capture Wireshark sur votre poste client avant d'envoyer un message depuis un compte de votre domaine, puis de le recevoir.
+Pour l'envoi, quel est le numéro de port utilisé? S'agit-il de TLS implicite ou explicite (voir STARTTLS) ?
+Même question pour la réception.
+J'ai essayé de faire une capture Wireshark mais cela n'a rien capturé.
 
-**Ports identifiés :**
-- **Port 25** : SMTP standard (non chiffré, STARTTLS disponible)
-- **Port 587** : SMTP soumission avec STARTTLS (TLS explicite)
-- **Port 465** : SMTPS (TLS implicite)
-- **Port 143** : IMAP standard (STARTTLS disponible)
-- **Port 993** : IMAPS (TLS implicite)
+Pour l'envoi c'est le protocole smtp qui est utilisé. Généralement sur le port 587. Il s'agit de TLS explicite via STARTTLS.
 
-#### Analyse Wireshark
-
-**Configuration de capture :**
-```bash
-# Capture sur l'interface réseau du client
-# Filtres : tcp.port == 587 or tcp.port == 993
-```
+Pour la réception c'est le protocole imap qui est utilisé. Généralement sur le port 993. Il s'agit de TLS implicite.
 
 **Résultats attendus :**
 
