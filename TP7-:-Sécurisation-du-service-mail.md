@@ -493,17 +493,19 @@ _dmarc.ephec-ti.be.    IN TXT    "v=DMARC1; p=quarantine; rua=mailto:postmaster@
 #### Activation de SpamAssassin
 
 **Configuration :**
-```bash
+```
 # Édition mailserver.env
 nano mailserver.env
 # Ajout de la ligne :
 ENABLE_SPAMASSASSIN=1
+```
 
 #### Validation avec email valide
 
 #### Validation avec email suspect
 
-##Mail log
+## Mail log
+
 ```
 debian@anzeyimavps:~$ sudo grep "3500E8C6E1" /home/anzeyima/tp7/docker-data/dms/mail-logs/mail.log
 2025-06-10T07:39:04.217244+00:00 mail postfix/submission/smtpd[66843]: 3500E8C6E1: client=unknown[54.36.181.95], sasl_method=LOGIN, sasl_username=user1@l2-2.ephec-ti.be
@@ -518,7 +520,9 @@ debian@anzeyimavps:~$ sudo grep "3500E8C6E1" /home/anzeyima/tp7/docker-data/dms/
 debian@anzeyimavps:~$
 ```
 
- ```sudo grep "3500E8C6E1" /home/anzeyima/tp7/docker-data/dms/mail-logs/mail.log```
+```
+sudo grep "3500E8C6E1" /home/anzeyima/tp7/docker-data/dms/mail-logs/mail.log
+```
 
 **Résultat attendu :**
 ```
