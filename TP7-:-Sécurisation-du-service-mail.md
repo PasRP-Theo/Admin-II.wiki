@@ -1,8 +1,9 @@
 # TP7 : Sécurisation du service mail
 
-## Introduction
+# video
+https://studio.youtube.com/video/3OxphpXu99Q/edit
 
-Utilisation de swaks pour simuler les mails car pas possible d'utiliser thunderbird swaks 
+## Introduction
 
 Ce TP vise à mettre en place et sécuriser un service mail complet utilisant Docker Mailserver (DMS) avec authentification de domaine, chiffrement TLS et filtrage anti-spam.
 
