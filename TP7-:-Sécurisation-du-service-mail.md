@@ -330,7 +330,16 @@ theocle@anzeyimavps:/home/anzeyima/tp7$ swaks --to theo7.kill@gmail.com \
 === Connection closed with remote host.
 theocle@anzeyimavps:/home/anzeyima/tp7$
 ```
+# log
 
+```
+debian@anzeyimavps:~$ sudo grep "<CANQAcF6Dq9TcBpq4Dfd-5W8ANHWXsQWVGUOngCgUGVWqft=3YQ@mail.gmail.com>" /home/anzeyima/tp7/docker-data/dms/mail-logs/mail.log
+2025-06-10T09:01:55.459450+00:00 mail postfix/cleanup[1339]: 6F9EA8C628: message-id=<CANQAcF6Dq9TcBpq4Dfd-5W8ANHWXsQWVGUOngCgUGVWqft=3YQ@mail.gmail.com>
+2025-06-10T09:01:56.458761+00:00 mail postfix/cleanup[1339]: 6F50D8C68C: message-id=<CANQAcF6Dq9TcBpq4Dfd-5W8ANHWXsQWVGUOngCgUGVWqft=3YQ@mail.gmail.com>
+2025-06-10T09:01:56.482211+00:00 mail amavis[348]: (00348-01) Passed CLEAN {RelayedInbound}, [209.85.167.52]:49563 [209.85.167.52] <theo7.kill@gmail.com> -> <user1@l2-2.ephec-ti.be>, Queue-ID: 6F9EA8C628, Message-ID: <CANQAcF6Dq9TcBpq4Dfd-5W8ANHWXsQWVGUOngCgUGVWqft=3YQ@mail.gmail.com>, mail_id: YN2vXGzfxMJa, Hits: -0.192, size: 3633, queued_as: 6F50D8C68C, 807 ms
+2025-06-10T09:01:56.542306+00:00 mail dovecot: lmtp(user1@l2-2.ephec-ti.be)<1348><NTUUH4T0R2hEBQAAs8Qtnw>: sieve: msgid=<CANQAcF6Dq9TcBpq4Dfd-5W8ANHWXsQWVGUOngCgUGVWqft=3YQ@mail.gmail.com>: stored mail into mailbox 'INBOX'
+debian@anzeyimavps:~$
+```
 ### Première évaluation MXToolbox
 **Résultats attendus avant sécurisation :**
 - SPF Record : Absent
