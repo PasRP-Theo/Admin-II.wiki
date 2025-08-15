@@ -82,26 +82,24 @@ L'image contient une page HTML personnalisée qui affiche :
 #### Configuration 1 : Cluster initial (1 Manager + 1 Worker)
 
 ```
-┌─────────────────────────────────────────────────────────────┐
-│                    DOCKER SWARM CLUSTER                    │
-├─────────────────────────────────────────────────────────────┤
-│                                                             │
-│  ┌─────────────────────┐      ┌─────────────────────┐      │
-│  │   VPS Principal     │      │   VPS Secondaire    │      │
-│  │   54.36.181.95      │      │   54.36.183.49      │      │
-│  │   (swarm-manager)   │      │   (swarm-worker)    │      │
-│  │                     │      │                     │      │
-│  │   ROLE: Manager ★   │      │   ROLE: Worker      │      │
-│  │   STATUS: Leader    │      │   STATUS: Active    │      │
-│  │                     │      │                     │      │
-│  │   Containers:       │      │   Containers:       │      │
-│  │   - web-ha.1        │      │   - web-ha.2        │      │
-│  │   (nginx:8080)      │      │   (nginx:8080)      │      │
-│  └─────────────────────┘      └─────────────────────┘      │
-│                                                             │
-├─────────────────────────────────────────────────────────────┤
-│  Load Balancer intégré : Port 8080 accessible sur les 2 VPS│
-└─────────────────────────────────────────────────────────────┘
+┌───────────────────────────────────────────────────────────────────────────┐
+│                           DOCKER SWARM CLUSTER                             │
+├───────────────────────────────────────────────────────────────────────────┤
+│                                                                             │
+│  ┌─────────────────────┐   ┌─────────────────────┐   ┌─────────────────────┐
+│  │   VPS Principal     │   │   VPS Secondaire    │   │   VPS Tertiaire     │
+│  │   54.36.181.95      │   │   54.36.183.49      │   │   54.36.180.92      │
+│  │   (swarm-manager)   │   │   (swarm-worker)    │   │   (aucun droit)     │
+│  │   ROLE: Manager ★   │   │   ROLE: Worker      │   │   ROLE: Aucun       │
+│  │   STATUS: Leader    │   │   STATUS: Active    │   │   STATUS: Inactif   │
+│  │   Containers:       │   │   Containers:       │   │   Containers: Aucun│
+│  │   - web-ha.1        │   │   - web-ha.2        │   │                     │
+└─────────────────────┘   └─────────────────────┘   └─────────────────────┘
+│                                                                             │
+├───────────────────────────────────────────────────────────────────────────┤
+│  Load Balancer intégré : Port 8080 accessible sur les 2 VPS actifs         │
+└───────────────────────────────────────────────────────────────────────────┘
+
 ```
 
 **Observations** :
@@ -113,26 +111,24 @@ L'image contient une page HTML personnalisée qui affiche :
 #### Configuration 2 : Après promotion (2 Managers)
 
 ```
-┌─────────────────────────────────────────────────────────────┐
-│                    DOCKER SWARM CLUSTER                    │
-├─────────────────────────────────────────────────────────────┤
-│                                                             │
-│  ┌─────────────────────┐      ┌─────────────────────┐      │
-│  │   VPS Principal     │      │   VPS Secondaire    │      │
-│  │   54.36.181.95      │      │   54.36.183.49      │      │
-│  │   (swarm-manager)   │      │   (swarm-worker)    │      │
-│  │                     │      │                     │      │
-│  │   ROLE: Manager ★   │      │   ROLE: Manager ★   │      │
-│  │   STATUS: Leader    │      │   STATUS: Reachable │      │
-│  │                     │      │                     │      │
-│  │   Containers:       │      │   Containers:       │      │
-│  │   - web-ha.1        │      │   - web-ha.2        │      │
-│  │   (nginx:8080)      │      │   (nginx:8080)      │      │
-│  └─────────────────────┘      └─────────────────────┘      │
-│                                                             │
-├─────────────────────────────────────────────────────────────┤
-│  Quorum : 2/2 Managers actifs - Haute disponibilité        │
-└─────────────────────────────────────────────────────────────┘
+┌───────────────────────────────────────────────────────────────────────────┐
+│                           DOCKER SWARM CLUSTER                             │
+├───────────────────────────────────────────────────────────────────────────┤
+│                                                                             │
+│  ┌─────────────────────┐   ┌─────────────────────┐   ┌─────────────────────┐
+│  │   VPS Principal     │   │   VPS Secondaire    │   │   VPS Tertiaire     │
+│  │   54.36.181.95      │   │   54.36.183.49      │   │   54.36.180.92      │
+│  │   (swarm-manager)   │   │   (swarm-manager)   │   │   (aucun droit)     │
+│  │   ROLE: Manager ★   │   │   ROLE: Manager ★   │   │   ROLE: Aucun       │
+│  │   STATUS: Leader    │   │   STATUS: Reachable │   │   STATUS: Inactif   │
+│  │   Containers:       │   │   Containers:       │   │   Containers: Aucun│
+│  │   - web-ha.1        │   │   - web-ha.2        │   │                     │
+└─────────────────────┘   └─────────────────────┘   └─────────────────────┘
+│                                                                             │
+├───────────────────────────────────────────────────────────────────────────┤
+│  Quorum : 2/2 Managers actifs - Haute disponibilité                        │
+└───────────────────────────────────────────────────────────────────────────┘
+
 ```
 
 **Observations** :
@@ -143,27 +139,25 @@ L'image contient une page HTML personnalisée qui affiche :
 #### Configuration 3 : Après scaling (4 réplicas)
 
 ```
-┌─────────────────────────────────────────────────────────────┐
-│                    DOCKER SWARM CLUSTER                    │
-├─────────────────────────────────────────────────────────────┤
-│                                                             │
-│  ┌─────────────────────┐      ┌─────────────────────┐      │
-│  │   VPS Principal     │      │   VPS Secondaire    │      │
-│  │   54.36.181.95      │      │   54.36.183.49      │      │
-│  │   (swarm-manager)   │      │   (swarm-worker)    │      │
-│  │                     │      │                     │      │
-│  │   ROLE: Manager ★   │      │   ROLE: Manager ★   │      │
-│  │   STATUS: Leader    │      │   STATUS: Reachable │      │
-│  │                     │      │                     │      │
-│  │   Containers:       │      │   Containers:       │      │
-│  │   - web-ha.1        │      │   - web-ha.2        │      │
-│  │   - web-ha.3        │      │   - web-ha.4        │      │
-│  │   (2x nginx:8080)   │      │   (2x nginx:8080)   │      │
-│  └─────────────────────┘      └─────────────────────┘      │
-│                                                             │
-├─────────────────────────────────────────────────────────────┤
-│  Load Balancer : Répartition équilibrée des 4 réplicas     │
-└─────────────────────────────────────────────────────────────┘
+┌───────────────────────────────────────────────────────────────────────────┐
+│                           DOCKER SWARM CLUSTER                             │
+├───────────────────────────────────────────────────────────────────────────┤
+│                                                                             │
+│  ┌─────────────────────┐   ┌─────────────────────┐   ┌─────────────────────┐
+│  │   VPS Principal     │   │   VPS Secondaire    │   │   VPS Tertiaire     │
+│  │   54.36.181.95      │   │   54.36.183.49      │   │   54.36.180.92      │
+│  │   (swarm-manager)   │   │   (swarm-manager)   │   │   (aucun droit)     │
+│  │   ROLE: Manager ★   │   │   ROLE: Manager ★   │   │   ROLE: Aucun       │
+│  │   STATUS: Leader    │   │   STATUS: Reachable │   │   STATUS: Inactif   │
+│  │   Containers:       │   │   Containers:       │   │   Containers: Aucun│
+│  │   - web-ha.1        │   │   - web-ha.2        │   │                     │
+│  │   - web-ha.3        │   │   - web-ha.4        │   │                     │
+└─────────────────────┘   └─────────────────────┘   └─────────────────────┘
+│                                                                             │
+├───────────────────────────────────────────────────────────────────────────┤
+│  Load Balancer : Répartition équilibrée des 4 réplicas                     │
+└───────────────────────────────────────────────────────────────────────────┘
+
 ```
 
 **Observations** :
