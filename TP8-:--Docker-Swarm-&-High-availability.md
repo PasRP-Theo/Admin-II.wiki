@@ -59,7 +59,7 @@ L'image contient une page HTML personnalisée qui affiche :
 **VPS utilisés** :
 - **VPS Principal (Manager)** : 54.36.181.95 (swarm-manager)
 - **VPS Secondaire (Worker)** : 54.36.183.49 (swarm-worker)
-- **VPS Tertiaire (Sans droits)** : 54.36.180.92 (aucun rôle attribué)
+- **VPS Tertiaire (Manager)** : 54.36.180.92 (swarm-manager)
 
 ### Étapes de configuration
 
