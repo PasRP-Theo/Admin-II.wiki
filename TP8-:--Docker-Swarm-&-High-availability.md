@@ -90,10 +90,10 @@ L'image contient une page HTML personnalisée qui affiche :
 │  ┌─────────────────────┐   ┌─────────────────────┐   ┌─────────────────────┐
 │  │   VPS Principal     │   │   VPS Secondaire    │   │   VPS Tertiaire     │
 │  │   54.36.181.95      │   │   54.36.183.49      │   │   54.36.180.92      │
-│  │   (swarm-manager)   │   │   (swarm-worker)    │   │   (aucun droit)     │
-│  │   ROLE: Manager ★   │   │   ROLE: Worker      │   │   ROLE: Aucun       │
-│  │   STATUS: Leader    │   │   STATUS: Active    │   │   STATUS: Inactif   │
-│  │   Containers:       │   │   Containers:       │   │   Containers: Aucun│
+│  │   (swarm-manager)   │   │   (swarm-worker)    │   │   (swarm-manager)     │
+│  │   ROLE: Manager   │   │   ROLE: Worker      │   │   ROLE: Manager │
+│  │   STATUS: Leader    │   │   STATUS: Active    │   │   STATUS: Leader    │
+│  │   Containers:       │   │   Containers:       │   │   Containers: - web-ha.3 │
 │  │   - web-ha.1        │   │   - web-ha.2        │   │                     │
 └─────────────────────┘   └─────────────────────┘   └─────────────────────┘
 │                                                                             │
@@ -119,11 +119,11 @@ L'image contient une page HTML personnalisée qui affiche :
 │  ┌─────────────────────┐   ┌─────────────────────┐   ┌─────────────────────┐
 │  │   VPS Principal     │   │   VPS Secondaire    │   │   VPS Tertiaire     │
 │  │   54.36.181.95      │   │   54.36.183.49      │   │   54.36.180.92      │
-│  │   (swarm-manager)   │   │   (swarm-manager)   │   │   (aucun droit)     │
-│  │   ROLE: Manager ★   │   │   ROLE: Manager ★   │   │   ROLE: Aucun       │
-│  │   STATUS: Leader    │   │   STATUS: Reachable │   │   STATUS: Inactif   │
+│  │   (swarm-manager)   │   │   (swarm-worker)   │   │   (swarm-manager)     │
+│  │   ROLE: Manager   │   │   ROLE: worker   │   │   ROLE: Manager │
+│  │   STATUS: Leader    │   │   STATUS: Reachable │   │   STATUS: Leader    │
 │  │   Containers:       │   │   Containers:       │   │   Containers: Aucun│
-│  │   - web-ha.1        │   │   - web-ha.2        │   │                     │
+│  │   - web-ha.1        │   │   - web-ha.2        │   │            - web-ha.3         │
 └─────────────────────┘   └─────────────────────┘   └─────────────────────┘
 │                                                                             │
 ├───────────────────────────────────────────────────────────────────────────┤
@@ -147,11 +147,11 @@ L'image contient une page HTML personnalisée qui affiche :
 │  ┌─────────────────────┐   ┌─────────────────────┐   ┌─────────────────────┐
 │  │   VPS Principal     │   │   VPS Secondaire    │   │   VPS Tertiaire     │
 │  │   54.36.181.95      │   │   54.36.183.49      │   │   54.36.180.92      │
-│  │   (swarm-manager)   │   │   (swarm-manager)   │   │   (aucun droit)     │
-│  │   ROLE: Manager ★   │   │   ROLE: Manager ★   │   │   ROLE: Aucun       │
-│  │   STATUS: Leader    │   │   STATUS: Reachable │   │   STATUS: Inactif   │
-│  │   Containers:       │   │   Containers:       │   │   Containers: Aucun│
-│  │   - web-ha.1        │   │   - web-ha.2        │   │                     │
+│  │   (swarm-manager)   │   │   (swarm-manager)   │   │   (swarm-manager)     │
+│  │   ROLE: Manager    │   │   ROLE: Manager    │   │   ROLE: Manager │
+│  │   STATUS: Leader    │   │   STATUS: Reachable │   │   STATUS: Leader    │
+│  │   Containers:       │   │   Containers:       │   │   Containers: - web-ha.5 │
+│  │   - web-ha.1        │   │   - web-ha.2        │   │      - web-ha.6               │
 │  │   - web-ha.3        │   │   - web-ha.4        │   │                     │
 └─────────────────────┘   └─────────────────────┘   └─────────────────────┘
 │                                                                             │
