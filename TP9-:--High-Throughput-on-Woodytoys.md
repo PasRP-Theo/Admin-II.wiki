@@ -187,7 +187,6 @@ user    0m0.011s
 sys     0m0.000s
 </code></pre>
 <h4>Analyse des performances</h4>
-<p><strong>Amélioration spectaculaire :</strong> Le temps de réponse a diminué de <strong>83%</strong> (de 18.151s à 3.090s) pour les requêtes répétitives.</p>
 <p><strong>Explication :</strong> Les lectures répétées sur les mêmes données n'ont plus besoin d'interroger la base PostgreSQL, mais sont servies directement depuis la mémoire avec Redis, ce qui est beaucoup plus rapide.</p>
 <h2>3. CDN (Content Delivery Network)</h2>
 <h3>3.1 Mise en œuvre</h3>
