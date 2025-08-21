@@ -33,17 +33,9 @@ TP09-10/
     └── ...
 ```
 
-Nous avons ensuite créé des Dockerfiles pour chaque service :
-
-- [[Dockerfile api_misc](https://github.com/NicoHoed/AdminII-TP/blob/main/tp09-10/services/api_misc/Dockerfile)](https://github.com/NicoHoed/AdminII-TP/blob/main/tp09-10/services/api_misc/Dockerfile)
-- [[Dockerfile api_orders](https://github.com/NicoHoed/AdminII-TP/blob/main/tp09-10/services/api_orders/Dockerfile)](https://github.com/NicoHoed/AdminII-TP/blob/main/tp09-10/services/api_orders/Dockerfile)
-- [[Dockerfile api_products](https://github.com/NicoHoed/AdminII-TP/blob/main/tp09-10/services/api_products/Dockerfile)](https://github.com/NicoHoed/AdminII-TP/blob/main/tp09-10/services/api_products/Dockerfile)
-
-**Mise à jour du [[docker-compose.yml](https://github.com/NicoHoed/AdminII-TP/blob/main/tp09-10/services/docker-compose.yml)](https://github.com/NicoHoed/AdminII-TP/blob/main/tp09-10/services/docker-compose.yml) :**
-
 ```yaml
 api_misc:
-  image: chali12/woody_api_misc
+  image: /woody_api_misc
   restart: always
   networks:
     woody_net:
