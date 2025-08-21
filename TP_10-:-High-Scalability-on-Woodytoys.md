@@ -1,12 +1,5 @@
 # TP10 : High Scalability on Woodytoys
 
-**Noms des auteurs :**
-- Nicolas Hoedenaeken
-- Charles Robert
-- P-A Hausman
-
-**Date de réalisation :** 18/05
-
 ## 1. Micro-services
 
 ### Division de l'infrastructure
