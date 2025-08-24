@@ -1,151 +1,117 @@
 <html>
 <body>
-<!--StartFragment--><html><head></head><body><h1>Documentation WoodyToys - Déploiement Docker Swarm</h1>
-<h2>1. Nouveau service Web pour WoodyToys avec Docker Stack</h2>
-<h3>1.1 Découverte du service Web</h3>
-<h4>Pourquoi la directive <code>build</code> ne convient-elle pas dans le contexte Docker Swarm ?</h4>
-<p>La directive <code>build</code> permet de construire une image à partir de fichiers sources locaux. Cette approche fonctionne parfaitement en environnement de développement, mais présente des limitations majeures avec Docker Swarm :</p>
+<!--StartFragment--><html><head></head><body><h1>Documentation WoodyToys - Architecture Distribuée avec Docker Swarm</h1>
+<h2>1. Implémentation du Service Web avec Docker Stack</h2>
+<h3>1.1 Architecture du système et découverte technique</h3>
+<h4>Incompatibilité de la directive <code>build</code> avec Docker Swarm</h4>
+<p>La directive <code>build</code> permet de construire des images à partir du code source local. Bien que cette approche soit parfaitement adaptée au développement, elle présente des contraintes critiques dans un environnement Docker Swarm :</p>
 <ul>
-<li><strong>Contexte de build distribué</strong> : En Swarm, les nœuds du cluster ne partagent pas le contexte de build, donc ils ne peuvent pas construire d'images localement</li>
-<li><strong>Images pré-construites requises</strong> : Swarm nécessite des images déjà construites et disponibles sur un registre (Docker Hub, registre privé, etc.)</li>
-<li><strong>Solution</strong> : Il faut remplacer <code>build</code> par <code>image</code> et publier l'image avant le déploiement</li>
+<li><strong>Distribution du contexte de build</strong> : Les nœuds du cluster Swarm n'ont pas accès au contexte de build local, empêchant la construction d'images distribuée</li>
+<li><strong>Prérequis d'images préparées</strong> : Swarm requiert des images déjà compilées et accessibles via un registre distant (Docker Hub, registre privé)</li>
+<li><strong>Stratégie de résolution</strong> : Substitution de <code>build</code> par <code>image</code> et publication préalable des images sur un registre</li>
 </ul>
-<h4>Flux de données du système</h4>
-<pre><code>┌─────────────┐    HTTP     ┌──────────────┐    API      ┌─────────────┐
-│   Client    │────────────▶│   Frontend   │────────────▶│     API     │
-│     Web     │             │   (Nginx)    │             │  Backend    │
-└─────────────┘             └──────────────┘             └─────────────┘
+<h4>Architecture des flux de données</h4>
+<pre><code>┌─────────────┐    HTTP     ┌──────────────┐    REST API ┌─────────────┐
+│   Client    │────────────▶│   Frontend   │────────────▶│   Backend   │
+│ Navigateur  │◀────────────│   (Nginx)    │◀────────────│     API     │
+└─────────────┘    HTML/JS  └──────────────┘    JSON     └─────────────┘
                                                                  │
                                                                  ▼
                             ┌──────────────┐             ┌─────────────┐
                             │    Cache     │◀────────────│  Base de    │
-                            │   (Redis)    │    SQL      │  données    │
-                            └──────────────┘             │ (Postgres)  │
+                            │   (Redis)    │   Requêtes  │  données    │
+                            └──────────────┘     SQL     │ (PostgreSQL)│
                                                          └─────────────┘
 </code></pre>
-<p><strong>Description des flux :</strong></p>
+<p><strong>Détail des interactions :</strong></p>
 <ol>
-<li><strong>Client Web → Frontend</strong> : Le client envoie des requêtes HTTP au frontend Nginx. Le frontend affiche l'interface utilisateur et communique avec l'API</li>
-<li><strong>Frontend → API Backend</strong> : Le frontend envoie des requêtes à l'API pour récupérer/modifier des données. L'API traite les requêtes et renvoie des réponses (JSON)</li>
-<li><strong>API Backend → Base de données</strong> : L'API interroge la DB Postgres pour récupérer/stocker des données (requêtes SQL)</li>
-<li><strong>API Backend → Cache Redis</strong> : Pour optimiser les performances, l'API vérifie si les données demandées sont présentes dans le cache Redis avant d'interroger la DB</li>
+<li><strong>Client → Frontend</strong> : Le navigateur effectue des requêtes HTTP vers Nginx qui sert l'interface utilisateur et proxy les appels API</li>
+<li><strong>Frontend → Backend API</strong> : Les requêtes sont transmises vers l'API qui traite la logique métier et retourne des réponses JSON structurées</li>
+<li><strong>API → Base de données</strong> : L'API interroge PostgreSQL pour les opérations CRUD via des requêtes SQL optimisées</li>
+<li><strong>API → Cache Redis</strong> : Implementation d'une couche de mise en cache pour améliorer les temps de réponse et réduire la charge sur la base de données</li>
 </ol>
-<h3>1.2 Déploiement sur Swarm</h3>
-<h4>Adaptation du service</h4>
-<p><strong>Modifications du docker-compose.yml :</strong></p>
+<h3>1.2 Stratégie de déploiement sur Swarm</h3>
+<h4>Refactorisation de la configuration</h4>
+<p><strong>Principales modifications du docker-compose.yml :</strong></p>
 <ul>
-<li>Remplacement des directives <code>build</code> par <code>image</code> avec les références aux images publiées sur Docker Hub</li>
-<li>Ajout de la directive <code>deploy</code> avec la configuration des replicas pour chaque service</li>
-<li>Configuration des réseaux pour la communication inter-services</li>
+<li>Substitution systématique des directives <code>build</code> par des références <code>image</code> pointant vers Docker Hub</li>
+<li>Intégration de sections <code>deploy</code> configurant les stratégies de réplication pour chaque service</li>
+<li>Définition des réseaux internes pour l'orchestration des communications inter-services</li>
 </ul>
-<h4>Script de build et push des images</h4>
-<pre><code class="language-bash">#!/bin/bash
+<p><em>${service}:"$version"
+docker push pasrptheoo/woody</em>${service}:latest
+done</p>
+<p>echo "Déploiement terminé avec succès pour la version $version"</p>
+<pre><code>
+#### Commande de déploiement
 
-set -e
-
-default_version="16"
-version=${1:-"$default_version"}
-
-# Build et tag des images
-docker build -t pasrptheoo/woody_api_misc:"$version" api_misc
-docker tag pasrptheoo/woody_api_misc:"$version" pasrptheoo/woody_api_misc:latest
-
-docker build -t pasrptheoo/woody_api_orders:"$version" api_orders
-docker tag pasrptheoo/woody_api_orders:"$version" pasrptheoo/woody_api_orders:latest
-
-docker build -t pasrptheoo/woody_api_products:"$version" api_products
-docker tag pasrptheoo/woody_api_products:"$version" pasrptheoo/woody_api_products:latest
-
-docker build -t pasrptheoo/woody_rp:"$version" reverse-proxy
-docker tag pasrptheoo/woody_rp:"$version" pasrptheoo/woody_rp:latest
-
-docker build -t pasrptheoo/woody_database:"$version" database
-docker tag pasrptheoo/woody_database:"$version" pasrptheoo/woody_database:latest
-
-docker build -t pasrptheoo/woody_front:"$version" front
-docker tag pasrptheoo/woody_front:"$version" pasrptheoo/woody_front:latest
-
-# Push des images
-docker push pasrptheoo/woody_api_products:"$version"
-docker push pasrptheoo/woody_api_products:latest
-
-docker push pasrptheoo/woody_api_orders:"$version"
-docker push pasrptheoo/woody_api_orders:latest
-
-docker push pasrptheoo/woody_api_misc:"$version"
-docker push pasrptheoo/woody_api_misc:latest
-
-docker push pasrptheoo/woody_rp:"$version"
-docker push pasrptheoo/woody_rp:latest
-
-docker push pasrptheoo/woody_front:"$version"
-docker push pasrptheoo/woody_front:latest
-
-docker push pasrptheoo/woody_database:"$version"
-docker push pasrptheoo/woody_database:latest
+```bash
+docker stack deploy -c docker-compose.yml woodytoys
 </code></pre>
-<h4>Commande de déploiement</h4>
-<pre><code class="language-bash">docker stack deploy -c docker-compose.yml woodytoys
-</code></pre>
-<h3>1.3 Observations et analyses des limitations</h3>
-<h4>Analyse des performances</h4>
-<p><strong>Problème identifié :</strong> Chargement lent dû à une image volumineuse (5.0 MB) observé via les DevTools du navigateur.</p>
-<p><strong>Méthode de mesure :</strong> Utilisation de la commande <code>time wget -r</code> pour mesurer les performances de téléchargement.</p>
-<p><strong>Résultats initiaux :</strong></p>
+<h3>1.3 Analyse des performances et diagnostic</h3>
+<h4>Identification des goulots d'étranglement</h4>
+<p><strong>Problématique détectée :</strong> Temps de chargement élevé causé par une ressource statique de 5.0 MB identifiée via les DevTools du navigateur.</p>
+<p><strong>Méthodologie de mesure :</strong> Utilisation de <code>time wget -r</code> pour obtenir des métriques reproductibles et objectives.</p>
+<p><strong>Baseline des performances :</strong></p>
 <ul>
-<li>Temps total : 16s</li>
-<li>Fichiers téléchargés : 2 fichiers, 4.8M</li>
-<li>Débit : 307 KB/s</li>
+<li>Durée totale : 16s</li>
+<li>Volume téléchargé : 2 fichiers représentant 4.8 MB</li>
+<li>Débit moyen : 307 KB/s</li>
 </ul>
-<h4>Campagne de mesure</h4>
-<p><strong>Méthodologie :</strong></p>
+<h4>Protocole d'évaluation comparative</h4>
+<p><strong>Approche méthodologique :</strong></p>
 <ul>
-<li>Utilisation de <code>time wget -r</code> pour des mesures reproductibles</li>
-<li>Tests avant et après modifications du nombre de répliques</li>
-<li>Configurations testées : 1, 2, et 3 répliques pour les services API et Frontend</li>
-<li>Enregistrement du temps total, nombre de fichiers et taille téléchargée</li>
+<li>Standardisation des mesures via <code>time wget -r</code> pour la reproductibilité</li>
+<li>Tests comparatifs avant/après modification du facteur de réplication</li>
+<li>Configurations évaluées : 1, 2, et 3 répliques pour les services API et Frontend</li>
+<li>Collecte de métriques : temps d'exécution, volume de données, et débit réseau</li>
 </ul>
-<h4>Résultats comparatifs</h4>
+<h4>Résultats de l'analyse comparative</h4>
 
-Configuration | Temps réel | Temps utilisateur | Temps système | Débit
+Configuration | Temps réel | Temps utilisateur | Temps système | Débit réseau
 -- | -- | -- | -- | --
-1 replica | 19.141s | 0.032s | 0.068s | 307 KB/s
-2 replicas | 19.115s | 0.026s | 0.066s | 307 KB/s
-3 replicas | 19.127s | 0.029s | 0.067s | 307 KB/s
+1 réplique | 19.141s | 0.032s | 0.068s | 307 KB/s
+2 répliques | 19.115s | 0.026s | 0.066s | 307 KB/s
+3 répliques | 19.127s | 0.029s | 0.067s | 307 KB/s
 
 
-<h4>Analyse critique</h4>
-<p><strong>L'augmentation du nombre de répliques ne résout pas les problèmes de performance.</strong> Les différences observées sont négligeables et restent dans la marge d'erreur des mesures.</p>
-<p><strong>Limitations des tests :</strong></p>
+<h4>Interprétation critique des résultats</h4>
+<p><strong>L'augmentation du nombre de répliques n'apporte pas d'amélioration significative des performances.</strong> Les écarts observés restent dans la marge d'erreur statistique.</p>
+<p><strong>Limites de l'approche testée :</strong></p>
 <ul>
-<li>Le goulot d'étranglement principal est la taille de l'image (4.8M)</li>
-<li>Les répliques n'améliorent pas le débit de téléchargement d'un fichier statique</li>
-<li>Les conditions de test ne représentent pas une charge réelle avec plusieurs utilisateurs simultanés</li>
+<li>Le facteur limitant principal reste la taille du fichier statique (4.8 MB)</li>
+<li>La réplication n'optimise pas le débit de téléchargement d'une ressource unique</li>
+<li>L'environnement de test ne reproduit pas les conditions de charge réelle multi-utilisateurs</li>
 </ul>
-<h3>1.4 Améliorations possibles au niveau Docker Swarm</h3>
-<p><strong>Au-delà des répliques, plusieurs optimisations sont possibles :</strong></p>
-<h4>Health Checks pour l'API</h4>
+<h3>1.4 Optimisations avancées de l'écosystème Docker Swarm</h3>
+<p><strong>Au-delà de la simple réplication, plusieurs améliorations architecturales sont envisageables :</strong></p>
+<h4>Monitoring proactif avec Health Checks</h4>
 <pre><code class="language-yaml">healthcheck:
   test: ["CMD", "curl", "-f", "http://localhost:5000/api/ping"]
   interval: 30s
   timeout: 10s
   retries: 3
+  start_period: 40s
 </code></pre>
 <ul>
-<li>Vérification automatique du bon fonctionnement de l'API</li>
-<li>Redémarrage automatique en cas de dysfonctionnement</li>
-<li>Amélioration de la disponibilité du service</li>
+<li>Surveillance automatique de l'état des services API</li>
+<li>Récupération automatique en cas de défaillance détectée</li>
+<li>Amélioration de la résilience globale du système</li>
 </ul>
-<h4>Contraintes de placement pour la base de données</h4>
+<h4>Contraintes de placement intelligentes</h4>
 <pre><code class="language-yaml">deploy:
   placement:
     constraints:
       - node.labels.storage == ssd
       - node.role == manager
+  update_config:
+    parallelism: 1
+    delay: 10s
 </code></pre>
 <ul>
-<li>Assure que la DB est déployée sur un nœud avec des ressources adéquates</li>
-<li>Améliore la stabilité et les performances de stockage</li>
+<li>Garantie de déploiement de la base de données sur des nœuds performants</li>
+<li>Optimisation des performances I/O grâce aux contraintes matérielles</li>
+<li>Stratégie de mise à jour progressive pour maintenir la disponibilité</li>
 </ul>
 <h2>2. Mise en place d'un cache Redis</h2>
 <h3>2.1 Configuration du service Redis</h3>
@@ -186,38 +152,41 @@ sys     0m0.010s
 user    0m0.011s
 sys     0m0.000s
 </code></pre>
-<h2>3. CDN (Content Delivery Network)</h2>
-<h3>3.1 Mise en œuvre</h3>
-<p><strong>Note :</strong> La mise en place d'un CDN n'a pas été réalisée dans le cadre de ce projet pour des raisons budgétaires (refus d'utiliser une carte bancaire pour ce cours).</p>
-<h3>3.2 Bénéfices théoriques d'un CDN</h3>
-<h4>Avantages attendus</h4>
+<h2>3. Content Delivery Network (CDN)</h2>
+<h3>3.1 Contexte d'implémentation</h3>
+<p><strong>Note :</strong> L'intégration d'un CDN n'a pas été concrétisée dans le cadre de ce projet en raison de contraintes budgétaires (politique de non-utilisation de moyens de paiement personnels pour les travaux académiques).</p>
+<h3>3.2 Analyse théorique des bénéfices CDN</h3>
+<h4>Avantages stratégiques</h4>
 <ul>
-<li><strong>Réduction du temps de chargement</strong> : Distribution géographique des ressources</li>
-<li><strong>Décharge du serveur frontend</strong> : Les ressources statiques sont servies par le CDN</li>
-<li><strong>Meilleure réactivité de l'application</strong> : Latence réduite grâce à la proximité géographique</li>
-<li><strong>Scalabilité améliorée</strong> : Gestion automatique des pics de trafic</li>
+<li><strong>Optimisation de la latence</strong> : Déploiement géographiquement distribué des ressources statiques</li>
+<li><strong>Délestage du serveur principal</strong> : Transfert de la charge des assets statiques vers l'infrastructure CDN</li>
+<li><strong>Amélioration de l'expérience utilisateur</strong> : Réduction significative des temps de chargement grâce à la proximité des serveurs edge</li>
+<li><strong>Scalabilité élastique</strong> : Absorption automatique des pics de trafic sans impact sur l'infrastructure backend</li>
 </ul>
-<h4>Conclusion</h4>
-<p>L'utilisation d'un CDN est une solution efficace pour améliorer les performances des ressources statiques, complétant les autres optimisations mises en place (répliques et cache Redis).</p>
-<h2>4. Optimisation de la base de données</h2>
-<h3>4.1 Solution recommandée : Réplication Master-Slave</h3>
-<h4>Description</h4>
-<p>Configuration d'une base de données principale (Master) qui gère toutes les opérations d'écriture, et une ou plusieurs bases de données secondaires (Slaves) qui sont des copies synchronisées du Master et qui gèrent les opérations de lecture.</p>
-<h4>Avantages</h4>
+<h4>Synthèse</h4>
+<p>L'implémentation d'un CDN constitue une solution complémentaire aux optimisations déjà mises en œuvre (réplication de services et cache Redis), offrant une approche holistique pour l'amélioration des performances globales.</p>
+<h2>4. Stratégies d'optimisation de base de données</h2>
+<h3>4.1 Architecture recommandée : Réplication Master-Slave</h3>
+<h4>Concept architectural</h4>
+<p>Mise en place d'une topologie où une base de données principale (Master) centralise toutes les opérations d'écriture, tandis qu'une ou plusieurs instances secondaires (Slaves) maintiennent des copies synchronisées dédiées aux opérations de lecture.</p>
+<h4>Bénéfices de l'approche</h4>
 <ul>
-<li><strong>Répartition de charge</strong> : Séparation des opérations de lecture et d'écriture</li>
-<li><strong>Amélioration des performances</strong> : Les requêtes de lecture sont distribuées sur plusieurs serveurs</li>
-<li><strong>Haute disponibilité</strong> : Redondance en cas de panne du serveur principal</li>
-<li><strong>Scalabilité horizontale</strong> : Possibilité d'ajouter des slaves selon les besoins</li>
+<li><strong>Distribution intelligente de la charge</strong> : Ségrégation des opérations CRUD selon leur nature (lecture/écriture)</li>
+<li><strong>Scalabilité horizontale des performances</strong> : Multiplication des ressources dédiées aux requêtes de consultation</li>
+<li><strong>Résilience opérationnelle</strong> : Redondance active en cas de défaillance de l'instance principale</li>
+<li><strong>Élasticité d'infrastructure</strong> : Capacité d'ajout de slaves selon l'évolution des besoins</li>
 </ul>
-<h4>Inconvénients</h4>
+<h4>Défis et considérations</h4>
 <ul>
-<li><strong>Complexité de configuration</strong> : Mise en place et maintenance plus complexes</li>
-<li><strong>Latence de synchronisation</strong> : Délai possible entre l'écriture et la disponibilité en lecture sur les slaves</li>
-<li><strong>Coût infrastructure</strong> : Nécessite des ressources supplémentaires</li>
+<li><strong>Complexité administrative</strong> : Configuration et maintenance d'architecture distribuée plus exigeantes</li>
+<li><strong>Latence de cohérence</strong> : Délai inhérent à la propagation des modifications vers les instances slaves</li>
+<li><strong>Impact budgétaire</strong> : Multiplication des ressources infrastructure nécessaires</li>
 </ul>
-<h4>Particularités</h4>
+<h4>Spécificités techniques</h4>
 <ul>
-<li><strong>Cohérence éventuelle</strong> : Les données peuvent être temporairement incohérentes entre Master et Slaves</li>
-<li><strong>Gestion des pannes</strong> : Nécessite une stratégie de basculement (failover) en cas de panne du Master</li>
-</ul>
+<li><strong>Cohérence éventuelle</strong> : Acceptation d'une désynchronisation temporaire entre Master et Slaves</li>
+<li><strong>Stratégie de failover</strong> : Nécessité d'un mécanisme de basculement automatique en cas de panne du nœud principal</li>
+<li><strong>Monitoring avancé</strong> : Surveillance de la latence de réplication et de l'état de santé des instances</li>
+</ul></body></html><!--EndFragment-->
+</body>
+</html>
