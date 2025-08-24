@@ -18,9 +18,9 @@
                                                                  │
                                                                  ▼
                             ┌──────────────┐             ┌─────────────┐
-                            │    Cache     │◀────────────│  Database    │
-                            │   (Redis)    │    SQL      │    │
-                            └──────────────┘             │  │
+                            │    Cache     │◀────────────│  Database   │
+                            │   (Redis)    │    SQL      │       │
+                            └──────────────┘             │    │
                                                          └─────────────┘
 </code></pre>
 <p><strong>Description des flux :</strong></p>
