@@ -161,7 +161,7 @@ limit_req_status 429;
 **Test avec intervalle de 0.2s (sous la limite) :**
 
 ```bash
-shared@vps-f1293670:~/tp09-10/services/reverse-proxy$ for i in {1..10}; do   curl -s -o /dev/null -w "%{http_code}\n" -L http://localhost:8080/api/ping;  sleep 0.2;  done
+theocle@anzeyimavps:~/TP9_10/services/reverse-proxy$ for i in {1..10}; do   curl -s -o /dev/null -w "%{http_code}\n" -L http://localhost:8080/api/ping;  sleep 0.2;  done
 200
 200
 200
@@ -177,7 +177,7 @@ shared@vps-f1293670:~/tp09-10/services/reverse-proxy$ for i in {1..10}; do   cur
 **Test avec intervalle de 0.1s (au-dessus de la limite) :**
 
 ```bash
-shared@vps-f1293670:~/tp09-10/services/reverse-proxy$ for i in {1..10}; do   curl -s -o /dev/null -w "%{http_code}\n" -L http://localhost:8080/api/ping;  sleep 0.1;  done
+theocle@anzeyimavps:~/TP9_10/services/reverse-proxy$ for i in {1..10}; do   curl -s -o /dev/null -w "%{http_code}\n" -L http://localhost:8080/api/ping;  sleep 0.1;  done
 200
 429
 200
