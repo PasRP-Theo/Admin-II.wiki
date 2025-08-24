@@ -1,14 +1,14 @@
 # TP10 : High Scalability on Woodytoys
 
-## 1. Micro-services
+## 1. Architecture Micro-services
 
-### Division de l'infrastructure
+### Transformation de l'infrastructure
 
-Nous sommes passés d'une infrastructure monolithe à une infrastructure en micro-services. Pour ce faire, nous avons divisé notre API en 3 APIs spécialisées.
+L'architecture monolithique a été restructurée en une approche micro-services. Cette refactorisation a conduit à la séparation de notre API principale en trois APIs spécialisées et indépendantes.
 
-### Adaptations des containers
+### Réorganisation des containers
 
-**Structure des fichiers pour les 3 APIs :**
+**Architecture des fichiers pour les 3 APIs :**
 
 ```
 TP09-10/
@@ -58,9 +58,9 @@ api_products:
     replicas: 1
 ```
 
-### Configuration Nginx
+### Routage avec Nginx
 
-Nous avons ajouté plusieurs blocs location afin de router les requêtes de l'API vers leurs micro-services respectifs selon leur URL :
+Le reverse-proxy Nginx a été configuré avec plusieurs blocs `location` permettant d'acheminer les requêtes API vers les micro-services appropriés selon leur endpoint :
 
 ```nginx
 server {
@@ -83,25 +83,25 @@ server {
   location / {
     proxy_pass http://front:80;
 
-    # This limit has to stay because it's used to simulate a high traffic situation
+    # Cette limitation simule une situation de trafic élevé
     limit_rate 300k;
   }
 }
 ```
 
-## 2. Communication Asynchrone
+## 2. Système de Communication Asynchrone
 
-### Mise en place de la messagerie
+### Implémentation de la messagerie
 
-Pour gérer le traitement long des commandes sans bloquer l'API, nous avons mis en place Redis en mode Pub/Sub.
+Afin d'éviter le blocage de l'API lors du traitement des commandes complexes, un système de messagerie asynchrone basé sur Redis en mode Pub/Sub a été déployé.
 
-**Émetteur des messages :** Le service `api_orders` émet les messages dès qu'une commande est créée.
+**Émission des messages :** Le service `api_orders` publie automatiquement un message à chaque création de commande.
 
-**Contenu des messages :** Il publie sur le canal `orders` un JSON contenant l'`order_id` et le nom du produit.
+**Format des messages :** Les données sont publiées sur le canal `orders` sous forme de JSON incluant l'`order_id` et le nom du produit.
 
-**Récepteur des messages :** `api_products` lance un thread au démarrage qui s'abonne en continu à `orders`, désérialise chaque message, exécute la validation coûteuse (`woody.make_heavy_validation`) puis sauvegarde le résultat (`woody.save_order`).
+**Traitement des messages :** Au démarrage, `api_products` lance un thread dédié qui s'abonne au canal `orders`. Ce processus désérialise chaque message reçu, exécute la validation intensive (`woody.make_heavy_validation`), puis persiste le résultat via `woody.save_order`.
 
-**Service redis ajouté au docker-compose.yml :**
+**Ajout du service Redis au docker-compose.yml :**
 
 ```yaml
 redis:
@@ -114,24 +114,24 @@ redis:
     replicas: 3
 ```
 
-### Configuration et modifications
+### Implémentation technique
 
-Nous n'avons pas utilisé RabbitMQ : l'ajout de Redis au docker-compose.yml et deux changements de code ont suffi :
+L'utilisation de Redis a permis d'éviter l'ajout de RabbitMQ. Seuls deux modifications de code ont été nécessaires :
 
-**api_orders :** remplacement de l'appel synchrone
+**Dans api_orders :** transition du traitement synchrone vers asynchrone
 
 ```python
-# Avant
+# Configuration précédente
 - process_order(order_id, product)
 
-# Après
+# Nouvelle implémentation
 + r.publish("orders", json.dumps({
 +   "order_id": order_id,
 +   "order":    product
 + }))
 ```
 
-**api_products :** ajout d'un thread d'écoute
+**Dans api_products :** création d'un listener en arrière-plan
 
 ```python
 def listen_for_orders():
@@ -143,11 +143,11 @@ def listen_for_orders():
             process_order(data["order_id"], data["order"])
 ```
 
-## 3. API Gateway
+## 3. API Gateway et Sécurisation
 
-### Protection contre l'utilisation abusive
+### Protection anti-DDoS
 
-Pour protéger notre API contre une utilisation abusive, nous avons mis en place une limitation au niveau de Nginx. Chaque adresse IP est autorisée à envoyer au maximum cinq requêtes par seconde. Si ce seuil est dépassé, Nginx renvoie un code 429 Too Many Requests, ce qui permet de préserver la disponibilité et la réactivité du service en cas de pic de trafic ou d'attaques par saturation.
+Une stratégie de limitation du taux de requêtes a été implémentée au niveau de Nginx pour protéger l'infrastructure contre les abus. Chaque adresse IP est limitée à un maximum de cinq requêtes par seconde. Lorsque cette limite est dépassée, le serveur retourne une erreur HTTP 429 (Too Many Requests), garantissant ainsi la stabilité du service en cas de surcharge ou d'attaques par déni de service.
 
 ```nginx
 limit_req_zone $binary_remote_addr zone=gateway:1m rate=5r/s;
@@ -156,9 +156,9 @@ limit_req zone=gateway;
 limit_req_status 429;
 ```
 
-### Procédure de validation
+### Tests de validation
 
-**Test avec intervalle de 0.2s (sous la limite) :**
+**Scénario 1 : Requêtes respectant la limite (intervalle de 0.2s) :**
 
 ```bash
 theocle@anzeyimavps:~/TP9_10/services/reverse-proxy$ for i in {1..10}; do   curl -s -o /dev/null -w "%{http_code}\n" -L http://localhost:8080/api/ping;  sleep 0.2;  done
@@ -174,7 +174,7 @@ theocle@anzeyimavps:~/TP9_10/services/reverse-proxy$ for i in {1..10}; do   curl
 200
 ```
 
-**Test avec intervalle de 0.1s (au-dessus de la limite) :**
+**Scénario 2 : Requêtes dépassant la limite (intervalle de 0.1s) :**
 
 ```bash
 theocle@anzeyimavps:~/TP9_10/services/reverse-proxy$ for i in {1..10}; do   curl -s -o /dev/null -w "%{http_code}\n" -L http://localhost:8080/api/ping;  sleep 0.1;  done
