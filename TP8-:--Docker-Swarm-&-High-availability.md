@@ -192,11 +192,11 @@ docker node --help
 **Commandes disponibles** :
 - `docker node demote` - Rétrograder un manager
 - `docker node inspect` - Inspecter un node
-- `docker node ls` - Lister les nodes **TRÈS UTILE**
-- `docker node promote` - Promouvoir un worker **TRÈS UTILE**
-- `docker node ps` - Lister les tâches d'un node **UTILE**
+- `docker node ls` - Lister les nodes
+- `docker node promote` - Promouvoir un worker
+- `docker node ps` - Lister les tâches d'un node
 - `docker node rm` - Supprimer un node
-- `docker node update` - Modifier un node **UTILE**
+- `docker node update` - Modifier un node
 
 **Commandes les plus utiles** :
 - `docker node ls` : État du cluster
