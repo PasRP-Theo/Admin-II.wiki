@@ -82,8 +82,6 @@ server {
 
   location / {
     proxy_pass http://front:80;
-
-    # Cette limitation simule une situation de trafic élevé
     limit_rate 300k;
   }
 }
