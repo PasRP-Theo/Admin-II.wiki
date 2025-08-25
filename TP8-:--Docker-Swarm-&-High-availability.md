@@ -65,8 +65,10 @@ L'image contient une page HTML personnalisée qui affiche :
 
 1. **Initialisation du Swarm** (sur VPS Principal) :
    ```bash
-   docker swarm init --advertise-addr 54.36.181.95
+   docker swarm init --advertise-addr 54.36.181.
    ```
+<img width="855" height="187" alt="docker_swarm" src="https://github.com/user-attachments/assets/fdc3b0b1-4425-46cf-9038-1e7bf6d2cfd1" />
+
 
 2. **Ajout du second VPS** (sur VPS Secondaire) :
    ```bash
