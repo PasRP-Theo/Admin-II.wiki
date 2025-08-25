@@ -79,6 +79,7 @@ L'image contient une page HTML personnalisée qui affiche :
    ```bash
    docker node ls
    ```
+<img width="1275" height="143" alt="docker_node_ls" src="https://github.com/user-attachments/assets/026352e2-97e4-46f4-b73c-7b596d04c923" />
 
 ### Schémas des configurations testées
 
