@@ -196,6 +196,7 @@ sys     0m0.000s
 <li><strong>Décharge du serveur frontend</strong> : Les ressources statiques sont servies par le CDN</li>
 <li><strong>Meilleure réactivité de l'application</strong> : Latence réduite grâce à la proximité géographique</li>
 <li><strong>Scalabilité améliorée</strong> : Gestion automatique des pics de trafic</li>
+<li><strong>Haute disponibilité</strong> : grâce à la réplication mondiale, une panne locale n’empêche pas l’accès aux ressources.</li>
 </ul>
 <h4>Conclusion</h4>
 <p>L'utilisation d'un CDN est une solution efficace pour améliorer les performances des ressources statiques, complétant les autres optimisations mises en place (répliques et cache Redis).</p>
