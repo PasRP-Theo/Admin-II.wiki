@@ -91,13 +91,13 @@ server {
 
 ### Implémentation de la messagerie
 
-Afin d'éviter le blocage de l'API lors du traitement des commandes complexes, un système de messagerie asynchrone basé sur Redis en mode Pub/Sub a été déployé.
+Pour prévenir tout blocage de l’API lors du traitement de commandes complexes, un mécanisme de messagerie asynchrone a été mis en place en utilisant Redis en mode Pub/Sub.
 
-**Émission des messages :** Le service `api_orders` publie automatiquement un message à chaque création de commande.
+Publication des messages : Chaque fois qu’une nouvelle commande est créée, le service api_orders envoie automatiquement un message.
 
-**Format des messages :** Les données sont publiées sur le canal `orders` sous forme de JSON incluant l'`order_id` et le nom du produit.
+Structure des messages : Les informations sont diffusées sur le canal orders sous forme JSON, contenant notamment l’order_id et le nom du produit concerné.
 
-**Traitement des messages :** Au démarrage, `api_products` lance un thread dédié qui s'abonne au canal `orders`. Ce processus désérialise chaque message reçu, exécute la validation intensive (`woody.make_heavy_validation`), puis persiste le résultat via `woody.save_order`.
+Consommation des messages : Au lancement, le service api_products initialise un thread dédié qui s’abonne au canal orders. Pour chaque message reçu, il effectue la désérialisation, applique la validation lourde via woody.make_heavy_validation, puis enregistre le résultat grâce à woody.save_order.
 
 **Ajout du service Redis au docker-compose.yml :**
 
@@ -145,7 +145,7 @@ def listen_for_orders():
 
 ### Protection anti-DDoS
 
-Une stratégie de limitation du taux de requêtes a été implémentée au niveau de Nginx pour protéger l'infrastructure contre les abus. Chaque adresse IP est limitée à un maximum de cinq requêtes par seconde. Lorsque cette limite est dépassée, le serveur retourne une erreur HTTP 429 (Too Many Requests), garantissant ainsi la stabilité du service en cas de surcharge ou d'attaques par déni de service.
+Nginx limite chaque IP à 5 requêtes par seconde et renvoie une erreur 429 si la limite est dépassée, protégeant ainsi le service contre les surcharges et abus.
 
 ```nginx
 limit_req_zone $binary_remote_addr zone=gateway:1m rate=5r/s;
