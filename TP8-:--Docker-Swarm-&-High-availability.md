@@ -141,7 +141,7 @@ docker node --help
 - `docker node ls` - Lister les nodes
 - `docker node promote` - Promouvoir un worker
 - `docker node ps` - Lister les tâches d'un node
-- `docker node rm` - Supprimer un node
+- `docker node rm` - Retirer un node du cluster
 - `docker node update` - Modifier un node
 
 **Commandes les plus utiles** :
