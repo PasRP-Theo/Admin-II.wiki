@@ -209,7 +209,7 @@ sys     0m0.000s
 <h4>Particularités</h4>
 <ul>
 <li><strong>Cohérence éventuelle</strong> : Les données peuvent être temporairement incohérentes entre Master et Slaves</li>
-<li><strong>Gestion des pannes</strong> : Nécessite une stratégie de basculement (failover) en cas de panne du Master</li>
+<li><strong>Gestion des pannes</strong> : Nécessite une stratégie de basculement (failover) en cas de panne du Master, afin qu’un des esclaves soit promu en Master pour continuer les opérations d’écriture.</li>
 </ul></body></html><!--EndFragment-->
 </body>
 </html>
