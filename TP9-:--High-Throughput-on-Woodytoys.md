@@ -11,18 +11,7 @@
 <li><strong>Solution</strong> : Il faut remplacer <code>build</code> par <code>image</code> et publier l'image avant le déploiement</li>
 </ul>
 <h4>Flux de données du système</h4>
-<pre><code>┌─────────────┐    HTTP     ┌──────────────┐    API      ┌─────────────┐
-│   Client    │────────────▶│   Frontend   │────────────▶│     API     │
-│     Web     │             │   (Nginx)    │             │  Backend    │
-└─────────────┘             └──────────────┘             └─────────────┘
-                                                                 │
-                                                                 ▼
-                            ┌──────────────┐             ┌─────────────┐
-                            │    Cache     │◀────────────│  Database   │
-                            │   (Redis)    │    SQL      │       │
-                            └──────────────┘             │    │
-                                                         └─────────────┘
-</code></pre>
+<img width="967" height="334" alt="image" src="https://github.com/user-attachments/assets/2c5eae21-d460-4bdb-9f57-2844f47f0228" />
 <p><strong>Description des flux :</strong></p>
 <ol>
 <li><strong>Client Web → Frontend</strong> : Le client envoie des requêtes HTTP au frontend Nginx. Le frontend affiche l'interface utilisateur et communique avec l'API</li>
