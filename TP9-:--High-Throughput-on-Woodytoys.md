@@ -17,7 +17,7 @@
 <li><strong>Client Web → Frontend</strong> : Le client envoie des requêtes HTTP au frontend Nginx. Le frontend affiche l'interface utilisateur et communique avec l'API</li>
 <li><strong>Frontend → API Backend</strong> : Le frontend envoie des requêtes à l'API pour récupérer/modifier des données. L'API traite les requêtes et renvoie des réponses (JSON)</li>
 <li><strong>API Backend → Base de données</strong> : L'API interroge la DB Postgres pour récupérer/stocker des données (requêtes SQL)</li>
-<li><strong>API Backend → Cache Redis</strong> : Pour optimiser les performances, l'API vérifie si les données demandées sont présentes dans le cache Redis avant d'interroger la DB</li>
+<li><strong>API Backend → Cache Redis</strong> : Afin d'optimiser les performances, l'API vérifie si les données demandées sont présentes dans le cache Redis avant d'interroger la DB</li>
 </ol>
 <h3>1.2 Déploiement sur Swarm</h3>
 <h4>Adaptation du service</h4>
