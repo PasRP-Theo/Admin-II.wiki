@@ -60,7 +60,7 @@ api_products:
 
 ### Routage avec Nginx
 
-Le reverse-proxy Nginx a été configuré avec plusieurs blocs `location` permettant d'acheminer les requêtes API vers les micro-services appropriés selon leur endpoint :
+Le reverse-proxy Nginx a été configuré avec plusieurs blocs `location` permettant d'acheminer les requêtes API vers les micro-services appropriés selon leur endpoint. Les requêtes classiques (non-API), comme l’accès aux pages web ou aux fichiers statiques, sont quant à elles transmises directement au conteneur frontend. :
 
 ```nginx
 server {
