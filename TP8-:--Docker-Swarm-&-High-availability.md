@@ -258,8 +258,8 @@ Ajout dans la zone DNS `l2-2` :
 ```dns
 ; Fichier de zone l2-2
 $TTL    300
-web-ha.l2-2.    IN    A    54.36.181.95
-web-ha.l2-2.    IN    A    54.36.183.49
+www     IN  A       54.36.183.49
+www     IN  A       54.36.180.92
 ```
 
 #### Commandes de validation
