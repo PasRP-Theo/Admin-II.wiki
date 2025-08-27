@@ -114,7 +114,9 @@ redis:
 
 ### Implémentation technique
 
-Nous avons utiliser Redis car l'installation de RabiitMQ etait impossible voir corrompu malgré plusieurs tentative. Seuls deux modifications de code ont été nécessaires :
+Nous avons utiliser Redis car l'installation de RabiitMQ etait impossible voir corrompu malgré plusieurs tentative. Même si Redis Pub/Sub ne fournit pas les mêmes garanties que RabbitMQ (notamment la persistance des messages), il fait parfaitement l’affaire dans le cadre de ce TP. L’objectif est avant tout de démontrer le passage d’un traitement synchrone à une communication asynchrone, ce que Redis permet sans difficulté.
+
+Seuls deux modifications de code ont été nécessaires :
 
 **Dans api_orders :** transition du traitement synchrone vers asynchrone
 
