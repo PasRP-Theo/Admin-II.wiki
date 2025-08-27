@@ -114,7 +114,7 @@ redis:
 
 ### Implémentation technique
 
-L'utilisation de Redis a permis d'éviter l'ajout de RabbitMQ. Seuls deux modifications de code ont été nécessaires :
+Nous avons utiliser Redis car l'installation de RabiitMQ etait impossible voir corrompu malgré plusieurs tentative. Seuls deux modifications de code ont été nécessaires :
 
 **Dans api_orders :** transition du traitement synchrone vers asynchrone
 
