@@ -203,7 +203,7 @@ sys     0m0.000s
 <h4>Inconvénients</h4>
 <ul>
 <li><strong>Complexité de configuration</strong> : Mise en place et maintenance plus complexes</li>
-<li><strong>Latence de synchronisation</strong> : Délai possible entre l'écriture et la disponibilité en lecture sur les slaves</li>
+<li><strong>Latence de synchronisation</strong> : délai, généralement très court mais parfois perceptible en cas de charge, entre l’écriture d’une donnée sur le Master et sa disponibilité en lecture sur les Slaves.</li>
 <li><strong>Coût infrastructure</strong> : Nécessite des ressources supplémentaires</li>
 </ul>
 <h4>Particularités</h4>
