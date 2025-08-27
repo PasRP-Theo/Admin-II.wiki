@@ -4,7 +4,7 @@
 
 ### Transformation de l'infrastructure
 
-L'architecture monolithique a été restructurée en une approche micro-services. Cette refactorisation a conduit à la séparation de notre API principale en trois APIs spécialisées et indépendantes.
+L'architecture monolithique a été restructurée en une approche micro-services. Cette refactorisation a conduit à la séparation de notre API principale en trois APIs indépendantes.
 
 ### Réorganisation des containers
 
