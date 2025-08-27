@@ -79,7 +79,12 @@ docker push pasrptheoo/woody_database:latest
 <h3>1.3 Observations et analyses des limitations</h3>
 <h4>Analyse des performances</h4>
 <p><strong>Problème identifié :</strong> Chargement lent dû à une image volumineuse (5.0 MB) observé via les DevTools du navigateur.</p>
-<p><strong>Méthode de mesure :</strong> Utilisation de la commande <code>time wget -r</code> pour mesurer les performances de téléchargement.</p>
+<p><strong>Méthode de mesure :</strong> Utilisation de la commande <code>time wget -r</code> pour mesurer les performances de téléchargement 👍 :</p>
+<ul>
+<li>`time` : mesure le temps total d'exécution</li>
+<li>`wget` : télécharge le site</li>
+<li>`-r` : télécharge récursivement toutes les ressources (page, images, CSS, JS, …)</li>
+</ul>
 <p><strong>Résultats initiaux :</strong></p>
 <ul>
 <li>Temps total : 16s</li>
