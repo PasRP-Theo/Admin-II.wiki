@@ -198,7 +198,7 @@ sys     0m0.000s
 <li><strong>Répartition de charge</strong> : Séparation des opérations de lecture et d'écriture</li>
 <li><strong>Amélioration des performances</strong> : Les requêtes de lecture sont distribuées sur plusieurs serveurs</li>
 <li><strong>Haute disponibilité</strong> : Haute disponibilité : si le Master tombe, les lectures restent possibles sur les Slaves, et avec un mécanisme de failover un Slave peut être promu Master pour rétablir aussi les écritures.</li>
-<li><strong>Scalabilité horizontale</strong> : Possibilité d'ajouter des slaves selon les besoins</li>
+<li><strong>Scalabilité horizontale</strong> : possibilité d’ajouter facilement de nouveaux Slaves pour absorber davantage de requêtes de lecture et mieux supporter la montée en charge.</li>
 </ul>
 <h4>Inconvénients</h4>
 <ul>
