@@ -252,14 +252,15 @@ sudo systemctl stop docker  # Sur le node qui héberge le réplica
 ### Mise en œuvre du Round Robin DNS
 
 #### Configuration DNS
+Le round robin DNS nous permet d’associer plusieurs adresses IP à un même nom de domaine afin de répartir la charge entre plusieurs serveurs web et d’améliorer la disponibilité.
 
 Ajout dans la zone DNS `l2-2` :
 
 ```dns
 ; Fichier de zone l2-2
 $TTL    300
+www     IN  A       54.36.181.95
 www     IN  A       54.36.183.49
-www     IN  A       54.36.180.92
 ```
 
 #### Commandes de validation
