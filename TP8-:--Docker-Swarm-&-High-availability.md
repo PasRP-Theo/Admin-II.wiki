@@ -140,7 +140,7 @@ docker node --help
 - `docker node inspect` - Inspecter un node
 - `docker node ls` - Lister les nodes
 - `docker node promote` - Promouvoir un worker
-- `docker node ps` - Lister les tâches d'un node
+- `docker node ps` - Lister les tâches en cours sur un node
 - `docker node rm` - Retirer un node du cluster
 - `docker node update` - Modifier un node
 
