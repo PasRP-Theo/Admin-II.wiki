@@ -131,6 +131,11 @@ Seuls deux modifications de code ont été nécessaires :
 + }))
 ```
 
+## Temps apres ajout effectuer avec un time curl: 
+real    0m0.041s
+user    0m0.004s
+sys     0m0.019s
+
 **Dans api_products :** création d'un listener en arrière-plan
 
 ```python
