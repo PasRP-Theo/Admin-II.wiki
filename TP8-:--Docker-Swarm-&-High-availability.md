@@ -252,7 +252,7 @@ sudo systemctl stop docker  # Sur le node qui héberge le réplica
 ### Mise en œuvre du Round Robin DNS
 
 #### Configuration DNS
-Le round robin DNS nous permet d’associer plusieurs adresses IP à un même nom de domaine afin de répartir la charge entre plusieurs serveurs web et d’améliorer la disponibilité.
+Le DNS round robin est une méthode de répartition de charge qui associe plusieurs adresses IP à un même domaine. Le serveur DNS renvoie la liste des IPs en faisant tourner leur ordre à chaque requête, ce qui distribue le trafic entre plusieurs serveurs. Cependant, il ne détecte pas les pannes : une IP de serveur indisponible peut être renvoyée aux clients.
 
 Ajout dans la zone DNS `l2-2` :
 
