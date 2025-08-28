@@ -131,11 +131,6 @@ Seuls deux modifications de code ont été nécessaires :
 + }))
 ```
 
-## Temps apres ajout effectuer avec un time curl: 
-real    0m0.041s
-user    0m0.004s
-sys     0m0.019s
-
 **Dans api_products :** création d'un listener en arrière-plan
 
 ```python
@@ -147,6 +142,10 @@ def listen_for_orders():
             data = json.loads(msg['data'])
             process_order(data["order_id"], data["order"])
 ```
+## Temps apres ajout effectuer avec un time curl: 
+- real    0m0.041s
+- user    0m0.004s
+- sys     0m0.019s
 
 ## 3. API Gateway et Sécurisation
 
